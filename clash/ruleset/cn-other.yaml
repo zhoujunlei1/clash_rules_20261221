@@ -1,16 +1,8 @@
 # 其他国内常用直连
 # 小红书/B站/快手/电商/出行/政务/云盘/IoT 等直连
-# 来源：整理自用户原始规则（122 条）
+# 来源：整理自用户原始规则（109 条）
 
 payload:
-  - 'DOMAIN-SUFFIX,ci.android.com'
-  - 'DOMAIN-SUFFIX,settings.crashlytics.com'
-  - 'DOMAIN-SUFFIX,toolbarqueries.google.com'
-  - 'DOMAIN-SUFFIX,tools.l.google.com'
-  - 'DOMAIN,dl.steam.ksyna.com'
-  - 'DOMAIN,steampipe.steamcontent.tnkjmec.com'
-  - 'DOMAIN-SUFFIX,cm.steampowered.com'
-  - 'DOMAIN-SUFFIX,steamcontent.com'
   - 'DOMAIN-SUFFIX,steamcdn-a.akamaihd.net'
   - 'DOMAIN-SUFFIX,steamserver.net'
   - 'DOMAIN-SUFFIX,xiaohongshu.com'
@@ -117,11 +109,6 @@ payload:
   - 'DOMAIN-SUFFIX,oppo.com'
   - 'DOMAIN-SUFFIX,vivo.com.cn'
   - 'DOMAIN-SUFFIX,hihonor.com'
-  - 'DOMAIN-SUFFIX,windowsupdate.com'
-  - 'DOMAIN-SUFFIX,update.microsoft.com'
-  - 'DOMAIN-SUFFIX,msftconnecttest.com'
-  - 'DOMAIN-SUFFIX,msftncsi.com'
-  - 'DOMAIN-SUFFIX,officecdn.microsoft.com'
   - 'DOMAIN-SUFFIX,gov.cn'
   - 'DOMAIN-SUFFIX,12306.cn'
   - 'DOMAIN-SUFFIX,chinatax.gov.cn'

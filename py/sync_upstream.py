@@ -291,6 +291,26 @@ def parse_source(text: str) -> dict[tuple[str, str], list[str]]:
     return manual
 
 
+def rekey_manual(
+    manual: dict[tuple[str, str], list[str]],
+    apps: dict[str, App],
+) -> dict[tuple[str, str], list[str]]:
+    """Re-home app rules under the group the registry currently assigns.
+
+    Changing an application's group must not silently drop its manual rules.
+    Group-level rules (empty app key) stay where they are.
+    """
+    result: dict[tuple[str, str], list[str]] = {}
+    for (group, app), rules in manual.items():
+        target = group
+        if app:
+            if app not in apps:
+                raise ValueError(f"{SOURCE_FILE}: app '{app}' has manual rules but no registry entry")
+            target = apps[app].group
+        result.setdefault((target, app), []).extend(rules)
+    return result
+
+
 def build_blocks(
     sources: list[Source],
     manifest: dict,
@@ -460,6 +480,7 @@ def main() -> int:
 
     text = SOURCE_FILE.read_text(encoding="utf-8")
     manual = parse_source(text)
+    manual = rekey_manual(manual, apps)
     candidates, notes, orphans = build_blocks(sources, manifest, apps)
     if orphans:
         print("ERROR: these upstream files are included but not registered:", file=sys.stderr)

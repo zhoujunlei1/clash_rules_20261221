@@ -201,6 +201,27 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main/clash/ruleset/apps/trae.yaml
     path: ./ruleset/apps/trae.yaml
+  # 直连例外 · Google 中国
+  app-google-cn:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main/clash/ruleset/apps/google-cn.yaml
+    path: ./ruleset/apps/google-cn.yaml
+  # 直连例外 · Steam 国内
+  app-steam-cn:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main/clash/ruleset/apps/steam-cn.yaml
+    path: ./ruleset/apps/steam-cn.yaml
+  # 直连例外 · Windows 更新
+  app-microsoft-update:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main/clash/ruleset/apps/microsoft-update.yaml
+    path: ./ruleset/apps/microsoft-update.yaml
   # 开发 · GitHub
   app-github:
     type: http
@@ -817,20 +838,6 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main/clash/ruleset/apps/huya.yaml
     path: ./ruleset/apps/huya.yaml
-  # 其他国内 · Google 中国
-  app-google-cn:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main/clash/ruleset/apps/google-cn.yaml
-    path: ./ruleset/apps/google-cn.yaml
-  # 其他国内 · Steam 国内
-  app-steam-cn:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main/clash/ruleset/apps/steam-cn.yaml
-    path: ./ruleset/apps/steam-cn.yaml
   # 其他国内 · Steam CDN
   app-steam-cdn:
     type: http
@@ -1096,13 +1103,6 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main/clash/ruleset/apps/hihonor.yaml
     path: ./ruleset/apps/hihonor.yaml
-  # 其他国内 · Windows 更新
-  app-microsoft-update:
-    type: http
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main/clash/ruleset/apps/microsoft-update.yaml
-    path: ./ruleset/apps/microsoft-update.yaml
   # 其他国内 · 政务
   app-gov:
     type: http

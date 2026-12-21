@@ -1,6 +1,6 @@
 # Apple 通用
 # Apple · Apple 全家桶（不含已单独拆分的部分）
-# 共 895 条
+# 共 894 条
 
 payload:
   - 'DOMAIN-SUFFIX,mzstatic.com.edgekey.net'
@@ -895,6 +895,5 @@ payload:
   - 'DOMAIN,weatherkit.apple.com'
   - 'DOMAIN,www.apple.com'
   - 'DOMAIN,www.apple.com.edgekey.net.globalredir.akadns.net'
-  - 'DOMAIN-SUFFIX,akadns.net'
   - 'DOMAIN-SUFFIX,appstore.com'
   - 'DOMAIN-SUFFIX,organicfruitapps.com'

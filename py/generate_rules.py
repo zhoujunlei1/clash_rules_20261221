@@ -79,12 +79,6 @@ class Group:
         """Name of the Surge file holding this group's IP/CIDR rules."""
         return f"{self.surge}-IP"
 
-    @property
-    def label_with_note(self) -> str:
-        """Header text used by the application rule files."""
-        return f"{self.label} · {self.subtitle}"
-
-
 @dataclass(frozen=True)
 class App:
     """One application inside a group."""
@@ -119,6 +113,8 @@ GROUPS: tuple[Group, ...] = (
           "AI 服务", "AI 模型、对话、编程与生成类服务"),
     Group("CN-AI", "国内 AI", "cn-ai", "CN-AI", "DIRECT",
           "国内 AI 服务，直连", "国内大模型、AI 编程与应用平台，直连不代理"),
+    Group("CN-Direct", "直连例外", "cn-direct", "CN-Direct", "DIRECT",
+          "国内直连例外，优先于同名海外组", "需要直连的国内 CDN、更新服务与中国版站点（Google 中国、Steam 中国、Windows 更新）"),
     Group("Dev", "开发", "dev", "Dev", "Dev",
           "开发者平台与工具", "GitHub、GitLab、包管理、Docker、Cloudflare/Vercel 等"),
     Group("Streaming", "流媒体", "streaming", "Streaming", "Streaming",
@@ -572,6 +568,10 @@ def check_clash_policies(clash_main: str) -> list[str]:
         match.group(1)
         for match in re.finditer(r"^\s*-\s*RULE-SET,[a-z0-9-]+,([A-Za-z-]+)\s*$", clash_main, re.MULTILINE)
     }
+    used.update(
+        match.group(1)
+        for match in re.finditer(r"^\s*-\s*(?:MATCH|FINAL),\s*(\S+)\s*$", clash_main, re.MULTILINE)
+    )
     declared = {
         match.group(1)
         for match in re.finditer(r"^#\s+-\s+name:\s*(\S+)\s*$", clash_main, re.MULTILINE)
@@ -589,6 +589,10 @@ def check_surge_policies(surge_main: str) -> list[str]:
         match.group(1)
         for match in re.finditer(r"^RULE-SET,\s*ruleset/[A-Za-z-]+\.list,\s*([A-Za-z-]+)\s*$", surge_main, re.MULTILINE)
     }
+    used.update(
+        match.group(1)
+        for match in re.finditer(r"^(?:FINAL|MATCH),\s*(\S+)\s*$", surge_main, re.MULTILINE)
+    )
     declared = {
         match.group(1)
         for match in re.finditer(r"^([A-Za-z-]+)\s*=\s*select,", surge_main, re.MULTILINE)
@@ -596,6 +600,77 @@ def check_surge_policies(surge_main: str) -> list[str]:
     for policy in sorted(used - BUILTIN_POLICIES):
         if policy not in declared:
             failures.append(f"{SURGE_MAIN}: policy {policy} has no proxy group")
+    return failures
+
+
+# Cross-group shadowing that is intentional. Keyed by "<group> <TYPE>,<value>".
+# Anything not listed here is treated as a bug: it usually means an upstream
+# suffix is too broad (see the akadns.net case).
+SHADOW_ALLOWED: dict[str, str] = {
+    "Google DOMAIN,www.recaptcha.net": "recaptcha.net 是国内可用的验证码镜像，直连更稳",
+    "Google DOMAIN,beacons.gcp.gvt2.com": "gvt2.com 是 YouTube 信标域，Streaming 组更大",
+    "Google DOMAIN,beacons.gvt2.com": "gvt2.com 是 YouTube 信标域，Streaming 组更大",
+    "Google DOMAIN,beacons2.gvt2.com": "gvt2.com 是 YouTube 信标域，Streaming 组更大",
+    "Google DOMAIN,beacons3.gvt2.com": "gvt2.com 是 YouTube 信标域，Streaming 组更大",
+    "Google DOMAIN,redirector.c.youtubeeducation.com": "YouTube 教育域归 Streaming 更合适",
+    "Gaming DOMAIN,alibaba.cdn.steampipe.steamcontent.com": "Steam 中国 CDN 直连是本次修复目标",
+    "Social DOMAIN,discord-attachments-uploads-prd.storage.googleapis.com": "googleapis.com 过宽，无法只为 Discord 收窄",
+    "Microsoft DOMAIN-SUFFIX,download.windowsupdate.com": "两边都是 DIRECT，仅分组归属不同",
+    "Microsoft DOMAIN,ctldl.windowsupdate.com": "两边都是 DIRECT，仅分组归属不同",
+}
+
+
+def check_dead_rules(groups: dict[str, list[str]]) -> list[str]:
+    """Rules shadowed by a higher-priority group's domain suffix.
+
+    A ``DOMAIN``/``DOMAIN-SUFFIX`` rule is unreachable once an earlier group
+    already matches the same name or one of its parents. This catches the
+    cases where a broad upstream suffix (for example ``akadns.net``) swallows
+    rules that belong to another application.
+    """
+    failures: list[str] = []
+    suffix_owner: dict[str, str] = {}
+    domain_owner: dict[str, str] = {}
+    for group in GROUPS:
+        for rule in groups.get(group.name, []):
+            rule_type, value = (part.strip() for part in rule.split(",", 1))
+            value = value.lower()
+            shadow = None
+            if rule_type == "DOMAIN":
+                shadow = domain_owner.get(value)
+                if shadow is None or shadow.split(" ", 1)[0] == group.name:
+                    shadow = None
+                    for parent, owner in suffix_owner.items():
+                        if owner == group.name:
+                            continue
+                        if value == parent or value.endswith("." + parent):
+                            shadow = f"{owner} DOMAIN-SUFFIX,{parent}"
+                            break
+            elif rule_type == "DOMAIN-SUFFIX":
+                for parent, owner in suffix_owner.items():
+                    if owner == group.name:
+                        continue
+                    if value == parent or value.endswith("." + parent):
+                        shadow = f"{owner} DOMAIN-SUFFIX,{parent}"
+                        break
+            if shadow:
+                key = f"{group.name} {rule_type},{value}"
+                if key not in SHADOW_ALLOWED:
+                    failures.append(
+                        f"dead rule: {group.name} {rule_type},{value} is shadowed by {shadow}"
+                    )
+                continue
+            if rule_type == "DOMAIN-SUFFIX":
+                suffix_owner.setdefault(value, group.name)
+            elif rule_type == "DOMAIN":
+                domain_owner.setdefault(value, group.name)
+    for key in SHADOW_ALLOWED:
+        group_name, rule = key.split(" ", 1)
+        rule_type, value = rule.split(",", 1)
+        if f"{rule_type},{value}" not in groups.get(group_name, []):
+            failures.append(
+                f"SHADOW_ALLOWED entry is stale, remove it: {key}"
+            )
     return failures
 
 
@@ -789,6 +864,7 @@ def main() -> int:
             failures.append(f"orphaned generated file: {orphan.relative_to(root)}")
         failures.extend(check_app_layer(groups, blocks, registry))
         failures.extend(check_main_configs(root, groups))
+        failures.extend(check_dead_rules(groups))
         failures.extend(check_readme_counts(root, groups, blocks))
         if failures:
             for failure in failures:

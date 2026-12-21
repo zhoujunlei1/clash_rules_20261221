@@ -1,6 +1,6 @@
 # 微软服务，直连
 # Microsoft 365、OneDrive、Teams、Outlook、SharePoint、Azure
-# 共 676 条
+# 共 677 条
 DOMAIN-SUFFIX,bing
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,bing.com.cn
@@ -474,6 +474,7 @@ DOMAIN,windbg.download.prss.microsoft.com
 DOMAIN-KEYWORD,1drv
 DOMAIN-SUFFIX,acompli.com
 DOMAIN-SUFFIX,acompli.net
+DOMAIN-SUFFIX,akadns.net
 DOMAIN-SUFFIX,assets-yammer.com
 DOMAIN-SUFFIX,azurerms.com
 DOMAIN-SUFFIX,edgesuite.net

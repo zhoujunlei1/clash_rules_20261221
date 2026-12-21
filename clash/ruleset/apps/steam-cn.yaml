@@ -1,9 +1,21 @@
 # Steam 国内
-# 其他国内 · Steam 国内下载，直连
-# 共 4 条
+# 直连例外 · Steam 国内下载，直连
+# 共 16 条
 
 payload:
+  - 'DOMAIN,csgo.wmsj.cn'
+  - 'DOMAIN,dl.steam.clngaa.com'
   - 'DOMAIN,dl.steam.ksyna.com'
+  - 'DOMAIN,dota2.wmsj.cn'
+  - 'DOMAIN,st.dl.bscstorage.net'
+  - 'DOMAIN,st.dl.eccdnx.com'
+  - 'DOMAIN,st.dl.pinyuncloud.com'
   - 'DOMAIN,steampipe.steamcontent.tnkjmec.com'
+  - 'DOMAIN,steampowered.com.8686c.com'
+  - 'DOMAIN,steamstatic.com.8686c.com'
+  - 'DOMAIN,wmsjsteam.com'
+  - 'DOMAIN,xz.pphimalayanrt.com'
   - 'DOMAIN-SUFFIX,cm.steampowered.com'
+  - 'DOMAIN-SUFFIX,steamchina.com'
   - 'DOMAIN-SUFFIX,steamcontent.com'
+  - 'DOMAIN-SUFFIX,steamusercontent.com'

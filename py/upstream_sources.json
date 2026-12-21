@@ -551,12 +551,12 @@
       "note": "虎牙直播，直连"
     },
     "google-cn": {
-      "group": "CN-Other",
+      "group": "CN-Direct",
       "label": "Google 中国",
       "note": "Google 国内站点，直连"
     },
     "steam-cn": {
-      "group": "CN-Other",
+      "group": "CN-Direct",
       "label": "Steam 国内",
       "note": "Steam 国内下载，直连"
     },
@@ -746,7 +746,7 @@
       "note": "荣耀手机与 MagicOS，直连"
     },
     "microsoft-update": {
-      "group": "CN-Other",
+      "group": "CN-Direct",
       "label": "Windows 更新",
       "note": "Windows 更新与连通性检测，直连"
     },
@@ -1250,6 +1250,7 @@
       "id": "acl4ssr/Apple",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Apple.yaml",
+      "exclude": ["^akadns\\.net$"],
       "app": "apple"
     },
     {
@@ -1683,6 +1684,7 @@
       "id": "v2fly/beats",
       "format": "v2fly",
       "file": "beats",
+      "exclude": ["^(?!beatsbydre\\.(com|com\\.cn|jp)$).*$"],
       "app": "beats"
     },
     {
@@ -1818,6 +1820,5 @@
       "app": "yuewen"
     }
   ],
-  "v2fly_base": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
-  "v2fly_index": "https://api.github.com/repos/v2fly/domain-list-community/git/trees/master?recursive=1"
+  "v2fly_base": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data"
 }

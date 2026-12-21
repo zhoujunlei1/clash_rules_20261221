@@ -1,7 +1,7 @@
 # py
 
 规则集生成与上游同步工具。`source_rules.txt` 是唯一真源，本目录下的脚本负责把它渲染成
-19 个 Clash 域名规则集（`clash/ruleset/*.yaml`）和 19 个 Surge 域名规则集（`surge/ruleset/*.list`），
+20 个 Clash 域名规则集（`clash/ruleset/*.yaml`）和 20 个 Surge 域名规则集（`surge/ruleset/*.list`），
 外加 8 个含 IP/CIDR 规则的分组各自再生成一份 IP 规则集（`*-ip.yaml` / `*-IP.list`）。
 
 源文件还有第二层：`# app:` 头标出每个应用，脚本会再渲染一层应用级规则文件
@@ -17,7 +17,7 @@
 ## 用法
 
 ```bash
-# 重新生成 376 个规则文件
+# 重新生成 378 个规则文件
 python py/generate_rules.py
 
 # 只校验不写文件（CI 用；不一致时退出码为 1）

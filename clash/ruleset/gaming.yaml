@@ -1,6 +1,6 @@
 # 游戏平台
 # Steam、Epic、Xbox、PlayStation、Nintendo、Riot、暴雪、育碧、EA 等
-# 来源：整理自用户原始规则（445 条）
+# 来源：整理自用户原始规则（433 条）
 
 payload:
   - 'DOMAIN-SUFFIX,playartifact.com'
@@ -15,7 +15,6 @@ payload:
   - 'DOMAIN-SUFFIX,steamos.cloud'
   - 'DOMAIN-SUFFIX,steampowered.com'
   - 'DOMAIN-SUFFIX,steamstatic.com'
-  - 'DOMAIN-SUFFIX,steamusercontent.com'
   - 'DOMAIN-SUFFIX,underlords.com'
   - 'DOMAIN-SUFFIX,valve.net'
   - 'DOMAIN-SUFFIX,valvesoftware.com'
@@ -45,21 +44,10 @@ payload:
   - 'DOMAIN,steamcloudsweden.blob.core.windows.net'
   - 'DOMAIN,steamugcquincy.blob.core.windows.net'
   - 'DOMAIN-SUFFIX,csgo.com.cn'
-  - 'DOMAIN-SUFFIX,csgo.wmsj.cn'
   - 'DOMAIN-SUFFIX,dota2.com.cn'
-  - 'DOMAIN-SUFFIX,dota2.wmsj.cn'
-  - 'DOMAIN-SUFFIX,wmsjsteam.com'
   - 'DOMAIN-SUFFIX,client-update.queniuqe.com'
-  - 'DOMAIN-SUFFIX,dl.steam.clngaa.com'
-  - 'DOMAIN-SUFFIX,st.dl.bscstorage.net'
-  - 'DOMAIN-SUFFIX,st.dl.eccdnx.com'
-  - 'DOMAIN-SUFFIX,st.dl.pinyuncloud.com'
-  - 'DOMAIN-SUFFIX,steampowered.com.8686c.com'
-  - 'DOMAIN-SUFFIX,steamstatic.com.8686c.com'
   - 'DOMAIN,alibaba.cdn.steampipe.steamcontent.com'
   - 'DOMAIN,lv.queniujq.cn'
-  - 'DOMAIN,xz.pphimalayanrt.com'
-  - 'DOMAIN-SUFFIX,steamchina.com'
   - 'DOMAIN-SUFFIX,gstore.val.manlaxy.com'
   - 'DOMAIN-SUFFIX,sih-db.com'
   - 'DOMAIN-SUFFIX,sih.app'

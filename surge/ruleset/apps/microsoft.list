@@ -1,6 +1,6 @@
 # Microsoft 通用
 # Microsoft · Microsoft 365、Azure 入口与系统服务
-# 共 495 条
+# 共 496 条
 DOMAIN-SUFFIX,bing
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,bing.com.cn
@@ -474,6 +474,7 @@ DOMAIN,windbg.download.prss.microsoft.com
 DOMAIN-KEYWORD,1drv
 DOMAIN-SUFFIX,acompli.com
 DOMAIN-SUFFIX,acompli.net
+DOMAIN-SUFFIX,akadns.net
 DOMAIN-SUFFIX,assets-yammer.com
 DOMAIN-SUFFIX,azurerms.com
 DOMAIN-SUFFIX,edgesuite.net

@@ -1,6 +1,6 @@
 # 分文件规则集说明
 
-共 **19 个策略组 / 6384 条规则**（按应用拆成 **153 个应用**），Clash 与 Surge 两套格式，内容一一对应（同一分组、同一顺序）。
+共 **20 个策略组 / 5799 条规则**（按应用拆成 **153 个应用**），Clash 与 Surge 两套格式，内容一一对应（同一分组、同一顺序）。
 原始单文件整理版保留在 `source_rules.txt`（按 `# group:` / `# app:` 两级分段，便于以后增删后重新生成）。
 
 ## 规则行格式
@@ -23,16 +23,16 @@ clash_rules_20261221/
 │   ├── main-config.yaml          # 主配置示例：rule-providers + rules + 策略组注释
 │   ├── app-providers.yaml        # 应用级 rule-provider 模板（复制需要的条目）
 │   └── ruleset/                  # 分组级规则文件
-│       ├── *.yaml                #   19 个域名规则文件 + 8 个 IP 规则文件（不含策略）
+│       ├── *.yaml                #   20 个域名规则文件 + 8 个 IP 规则文件（不含策略）
 │       └── apps/                 #   应用级规则文件（每个应用一个，域名/IP 分开）
 ├── surge/
 │   ├── main-config.conf          # Surge [Rule] / [Proxy Group] 片段
 │   ├── app-rulesets.conf         # 应用级 RULE-SET 模板（复制需要的行）
 │   └── ruleset/                  # 分组级规则文件
-│       ├── *.list                #   19 个域名规则文件 + 8 个 IP 规则文件（不含策略）
+│       ├── *.list                #   20 个域名规则文件 + 8 个 IP 规则文件（不含策略）
 │       └── apps/                 #   应用级规则文件（每个应用一个，域名/IP 分开）
 └── py/
-    ├── generate_rules.py         # 生成脚本：source_rules.txt → 376 个规则文件
+    ├── generate_rules.py         # 生成脚本：source_rules.txt → 378 个规则文件
     ├── sync_upstream.py          # 上游同步脚本：抓取上游并刷新托管区块
     ├── upstream_sources.json     # 上游清单 + 应用注册表
     └── README.md                 # 脚本用法与校验项说明
@@ -62,7 +62,7 @@ clash/ruleset/apps/google.yaml   # Google 通用 这个应用的域名规则
 clash/ruleset/apps/gemini.yaml   # Google Gemini 这个应用的域名规则
 ```
 
-- **分组文件**（`clash/ruleset/*.yaml`）：一个策略组一个文件，组内所有应用的规则合并而成。主配置引用的就是这些文件，19 个策略组的先后顺序 = 优先级顺序。
+- **分组文件**（`clash/ruleset/*.yaml`）：一个策略组一个文件，组内所有应用的规则合并而成。主配置引用的就是这些文件，20 个策略组的先后顺序 = 优先级顺序。
 - **应用文件**（`clash/ruleset/apps/*.yaml`）：一个应用一个文件，只含这个应用自己的规则；域名和 IP 同样分开（`<key>.yaml` / `<key>-ip.yaml`）。
 - **两者严格对应**：分组文件 = 该组所有应用文件按顺序拼起来的结果，逐条一致；`--check` 会强制校验，组里多出一条没归到应用的规则就会报错。
 - **没有应用的组**：LAN、广告拦截、国内金融、境外金融、加密/U 卡、字节系、阿里系这 7 组是"分类"而不是"应用"，规则只留在分组文件里。
@@ -101,20 +101,21 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | 5 | 加密/U 卡 | `crypto.yaml` | — | `Crypto.list` | — | 44 | 0 | 44 | Crypto-UCard |
 | 6 | AI | `ai.yaml` | — | `AI.list` | — | 263 | 0 | 263 | AI |
 | 7 | 国内 AI | `cn-ai.yaml` | — | `CN-AI.list` | — | 120 | 0 | 120 | DIRECT |
-| 8 | 开发 | `dev.yaml` | — | `Dev.list` | — | 110 | 0 | 110 | Dev |
-| 9 | 流媒体 | `streaming.yaml` | `streaming-ip.yaml` | `Streaming.list` | `Streaming-IP.list` | 488 | 18 | 506 | Streaming |
-| 10 | Google | `google.yaml` | `google-ip.yaml` | `Google.list` | `Google-IP.list` | 835 | 28 | 863 | Google-Dev |
-| 11 | 游戏平台 | `gaming.yaml` | — | `Gaming.list` | — | 445 | 0 | 445 | Gaming |
-| 12 | X/Telegram | `x-telegram.yaml` | `x-telegram-ip.yaml` | `X-Telegram.list` | `X-Telegram-IP.list` | 49 | 15 | 64 | X-Telegram |
-| 13 | 社交平台 | `social.yaml` | `social-ip.yaml` | `Social.list` | `Social-IP.list` | 516 | 14 | 530 | Social |
-| 14 | Apple | `apple.yaml` | `apple-ip.yaml` | `Apple.list` | `Apple-IP.list` | 1694 | 10 | 1704 | Apple |
-| 15 | Microsoft | `microsoft.yaml` | — | `Microsoft.list` | — | 676 | 0 | 676 | DIRECT |
-| 16 | 字节系 | `cn-bytedance.yaml` | — | `CN-ByteDance.list` | — | 47 | 0 | 47 | DIRECT |
-| 17 | 腾讯系 | `cn-tencent.yaml` | `cn-tencent-ip.yaml` | `CN-Tencent.list` | `CN-Tencent-IP.list` | 640 | 9 | 649 | DIRECT |
-| 18 | 阿里系 | `cn-alibaba.yaml` | — | `CN-Alibaba.list` | — | 37 | 0 | 37 | DIRECT |
-| 19 | 其他国内 | `cn-other.yaml` | `cn-other-ip.yaml` | `CN-Other.list` | `CN-Other-IP.list` | 122 | 23 | 145 | DIRECT |
+| 8 | 直连例外 | `cn-direct.yaml` | — | `CN-Direct.list` | — | 69 | 0 | 69 | DIRECT |
+| 9 | 开发 | `dev.yaml` | — | `Dev.list` | — | 110 | 0 | 110 | Dev |
+| 10 | 流媒体 | `streaming.yaml` | `streaming-ip.yaml` | `Streaming.list` | `Streaming-IP.list` | 488 | 18 | 506 | Streaming |
+| 11 | Google | `google.yaml` | `google-ip.yaml` | `Google.list` | `Google-IP.list` | 791 | 28 | 819 | Google-Dev |
+| 12 | 游戏平台 | `gaming.yaml` | — | `Gaming.list` | — | 433 | 0 | 433 | Gaming |
+| 13 | X/Telegram | `x-telegram.yaml` | `x-telegram-ip.yaml` | `X-Telegram.list` | `X-Telegram-IP.list` | 49 | 15 | 64 | X-Telegram |
+| 14 | 社交平台 | `social.yaml` | `social-ip.yaml` | `Social.list` | `Social-IP.list` | 516 | 14 | 530 | Social |
+| 15 | Apple | `apple.yaml` | `apple-ip.yaml` | `Apple.list` | `Apple-IP.list` | 1108 | 10 | 1118 | Apple |
+| 16 | Microsoft | `microsoft.yaml` | — | `Microsoft.list` | — | 677 | 0 | 677 | DIRECT |
+| 17 | 字节系 | `cn-bytedance.yaml` | — | `CN-ByteDance.list` | — | 47 | 0 | 47 | DIRECT |
+| 18 | 腾讯系 | `cn-tencent.yaml` | `cn-tencent-ip.yaml` | `CN-Tencent.list` | `CN-Tencent-IP.list` | 640 | 9 | 649 | DIRECT |
+| 19 | 阿里系 | `cn-alibaba.yaml` | — | `CN-Alibaba.list` | — | 37 | 0 | 37 | DIRECT |
+| 20 | 其他国内 | `cn-other.yaml` | `cn-other-ip.yaml` | `CN-Other.list` | `CN-Other-IP.list` | 109 | 23 | 132 | DIRECT |
 
-合计 6384 条。
+合计 5799 条。
 
 表中「策略」是该分组的统一策略，写在主配置的 `RULE-SET` 行上；规则文件本身只含类型与域名/IP。
 
@@ -152,6 +153,9 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | 豆包 / Coze | 国内 AI | `doubao.yaml` | — | `doubao.list` | — | 18 | 0 | 18 |
 | 小米 MiMo | 国内 AI | `xiaomi-ai.yaml` | — | `xiaomi-ai.list` | — | 5 | 0 | 5 |
 | Trae | 国内 AI | `trae.yaml` | — | `trae.list` | — | 7 | 0 | 7 |
+| Google 中国 | 直连例外 | `google-cn.yaml` | — | `google-cn.list` | — | 48 | 0 | 48 |
+| Steam 国内 | 直连例外 | `steam-cn.yaml` | — | `steam-cn.list` | — | 16 | 0 | 16 |
+| Windows 更新 | 直连例外 | `microsoft-update.yaml` | — | `microsoft-update.list` | — | 5 | 0 | 5 |
 | GitHub | 开发 | `github.yaml` | — | `github.list` | — | 55 | 0 | 55 |
 | npm / npmjs | 开发 | `npm.yaml` | — | `npm.list` | — | 3 | 0 | 3 |
 | Docker | 开发 | `docker.yaml` | — | `docker.list` | — | 10 | 0 | 10 |
@@ -178,13 +182,13 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | Spotify | 流媒体 | `spotify.yaml` | — | `spotify.list` | — | 26 | 0 | 26 |
 | Twitch | 流媒体 | `twitch.yaml` | — | `twitch.list` | — | 7 | 0 | 7 |
 | TikTok | 流媒体 | `tiktok.yaml` | — | `tiktok.list` | — | 9 | 0 | 9 |
-| Google 通用 | Google | `google.yaml` | `google-ip.yaml` | `google.list` | `google-IP.list` | 708 | 2 | 710 |
-| Google FCM | Google | `google-fcm.yaml` | `google-fcm-ip.yaml` | `google-fcm.list` | `google-fcm-IP.list` | 21 | 26 | 47 |
+| Google 通用 | Google | `google.yaml` | `google-ip.yaml` | `google.list` | `google-IP.list` | 673 | 2 | 675 |
+| Google FCM | Google | `google-fcm.yaml` | `google-fcm-ip.yaml` | `google-fcm.list` | `google-fcm-IP.list` | 12 | 26 | 38 |
 | Google Play | Google | `google-play.yaml` | — | `google-play.list` | — | 8 | 0 | 8 |
 | Google Scholar | Google | `google-scholar.yaml` | — | `google-scholar.list` | — | 76 | 0 | 76 |
 | Firebase | Google | `firebase.yaml` | — | `firebase.list` | — | 18 | 0 | 18 |
 | Kaggle | Google | `kaggle.yaml` | — | `kaggle.list` | — | 4 | 0 | 4 |
-| Steam | 游戏平台 | `steam.yaml` | — | `steam.list` | — | 81 | 0 | 81 |
+| Steam | 游戏平台 | `steam.yaml` | — | `steam.list` | — | 69 | 0 | 69 |
 | Epic Games | 游戏平台 | `epicgames.yaml` | — | `epicgames.list` | — | 32 | 0 | 32 |
 | Epic 浏览器 | 游戏平台 | `epic-browser.yaml` | — | `epic-browser.list` | — | 1 | 0 | 1 |
 | Xbox / Game Pass | 游戏平台 | `xbox.yaml` | — | `xbox.list` | — | 38 | 0 | 38 |
@@ -206,7 +210,7 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | WhatsApp | 社交平台 | `whatsapp.yaml` | — | `whatsapp.list` | — | 2 | 0 | 2 |
 | Discord | 社交平台 | `discord.yaml` | — | `discord.list` | — | 28 | 0 | 28 |
 | Reddit | 社交平台 | `reddit.yaml` | — | `reddit.list` | — | 12 | 0 | 12 |
-| Apple 通用 | Apple | `apple.yaml` | `apple-ip.yaml` | `apple.list` | `apple-IP.list` | 895 | 10 | 905 |
+| Apple 通用 | Apple | `apple.yaml` | `apple-ip.yaml` | `apple.list` | `apple-IP.list` | 894 | 10 | 904 |
 | iCloud | Apple | `icloud.yaml` | — | `icloud.list` | — | 56 | 0 | 56 |
 | iTunes / App Store | Apple | `itunes.yaml` | — | `itunes.list` | — | 98 | 0 | 98 |
 | Apple Music | Apple | `apple-music.yaml` | — | `apple-music.list` | — | 18 | 0 | 18 |
@@ -214,9 +218,9 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | Apple Podcasts | Apple | `apple-podcasts.yaml` | — | `apple-podcasts.list` | — | 3 | 0 | 3 |
 | Apple 更新 | Apple | `apple-update.yaml` | — | `apple-update.list` | — | 21 | 0 | 21 |
 | Apple News | Apple | `apple-news.yaml` | — | `apple-news.list` | — | 2 | 0 | 2 |
-| Beats | Apple | `beats.yaml` | — | `beats.list` | — | 588 | 0 | 588 |
+| Beats | Apple | `beats.yaml` | — | `beats.list` | — | 3 | 0 | 3 |
 | Apple 中国 | Apple | `apple-cn.yaml` | — | `apple-cn.list` | — | 5 | 0 | 5 |
-| Microsoft 通用 | Microsoft | `microsoft.yaml` | — | `microsoft.list` | — | 495 | 0 | 495 |
+| Microsoft 通用 | Microsoft | `microsoft.yaml` | — | `microsoft.list` | — | 496 | 0 | 496 |
 | OneDrive | Microsoft | `onedrive.yaml` | — | `onedrive.list` | — | 18 | 0 | 18 |
 | Azure | Microsoft | `azure.yaml` | — | `azure.list` | — | 151 | 0 | 151 |
 | LinkedIn | Microsoft | `linkedin.yaml` | — | `linkedin.list` | — | 12 | 0 | 12 |
@@ -234,8 +238,6 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | 阅文 | 腾讯系 | `yuewen.yaml` | — | `yuewen.list` | — | 22 | 0 | 22 |
 | 斗鱼 | 腾讯系 | `douyu.yaml` | — | `douyu.list` | — | 3 | 0 | 3 |
 | 虎牙 | 腾讯系 | `huya.yaml` | — | `huya.list` | — | 2 | 0 | 2 |
-| Google 中国 | 其他国内 | `google-cn.yaml` | — | `google-cn.list` | — | 4 | 0 | 4 |
-| Steam 国内 | 其他国内 | `steam-cn.yaml` | — | `steam-cn.list` | — | 4 | 0 | 4 |
 | Steam CDN | 其他国内 | `steam-cdn.yaml` | `steam-cdn-ip.yaml` | `steam-cdn.list` | `steam-cdn-IP.list` | 2 | 23 | 25 |
 | 小红书 | 其他国内 | `xiaohongshu.yaml` | — | `xiaohongshu.list` | — | 2 | 0 | 2 |
 | 哔哩哔哩 | 其他国内 | `bilibili.yaml` | — | `bilibili.list` | — | 5 | 0 | 5 |
@@ -273,7 +275,6 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | OPPO | 其他国内 | `oppo.yaml` | — | `oppo.list` | — | 3 | 0 | 3 |
 | vivo | 其他国内 | `vivo.yaml` | — | `vivo.list` | — | 1 | 0 | 1 |
 | 荣耀 | 其他国内 | `hihonor.yaml` | — | `hihonor.list` | — | 1 | 0 | 1 |
-| Windows 更新 | 其他国内 | `microsoft-update.yaml` | — | `microsoft-update.list` | — | 5 | 0 | 5 |
 | 政务 | 其他国内 | `gov.yaml` | — | `gov.list` | — | 1 | 0 | 1 |
 | 铁路 12306 | 其他国内 | `12306.yaml` | — | `12306.list` | — | 1 | 0 | 1 |
 | 国家税务总局 | 其他国内 | `chinatax.yaml` | — | `chinatax.list` | — | 1 | 0 | 1 |
@@ -301,7 +302,7 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 5. 含 IP 的分组有两个 rule-set（域名 + IP），`[Rule]` 里域名那条在前、IP 那条在后。
 
 ### 修改规则的正确方式
-改 `source_rules.txt`（按 `# group:` / `# app:` 分段，规则行同样只写 `类型,域名/IP`），然后重新生成 376 个规则文件：
+改 `source_rules.txt`（按 `# group:` / `# app:` 分段，规则行同样只写 `类型,域名/IP`），然后重新生成 378 个规则文件：
 
 ```bash
 python py/generate_rules.py          # 重新生成
@@ -312,7 +313,7 @@ python py/generate_rules.py --check  # 只校验，不写文件
 
 生成脚本会做这些事：
 
-- 按 `# group:` 分段把 `source_rules.txt` 渲染成 19 个 Clash YAML + 19 个 Surge LIST 的域名文件，外加 8 个分组的 IP 文件（Clash `*-ip.yaml` / Surge `*-IP.list`）
+- 按 `# group:` 分段把 `source_rules.txt` 渲染成 20 个 Clash YAML + 20 个 Surge LIST 的域名文件，外加 8 个分组的 IP 文件（Clash `*-ip.yaml` / Surge `*-IP.list`）
 - 按 `# app:` 分段再渲染一层应用级规则文件（`clash/ruleset/apps/*.yaml`、`surge/ruleset/apps/*.list`），并生成 `clash/app-providers.yaml` 与 `surge/app-rulesets.conf` 两个模板
 - 生成前校验规则格式（必须是 `类型,域名/IP`、类型合法、CIDR 合法、同组内不重复）
 - `--check` 时比对已生成文件是否与源文件同步，并核对两个主配置里的 `RULE-SET` 策略、IP 文件引用与域名文件的先后顺序，以及本 README 对照表的条数
@@ -362,7 +363,7 @@ DOMAIN-SUFFIX,openai.com
 `.github/workflows/sync-upstream.yml` 每天 UTC 03:00（以及手动触发）运行：
 
 1. `python py/sync_upstream.py` 刷新托管区块
-2. `python py/generate_rules.py` 重新生成 376 个规则文件并更新 README 对照表
+2. `python py/generate_rules.py` 重新生成 378 个规则文件并更新 README 对照表
 3. `git commit` + `git push` —— 有变化才会提交
 
 `.github/workflows/check-rules.yml` 在每次推送时校验生成文件与源文件是否同步。
@@ -373,6 +374,7 @@ DOMAIN-SUFFIX,openai.com
 |---|-----------|------|------|
 | `AI` | ChatGPT、Claude、Gemini、Copilot、Grok、Meta AI、Cursor、Windsurf、OpenRouter 等 | 代理 | |
 | `CN-AI` | DeepSeek、豆包/Coze、智谱、Kimi、通义、文心、混元、元宝、MiniMax、秘塔 | 直连 | 海外入口（`qwen.ai`、`kimi.ai`）仍在 `AI` |
+| `CN-Direct` | Google 中国、Steam 中国 CDN、Windows 更新 | 直连 | 优先级高于同名海外组，避免 `akadns.net`、`steampowered.com` 这类父域把国内直连域名吞掉 |
 | `Dev` | GitHub、GitLab、npm、PyPI、Docker、Cloudflare、Vercel、Supabase | 代理 | |
 | `Streaming` | YouTube、Netflix、Disney+、Spotify、Twitch、TikTok | 代理 | 优先于 `Google`，YouTube 相关域名归这里 |
 | `Google` | Google 全家桶（搜索、Gmail、FCM、Play、Firebase、Scholar 等） | 代理 | 不含 AI 与 YouTube 专用域名 |
@@ -399,3 +401,7 @@ DOMAIN-SUFFIX,openai.com
 - 绝大部分规则改为从上游仓库自动同步，见「上游规则与自动同步」
 - 全部规则行去掉了策略名，只保留 `类型,域名/IP` 两个字段；`IP-CIDR` 行原本带的 `no-resolve`（54 条）也一并去掉
 - 域名规则与 IP/CIDR 规则拆到不同文件，IP 文件里只有网段，`no-resolve` 不加
+
+## 许可
+
+本仓库的规则整理与生成脚本以 MIT 许可证发布，见 [LICENSE](LICENSE)。上游规则版权归各自仓库所有。

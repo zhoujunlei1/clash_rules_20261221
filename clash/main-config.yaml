@@ -39,6 +39,10 @@ rule-providers:
     type: file
     behavior: classical
     path: ./ruleset/cn-ai.yaml
+  cn-direct:
+    type: file
+    behavior: classical
+    path: ./ruleset/cn-direct.yaml
   dev:
     type: file
     behavior: classical
@@ -129,6 +133,7 @@ rules:
   - RULE-SET,crypto,Crypto-UCard
   - RULE-SET,ai,AI
   - RULE-SET,cn-ai,DIRECT
+  - RULE-SET,cn-direct,DIRECT
   - RULE-SET,dev,Dev
   - RULE-SET,streaming,Streaming
   - RULE-SET,streaming-ip,Streaming

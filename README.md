@@ -190,5 +190,5 @@ DOMAIN-SUFFIX,openai.com
 - 新增 `Gaming`（Steam/Epic/Xbox 等）、`Microsoft`（OneDrive/Teams 等）两组
 - `Meta` 组改名 `Social` 并扩容（加入 Discord、Reddit）
 - 绝大部分规则改为从上游仓库自动同步，见「上游规则与自动同步」
-- 全部规则行去掉了策略名，只保留 `类型,域名/IP`；`IP-CIDR` 行原本带的 `no-resolve`（54 条）也一并去掉，如需该行为请自行在网段后补 `,no-resolve`
-- 域名规则与 IP/CIDR 规则拆到不同文件：IP 文件里现在只有网段，加 `no-resolve` 不会再误伤域名规则，可以放心在 `source_rules.txt` 的 IP 行上补第三个字段 `,no-resolve`
+- 全部规则行去掉了策略名，只保留 `类型,域名/IP` 两个字段；`IP-CIDR` 行原本带的 `no-resolve`（54 条）也一并去掉
+- 域名规则与 IP/CIDR 规则拆到不同文件，IP 文件里只有网段，`no-resolve` 不加

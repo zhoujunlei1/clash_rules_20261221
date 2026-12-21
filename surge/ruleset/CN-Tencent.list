@@ -1,25 +1,25 @@
 # 腾讯系直连
 # QQ/微信/腾讯云/腾讯视频直播/音乐等直连
 # 共 22 条
-DOMAIN-SUFFIX,qq.com,DIRECT
-DOMAIN-SUFFIX,weixin.com,DIRECT
-DOMAIN-SUFFIX,wechat.com,DIRECT
-DOMAIN-SUFFIX,qpic.cn,DIRECT
-DOMAIN-SUFFIX,qlogo.cn,DIRECT
-DOMAIN-SUFFIX,gtimg.com,DIRECT
-DOMAIN-SUFFIX,myqcloud.com,DIRECT
-DOMAIN-SUFFIX,tencent.com,DIRECT
-DOMAIN-SUFFIX,tencent-cloud.net,DIRECT
-DOMAIN-SUFFIX,weixinbridge.com,DIRECT
-DOMAIN-SUFFIX,servicewechat.com,DIRECT
-DOMAIN-SUFFIX,dnsv1.com,DIRECT
-DOMAIN-SUFFIX,dnspod.cn,DIRECT
-DOMAIN-SUFFIX,tlivecdn.com,DIRECT
-DOMAIN-SUFFIX,qcloudcdn.com,DIRECT
-DOMAIN-SUFFIX,douyu.com,DIRECT
-DOMAIN-SUFFIX,douyucdn.cn,DIRECT
-DOMAIN-SUFFIX,douyucdn2.cn,DIRECT
-DOMAIN-SUFFIX,huya.com,DIRECT
-DOMAIN-SUFFIX,msstatic.com,DIRECT
-DOMAIN-SUFFIX,kugou.com,DIRECT
-DOMAIN-SUFFIX,kuwo.cn,DIRECT
+DOMAIN-SUFFIX,qq.com
+DOMAIN-SUFFIX,weixin.com
+DOMAIN-SUFFIX,wechat.com
+DOMAIN-SUFFIX,qpic.cn
+DOMAIN-SUFFIX,qlogo.cn
+DOMAIN-SUFFIX,gtimg.com
+DOMAIN-SUFFIX,myqcloud.com
+DOMAIN-SUFFIX,tencent.com
+DOMAIN-SUFFIX,tencent-cloud.net
+DOMAIN-SUFFIX,weixinbridge.com
+DOMAIN-SUFFIX,servicewechat.com
+DOMAIN-SUFFIX,dnsv1.com
+DOMAIN-SUFFIX,dnspod.cn
+DOMAIN-SUFFIX,tlivecdn.com
+DOMAIN-SUFFIX,qcloudcdn.com
+DOMAIN-SUFFIX,douyu.com
+DOMAIN-SUFFIX,douyucdn.cn
+DOMAIN-SUFFIX,douyucdn2.cn
+DOMAIN-SUFFIX,huya.com
+DOMAIN-SUFFIX,msstatic.com
+DOMAIN-SUFFIX,kugou.com
+DOMAIN-SUFFIX,kuwo.cn

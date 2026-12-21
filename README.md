@@ -22,9 +22,12 @@ clash_rules_20261221/
 ├── clash/
 │   ├── main-config.yaml          # 主配置示例：rule-providers + rules + 策略组注释
 │   └── ruleset/                  # 16 个 classical 规则文件（类型+域名/IP，不含策略）
-└── surge/
+├── surge/
     ├── main-config.conf          # Surge [Rule] / [Proxy Group] 片段
     └── ruleset/                  # 16 个 .list 规则文件（类型+域名/IP，不含策略）
+└── py/
+    ├── generate_rules.py         # 生成脚本：source_rules.txt → 32 个规则文件
+    └── README.md                 # 脚本用法与校验项说明
 ```
 
 ## 文件对照表
@@ -71,7 +74,22 @@ clash_rules_20261221/
 4. 规则文件也可以改写成远程 URL：`RULE-SET, https://your-host/AI.list, AI`。
 
 ### 修改规则的正确方式
-改 `source_rules.txt`（按 `# group:` 分段，规则行同样只写 `类型,域名/IP`），然后重新跑生成脚本即可；不要直接手改 16 个文件，容易两边不一致。分组与策略的对应关系见上面的对照表，以及主配置里的 `RULE-SET` 行。
+改 `source_rules.txt`（按 `# group:` 分段，规则行同样只写 `类型,域名/IP`），然后重新生成 32 个规则文件：
+
+```bash
+python py/generate_rules.py          # 重新生成
+python py/generate_rules.py --check  # 只校验，不写文件
+```
+
+不要直接手改 `clash/ruleset/` 和 `surge/ruleset/` 里的文件，生成脚本会覆盖它们。
+
+生成脚本会做这些事：
+
+- 按 `# group:` 分段把 `source_rules.txt` 渲染成 16 个 Clash YAML + 16 个 Surge LIST
+- 生成前校验规则格式（必须是 `类型,域名/IP`、类型合法、CIDR 合法、同组内不重复）
+- `--check` 时比对已生成文件是否与源文件同步，并核对两个主配置里的 `RULE-SET` 策略与本 README 对照表的条数
+
+分组与策略的对应关系写在脚本的 `GROUPS` 表里（分组 → Clash 文件名 / Surge 文件名 / 策略名 / 头部注释），落到主配置的 `RULE-SET` 行上。仓库还带了一条 GitHub Actions 工作流（`.github/workflows/check-rules.yml`），每次推送都会跑 `--check`，防止规则文件与源文件脱节。
 
 ## 与原始规则相比的修正
 

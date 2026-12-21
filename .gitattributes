@@ -1,0 +1,6 @@
+# 规则文件、配置与脚本统一使用 LF：
+# Windows 上 core.autocrlf=true 会把 LF 换成 CRLF，导致 py/generate_rules.py --check 误报
+* text=auto eol=lf
+
+# MRS 为二进制规则集
+*.mrs binary

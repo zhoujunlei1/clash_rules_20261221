@@ -47,6 +47,7 @@ class Group:
     """One rule group and everything needed to render its two output files."""
 
     name: str          # group name in source_rules.txt
+    label: str         # short Chinese name used in the README table
     clash: str         # clash/ruleset/<clash>.yaml
     surge: str         # surge/ruleset/<surge>.list
     policy: str        # policy applied at the RULE-SET reference
@@ -56,39 +57,43 @@ class Group:
 
 # Order is the priority order used by the main configs.
 GROUPS: tuple[Group, ...] = (
-    Group("LAN", "lan", "LAN", "DIRECT",
+    Group("LAN", "内网", "lan", "LAN", "DIRECT",
           "内网/保留地址，直连", "内网与保留地址直连"),
-    Group("AdBlock", "adblock", "AdBlock", "AdBlock",
+    Group("AdBlock", "广告拦截", "adblock", "AdBlock", "AdBlock",
           "广告与追踪域名，走拦截组", "广告与追踪域名，走拦截策略（reject/AdBlock）"),
-    Group("CN-Finance", "cn-finance", "CN-Finance", "DIRECT",
+    Group("CN-Finance", "国内金融", "cn-finance", "CN-Finance", "DIRECT",
           "国内银行/支付/券商/征信，直连", "国内银行、支付、券商、征信等金融域名直连"),
-    Group("Finance", "finance", "Finance", "Finance-Bank",
+    Group("Finance", "境外金融", "finance", "Finance", "Finance-Bank",
           "境外银行与金融服务", "境外银行、汇款、券商、支付与 KYC 服务"),
-    Group("Crypto", "crypto", "Crypto", "Crypto-UCard",
+    Group("Crypto", "加密/U 卡", "crypto", "Crypto", "Crypto-UCard",
           "交易所/U 卡/钱包/链上浏览器", "加密交易所、U 卡、钱包、行情与区块浏览器"),
-    Group("AI", "ai", "AI", "AI",
+    Group("AI", "AI", "ai", "AI", "AI",
           "AI 服务", "AI 模型、对话、编程与生成类服务"),
-    Group("CN-AI", "cn-ai", "CN-AI", "DIRECT",
+    Group("CN-AI", "国内 AI", "cn-ai", "CN-AI", "DIRECT",
           "国内 AI 服务，直连", "国内大模型、AI 编程与应用平台，直连不代理"),
-    Group("Dev", "dev", "Dev", "Dev",
-          "开发者平台与工具", "GitHub、包管理、Docker、Cloudflare/Vercel、Discord 等"),
-    Group("Google", "google", "Google", "Google-Dev",
-          "Google 通用服务", "Google 通用服务（非 AI、非 YouTube 专用域名）"),
-    Group("Streaming", "streaming", "Streaming", "Streaming",
-          "流媒体与短视频", "YouTube、Netflix、Twitch、TikTok、Spotify"),
-    Group("X-Telegram", "x-telegram", "X-Telegram", "X-Telegram",
+    Group("Dev", "开发", "dev", "Dev", "Dev",
+          "开发者平台与工具", "GitHub、GitLab、包管理、Docker、Cloudflare/Vercel 等"),
+    Group("Streaming", "流媒体", "streaming", "Streaming", "Streaming",
+          "流媒体与短视频", "YouTube、Netflix、Disney+、Spotify、Twitch、TikTok"),
+    Group("Google", "Google", "google", "Google", "Google-Dev",
+          "Google 通用服务", "Google 全家桶（不含 AI 与 YouTube 专用域名）"),
+    Group("Gaming", "游戏平台", "gaming", "Gaming", "Gaming",
+          "游戏平台", "Steam、Epic、Xbox、PlayStation、Nintendo、Riot、暴雪、育碧、EA 等"),
+    Group("X-Telegram", "X/Telegram", "x-telegram", "X-Telegram", "X-Telegram",
           "X/Twitter 与 Telegram", "X/Twitter 与 Telegram（含官方 IP 段）"),
-    Group("Meta", "meta", "Meta", "Meta",
-          "Meta 系社交", "Facebook、Instagram、WhatsApp、Threads"),
-    Group("Apple", "apple", "Apple", "Apple",
+    Group("Social", "社交平台", "social", "Social", "Social",
+          "社交平台", "Facebook、Instagram、WhatsApp、Threads、Discord、Reddit"),
+    Group("Apple", "Apple", "apple", "Apple", "Apple",
           "Apple 服务", "Apple 全家桶（含 17.0.0.0/8）"),
-    Group("CN-ByteDance", "cn-bytedance", "CN-ByteDance", "DIRECT",
+    Group("Microsoft", "Microsoft", "microsoft", "Microsoft", "DIRECT",
+          "微软服务，直连", "Microsoft 365、OneDrive、Teams、Outlook、SharePoint、Azure"),
+    Group("CN-ByteDance", "字节系", "cn-bytedance", "CN-ByteDance", "DIRECT",
           "字节系直连", "抖音/今日头条/西瓜/火山等字节国内域名直连"),
-    Group("CN-Tencent", "cn-tencent", "CN-Tencent", "DIRECT",
+    Group("CN-Tencent", "腾讯系", "cn-tencent", "CN-Tencent", "DIRECT",
           "腾讯系直连", "QQ/微信/腾讯云/腾讯视频直播/音乐等直连"),
-    Group("CN-Alibaba", "cn-alibaba", "CN-Alibaba", "DIRECT",
+    Group("CN-Alibaba", "阿里系", "cn-alibaba", "CN-Alibaba", "DIRECT",
           "阿里系直连", "淘宝/阿里云/CDN/钉钉/飞书/夸克/网盘等直连"),
-    Group("CN-Other", "cn-other", "CN-Other", "DIRECT",
+    Group("CN-Other", "其他国内", "cn-other", "CN-Other", "DIRECT",
           "其他国内常用直连", "小红书/B站/快手/电商/出行/政务/云盘/IoT 等直连"),
 )
 
@@ -168,6 +173,17 @@ def expected_outputs(root: Path, groups: dict[str, list[str]]) -> dict[Path, str
     return outputs
 
 
+def find_orphans(root: Path, outputs: dict[Path, str]) -> list[Path]:
+    """Rule files left over from a renamed or removed group."""
+    expected = {root / relative for relative in outputs}
+    orphans: list[Path] = []
+    for directory, pattern in ((CLASH_DIR, "*.yaml"), (SURGE_DIR, "*.list")):
+        for path in sorted((root / directory).glob(pattern)):
+            if path not in expected:
+                orphans.append(path)
+    return orphans
+
+
 def check_main_configs(root: Path) -> list[str]:
     """Verify both main configs reference every group with the expected policy."""
     failures: list[str] = []
@@ -207,22 +223,59 @@ def check_main_configs(root: Path) -> list[str]:
     return failures
 
 
+def render_readme_table(groups: dict[str, list[str]]) -> str:
+    """Render the README file-comparison table from the group table."""
+    lines = [
+        "| # | 分组 | Clash 文件 | Surge 文件 | 条数 | 策略 |",
+        "|---|------|-----------|-----------|-----:|------|",
+    ]
+    for index, group in enumerate(GROUPS, 1):
+        count = len(groups.get(group.name, []))
+        lines.append(
+            f"| {index} | {group.label} | `{group.clash}.yaml` | `{group.surge}.list` "
+            f"| {count} | {group.policy} |"
+        )
+    return "\n".join(lines)
+
+
+README_TABLE = re.compile(
+    r"\| # \| 分组 \| Clash 文件 \| Surge 文件 \| 条数 \| 策略 \|\n"
+    r"\|[-: |]+\|\n"
+    r"(?:\|.*\n)*"
+)
+
+
+def update_readme_text(text: str, groups: dict[str, list[str]]) -> str:
+    """Refresh the generated numbers and the file table in a README."""
+    total = sum(len(rules) for rules in groups.values())
+    count = len(GROUPS)
+    files = count * 2
+    text = README_TABLE.sub(render_readme_table(groups) + "\n", text, count=1)
+    text = re.sub(r"共 \*\*\d+ 个策略组 / \d+ 条规则\*\*",
+                  f"共 **{count} 个策略组 / {total} 条规则**", text)
+    text = re.sub(r"合计 \d+ 条", f"合计 {total} 条", text)
+    text = re.sub(r"\d+ 个策略组 / \d+ 条规则", f"{count} 个策略组 / {total} 条规则", text)
+    text = re.sub(r"\d+ 个 Clash 规则集", f"{count} 个 Clash 规则集", text)
+    text = re.sub(r"\d+ 个 Surge 规则集", f"{count} 个 Surge 规则集", text)
+    text = re.sub(r"\d+ 个 classical 规则文件", f"{count} 个 classical 规则文件", text)
+    text = re.sub(r"\d+ 个 \.list 规则文件", f"{count} 个 .list 规则文件", text)
+    text = re.sub(r"重新生成 \d+ 个规则文件", f"重新生成 {files} 个规则文件", text)
+    text = re.sub(r"→ \d+ 个规则文件", f"→ {files} 个规则文件", text)
+    text = re.sub(r"重新生成 \d+ 个规则集", f"重新生成 {files} 个规则集", text)
+    text = re.sub(r"渲染成 \d+ 个 Clash YAML \+ \d+ 个 Surge LIST",
+                  f"渲染成 {count} 个 Clash YAML + {count} 个 Surge LIST", text)
+    text = re.sub(r"\d+ 个规则文件与 `source_rules\.txt`",
+                  f"{files} 个规则文件与 `source_rules.txt`", text)
+    return text
+
+
 def check_readme_counts(root: Path, groups: dict[str, list[str]]) -> list[str]:
-    """Keep the rule-count column of the README table in sync with the source."""
+    """Keep the README table and the rule counts in sync with the source."""
     failures: list[str] = []
     readme = (root / README_FILE).read_text(encoding="utf-8")
-    rows = re.findall(r"^\|\s*\d+\s*\|.*?\|\s*`?([a-z0-9-]+)\.yaml`?\s*\|.*?\|\s*(\d+)\s*\|", readme, re.MULTILINE)
-    if not rows:
-        failures.append(f"{README_FILE}: rule-count table not found")
-        return failures
-    for clash_name, count in rows:
-        group = next((g for g in GROUPS if g.clash == clash_name), None)
-        if group is None:
-            failures.append(f"{README_FILE}: unknown rule set {clash_name}.yaml")
-            continue
-        actual = len(groups.get(group.name, []))
-        if int(count) != actual:
-            failures.append(f"{README_FILE}: {group.name} shows {count} rules, source has {actual}")
+    table = render_readme_table(groups)
+    if table not in readme:
+        failures.append(f"{README_FILE}: file table does not match the source rules")
     return failures
 
 
@@ -262,9 +315,10 @@ def main() -> int:
             validate_rule(group.name, rule)
         seen: set[str] = set()
         for rule in groups.get(group.name, []):
-            if rule in seen:
-                raise ValueError(f"{group.name}: duplicate rule: {rule}")
-            seen.add(rule)
+            value = rule.split(",", 1)[1].strip().lower()
+            if value in seen:
+                raise ValueError(f"{group.name}: duplicate rule value: {rule}")
+            seen.add(value)
 
     outputs = expected_outputs(root, groups)
     failures: list[str] = []
@@ -276,6 +330,8 @@ def main() -> int:
                 failures.append(f"missing generated file: {relative}")
             elif destination.read_text(encoding="utf-8") != expected:
                 failures.append(f"stale generated file: {relative}")
+        for orphan in find_orphans(root, outputs):
+            failures.append(f"orphaned generated file: {orphan.relative_to(root)}")
         failures.extend(check_main_configs(root))
         failures.extend(check_readme_counts(root, groups))
         if failures:
@@ -289,6 +345,16 @@ def main() -> int:
         destination = root / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(content, encoding="utf-8", newline="\n")
+
+    for orphan in find_orphans(root, outputs):
+        orphan.unlink()
+        print(f"Removed orphaned rule file: {orphan.relative_to(root)}")
+
+    for readme in (root / README_FILE, root / "py" / "README.md"):
+        if readme.exists():
+            updated = update_readme_text(readme.read_text(encoding="utf-8"), groups)
+            if updated != readme.read_text(encoding="utf-8"):
+                readme.write_text(updated, encoding="utf-8", newline="\n")
 
     message = f"Generated {len(outputs)} rule files."
     if args.mrs:

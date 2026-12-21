@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Mihomo 二进制规则集（用 --mrs 生成，按需提交）
+*.mrs
+

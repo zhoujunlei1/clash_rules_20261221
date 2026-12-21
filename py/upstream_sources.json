@@ -1,0 +1,599 @@
+{
+  "_comment": [
+    "上游规则源清单。py/sync_upstream.py 按此清单抓取并规范化规则，写入 source_rules.txt",
+    "的 # >>> upstream >>> 托管区块。分组决定规则落到哪个策略组，exclude 是正则黑名单。",
+    "新增数据源时用 'id' 唯一标识，'format' 支持 v2fly / clash / surge / list。"
+  ],
+  "v2fly_base": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+  "v2fly_index": "https://api.github.com/repos/v2fly/domain-list-community/git/trees/master?recursive=1",
+  "sources": [
+    {
+      "id": "v2fly/category-ai-!cn",
+      "format": "v2fly",
+      "file": "category-ai-!cn",
+      "group": "AI",
+      "type": "DOMAIN-SUFFIX",
+      "exclude": [
+        "^oaistatsig\\.com$",
+        "^oystermercury\\.top$",
+        "^crixet\\.com$"
+      ]
+    },
+    {
+      "id": "sukkaw/ai",
+      "format": "surge",
+      "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
+      "group": "AI"
+    },
+    {
+      "id": "acl4ssr/AI",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/AI.yaml",
+      "group": "AI",
+      "exclude": [
+        "^auth0\\.com$",
+        "^intercom\\.io$",
+        "^intercomcdn\\.com$",
+        "^identrust\\.com$",
+        "^featuregates\\.org$",
+        "^events\\.statsigapi\\.net$",
+        "^client-api\\.arkoselabs\\.com$",
+        "^apis\\.google\\.com$",
+        "^sentry\\.io$",
+        "^challenges\\.cloudflare\\.com$"
+      ]
+    },
+    {
+      "id": "v2fly/category-ai-cn",
+      "format": "v2fly",
+      "file": "category-ai-cn",
+      "group": "CN-AI",
+      "type": "DOMAIN-SUFFIX",
+      "exclude": [
+        "^cozetest\\d*\\.cn$",
+        "^coze-dns-01\\.com$",
+        "^dbbuilding\\.fun$",
+        "^building\\.fun$",
+        "^api-building\\.fun$",
+        "^instreet\\.com$",
+        "^myparallelstory\\.com$",
+        "^oceancloudapi\\.com$",
+        "^obriccloud\\.com$",
+        "^obricclouddw\\.com$",
+        "^pixeldance\\.com$",
+        "^maoxiangai\\.com$",
+        "^picpic-ai\\.cn$",
+        "^mcdemo\\.show$",
+        "^mchost\\.guru$",
+        "^mcprev\\.cn$",
+        "^tcwqqdy\\.guru$",
+        "^trae\\.guru$"
+      ]
+    },
+    {
+      "id": "v2fly/github",
+      "format": "v2fly",
+      "file": "github",
+      "group": "Dev",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/docker",
+      "format": "v2fly",
+      "file": "docker",
+      "group": "Dev",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "acl4ssr/Github",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Github.yaml",
+      "group": "Dev"
+    },
+    {
+      "id": "acl4ssr/Docker",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Docker.yaml",
+      "group": "Dev"
+    },
+    {
+      "id": "acl4ssr/Developer",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Developer.yaml",
+      "group": "Dev",
+      "exclude": [
+        "^reddit\\.com$",
+        "^redd\\.it$"
+      ]
+    },
+    {
+      "id": "v2fly/youtube",
+      "format": "v2fly",
+      "file": "youtube",
+      "group": "Streaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/netflix",
+      "format": "v2fly",
+      "file": "netflix",
+      "group": "Streaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/disney",
+      "format": "v2fly",
+      "file": "disney",
+      "group": "Streaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/spotify",
+      "format": "v2fly",
+      "file": "spotify",
+      "group": "Streaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "acl4ssr/YouTube",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/YouTube.yaml",
+      "group": "Streaming"
+    },
+    {
+      "id": "acl4ssr/YouTubeMusic",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/YouTubeMusic.yaml",
+      "group": "Streaming"
+    },
+    {
+      "id": "acl4ssr/Netflix",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Netflix.yaml",
+      "group": "Streaming"
+    },
+    {
+      "id": "acl4ssr/DisneyPlus",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/DisneyPlus.yaml",
+      "group": "Streaming"
+    },
+    {
+      "id": "acl4ssr/Spotify",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Spotify.yaml",
+      "group": "Streaming"
+    },
+    {
+      "id": "acl4ssr/Twitch",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Twitch.yaml",
+      "group": "Streaming"
+    },
+    {
+      "id": "acl4ssr/TikTok",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/TikTok.yaml",
+      "group": "Streaming"
+    },
+    {
+      "id": "v2fly/google",
+      "format": "v2fly",
+      "file": "google",
+      "group": "Google",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/googlefcm",
+      "format": "v2fly",
+      "file": "googlefcm",
+      "group": "Google",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/google-play",
+      "format": "v2fly",
+      "file": "google-play",
+      "group": "Google",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "acl4ssr/Google",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Google.yaml",
+      "group": "Google"
+    },
+    {
+      "id": "acl4ssr/GoogleFCM",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/GoogleFCM.yaml",
+      "group": "Google"
+    },
+    {
+      "id": "v2fly/steam",
+      "format": "v2fly",
+      "file": "steam",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX",
+      "exclude": [
+        "^steamcontent\\.com$",
+        "^cm\\.steampowered\\.com$",
+        "^steamcdn-a\\.akamaihd\\.net$",
+        "^steamserver\\.net$"
+      ]
+    },
+    {
+      "id": "v2fly/steaminventoryhelper",
+      "format": "v2fly",
+      "file": "steaminventoryhelper",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/epicgames",
+      "format": "v2fly",
+      "file": "epicgames",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/epicbrowser",
+      "format": "v2fly",
+      "file": "epicbrowser",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/xbox",
+      "format": "v2fly",
+      "file": "xbox",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/playstation",
+      "format": "v2fly",
+      "file": "playstation",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/nintendo",
+      "format": "v2fly",
+      "file": "nintendo",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/riot",
+      "format": "v2fly",
+      "file": "riot",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/blizzard",
+      "format": "v2fly",
+      "file": "blizzard",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/ubisoft",
+      "format": "v2fly",
+      "file": "ubisoft",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/gog",
+      "format": "v2fly",
+      "file": "gog",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/itchio",
+      "format": "v2fly",
+      "file": "itchio",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/origin",
+      "format": "v2fly",
+      "file": "origin",
+      "group": "Gaming",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "acl4ssr/Steam",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Steam.yaml",
+      "group": "Gaming",
+      "exclude": [
+        "^steamcontent\\.com$",
+        "^cm\\.steampowered\\.com$",
+        "^steamcdn-a\\.akamaihd\\.net$",
+        "^steamserver\\.net$"
+      ]
+    },
+    {
+      "id": "acl4ssr/SteamRegionCheck",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/SteamRegionCheck.yaml",
+      "group": "Gaming"
+    },
+    {
+      "id": "acl4ssr/Epic",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Epic.yaml",
+      "group": "Gaming"
+    },
+    {
+      "id": "acl4ssr/Xbox",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Xbox.yaml",
+      "group": "Gaming"
+    },
+    {
+      "id": "acl4ssr/Nintendo",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Nintendo.yaml",
+      "group": "Gaming"
+    },
+    {
+      "id": "acl4ssr/Blizzard",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Blizzard.yaml",
+      "group": "Gaming"
+    },
+    {
+      "id": "acl4ssr/Origin",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Origin.yaml",
+      "group": "Gaming"
+    },
+    {
+      "id": "acl4ssr/Sony",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Sony.yaml",
+      "group": "Gaming"
+    },
+    {
+      "id": "v2fly/twitter",
+      "format": "v2fly",
+      "file": "twitter",
+      "group": "X-Telegram",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/telegram",
+      "format": "v2fly",
+      "file": "telegram",
+      "group": "X-Telegram",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "acl4ssr/Twitter",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Twitter.yaml",
+      "group": "X-Telegram"
+    },
+    {
+      "id": "acl4ssr/Telegram",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Telegram.yaml",
+      "group": "X-Telegram"
+    },
+    {
+      "id": "sukkaw/telegram",
+      "format": "surge",
+      "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/telegram.conf",
+      "group": "X-Telegram"
+    },
+    {
+      "id": "v2fly/discord",
+      "format": "v2fly",
+      "file": "discord",
+      "group": "Social",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/reddit",
+      "format": "v2fly",
+      "file": "reddit",
+      "group": "Social",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/facebook",
+      "format": "v2fly",
+      "file": "facebook",
+      "group": "Social",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/instagram",
+      "format": "v2fly",
+      "file": "instagram",
+      "group": "Social",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "acl4ssr/Discord",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Discord.yaml",
+      "group": "Social"
+    },
+    {
+      "id": "acl4ssr/Reddit",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Reddit.yaml",
+      "group": "Social"
+    },
+    {
+      "id": "acl4ssr/Facebook",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Facebook.yaml",
+      "group": "Social"
+    },
+    {
+      "id": "acl4ssr/Instagram",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Instagram.yaml",
+      "group": "Social"
+    },
+    {
+      "id": "v2fly/apple",
+      "format": "v2fly",
+      "file": "apple",
+      "group": "Apple",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/apple-pki",
+      "format": "v2fly",
+      "file": "apple-pki",
+      "group": "Apple",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/apple-update",
+      "format": "v2fly",
+      "file": "apple-update",
+      "group": "Apple",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/apple-music",
+      "format": "v2fly",
+      "file": "apple-music",
+      "group": "Apple",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/apple-tvplus",
+      "format": "v2fly",
+      "file": "apple-tvplus",
+      "group": "Apple",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/apple-podcasts",
+      "format": "v2fly",
+      "file": "apple-podcasts",
+      "group": "Apple",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "acl4ssr/Apple",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Apple.yaml",
+      "group": "Apple"
+    },
+    {
+      "id": "sukkaw/apple_services",
+      "format": "surge",
+      "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_services.conf",
+      "group": "Apple"
+    },
+    {
+      "id": "sukkaw/apple_cn",
+      "format": "surge",
+      "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_cn.conf",
+      "group": "Apple"
+    },
+    {
+      "id": "v2fly/microsoft",
+      "format": "v2fly",
+      "file": "microsoft",
+      "group": "Microsoft",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/microsoft-pki",
+      "format": "v2fly",
+      "file": "microsoft-pki",
+      "group": "Microsoft",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/linkedin",
+      "format": "v2fly",
+      "file": "linkedin",
+      "group": "Microsoft",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/onedrive",
+      "format": "v2fly",
+      "file": "onedrive",
+      "group": "Microsoft",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "acl4ssr/Microsoft",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Microsoft.yaml",
+      "group": "Microsoft"
+    },
+    {
+      "id": "acl4ssr/OneDrive",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/OneDrive.yaml",
+      "group": "Microsoft"
+    },
+    {
+      "id": "sukkaw/microsoft",
+      "format": "surge",
+      "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/microsoft.conf",
+      "group": "Microsoft"
+    },
+    {
+      "id": "v2fly/tencent",
+      "format": "v2fly",
+      "file": "tencent",
+      "group": "CN-Tencent",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/tencent-games",
+      "format": "v2fly",
+      "file": "tencent-games",
+      "group": "CN-Tencent",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "v2fly/tencent-tme",
+      "format": "v2fly",
+      "file": "tencent-tme",
+      "group": "CN-Tencent",
+      "type": "DOMAIN-SUFFIX"
+    },
+    {
+      "id": "acl4ssr/Wechat",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Wechat.yaml",
+      "group": "CN-Tencent"
+    },
+    {
+      "id": "acl4ssr/GoogleCN",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/GoogleCN.yaml",
+      "group": "CN-Other"
+    },
+    {
+      "id": "acl4ssr/SteamCN",
+      "format": "clash",
+      "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/SteamCN.yaml",
+      "group": "CN-Other"
+    },
+    {
+      "id": "aethersailor/Steam_CDN",
+      "format": "list",
+      "url": "https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/Steam_CDN.list",
+      "group": "CN-Other"
+    }
+  ]
+}

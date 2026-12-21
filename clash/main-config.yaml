@@ -39,26 +39,34 @@ rule-providers:
     type: file
     behavior: classical
     path: ./ruleset/dev.yaml
-  google:
-    type: file
-    behavior: classical
-    path: ./ruleset/google.yaml
   streaming:
     type: file
     behavior: classical
     path: ./ruleset/streaming.yaml
+  google:
+    type: file
+    behavior: classical
+    path: ./ruleset/google.yaml
+  gaming:
+    type: file
+    behavior: classical
+    path: ./ruleset/gaming.yaml
   x-telegram:
     type: file
     behavior: classical
     path: ./ruleset/x-telegram.yaml
-  meta:
+  social:
     type: file
     behavior: classical
-    path: ./ruleset/meta.yaml
+    path: ./ruleset/social.yaml
   apple:
     type: file
     behavior: classical
     path: ./ruleset/apple.yaml
+  microsoft:
+    type: file
+    behavior: classical
+    path: ./ruleset/microsoft.yaml
   cn-bytedance:
     type: file
     behavior: classical
@@ -76,7 +84,8 @@ rule-providers:
     behavior: classical
     path: ./ruleset/cn-other.yaml
 
-# 顺序即优先级：内网 → 广告 → 金融 → 加密 → AI → 国内 AI → 开发/Google → 流媒体/社交 → Apple → 国内 → 兜底
+# 顺序即优先级：内网 → 广告 → 金融 → 加密 → AI → 国内 AI → 开发 → 流媒体 → Google
+#              → 游戏 → X/Telegram → 社交 → Apple → 微软 → 国内 → 兜底
 rules:
   - RULE-SET,lan,DIRECT
   - RULE-SET,adblock,AdBlock
@@ -86,11 +95,13 @@ rules:
   - RULE-SET,ai,AI
   - RULE-SET,cn-ai,DIRECT
   - RULE-SET,dev,Dev
-  - RULE-SET,google,Google-Dev
   - RULE-SET,streaming,Streaming
+  - RULE-SET,google,Google-Dev
+  - RULE-SET,gaming,Gaming
   - RULE-SET,x-telegram,X-Telegram
-  - RULE-SET,meta,Meta
+  - RULE-SET,social,Social
   - RULE-SET,apple,Apple
+  - RULE-SET,microsoft,DIRECT
   - RULE-SET,cn-bytedance,DIRECT
   - RULE-SET,cn-tencent,DIRECT
   - RULE-SET,cn-alibaba,DIRECT
@@ -116,6 +127,12 @@ rules:
 #   - name: AI
 #     type: select
 #     proxies: [PROXY, 美国节点, 日本节点]
+#   - name: Social
+#     type: select
+#     proxies: [PROXY, 美国节点, 日本节点]
+#   - name: Gaming
+#     type: select
+#     proxies: [PROXY, 香港节点, 日本节点]
 #   - name: Google-Dev
 #     type: select
 #     proxies: [PROXY, 自动选择]

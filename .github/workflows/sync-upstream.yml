@@ -1,0 +1,49 @@
+name: sync-upstream
+
+on:
+  schedule:
+    # 每天 UTC 03:00 抓一次上游规则
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [upstream-sync]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Refresh rules from upstream sources
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync upstream sources into source_rules.txt
+        run: python py/sync_upstream.py
+
+      - name: Regenerate rule files and README
+        run: python py/generate_rules.py
+
+      - name: Verify generated files are in sync
+        run: python py/generate_rules.py --check
+
+      - name: Commit and push
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Upstream sources unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: sync upstream rule sources"
+          git push
+

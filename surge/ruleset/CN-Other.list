@@ -1,6 +1,6 @@
 # 其他国内常用直连
 # 小红书/B站/快手/电商/出行/政务/云盘/IoT 等直连
-# 共 122 条
+# 共 146 条
 DOMAIN-SUFFIX,xiaohongshu.com
 DOMAIN-SUFFIX,xhscdn.com
 DOMAIN-SUFFIX,bilibili.com
@@ -69,14 +69,7 @@ DOMAIN-SUFFIX,chinamobile.com
 DOMAIN-SUFFIX,10086.cn
 DOMAIN-SUFFIX,189.cn
 DOMAIN-SUFFIX,10010.com
-DOMAIN-SUFFIX,deepseek.com
-DOMAIN-SUFFIX,moonshot.cn
-DOMAIN-SUFFIX,doubao.com
-DOMAIN-SUFFIX,coze.cn
-DOMAIN-SUFFIX,tongyi.com
 DOMAIN-SUFFIX,xfyun.cn
-DOMAIN-SUFFIX,bigmodel.cn
-DOMAIN-SUFFIX,zhipuai.cn
 DOMAIN-SUFFIX,didiglobal.com
 DOMAIN-SUFFIX,didichuxing.com
 DOMAIN-SUFFIX,xiaojukeji.com
@@ -113,8 +106,6 @@ DOMAIN-SUFFIX,oppo.com
 DOMAIN-SUFFIX,vivo.com.cn
 DOMAIN-SUFFIX,hihonor.com
 DOMAIN-SUFFIX,vmall.com
-DOMAIN-SUFFIX,steamcontent.com
-DOMAIN-SUFFIX,steamserver.net
 DOMAIN-SUFFIX,windowsupdate.com
 DOMAIN-SUFFIX,update.microsoft.com
 DOMAIN-SUFFIX,msftconnecttest.com
@@ -123,3 +114,36 @@ DOMAIN-SUFFIX,officecdn.microsoft.com
 DOMAIN-SUFFIX,gov.cn
 DOMAIN-SUFFIX,12306.cn
 DOMAIN-SUFFIX,chinatax.gov.cn
+DOMAIN-SUFFIX,ci.android.com
+DOMAIN-SUFFIX,settings.crashlytics.com
+DOMAIN-SUFFIX,toolbarqueries.google.com
+DOMAIN-SUFFIX,tools.l.google.com
+DOMAIN,dl.steam.ksyna.com
+DOMAIN,steampipe.steamcontent.tnkjmec.com
+DOMAIN-SUFFIX,cm.steampowered.com
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN-SUFFIX,steamcdn-a.akamaihd.net
+DOMAIN-SUFFIX,steamserver.net
+IP-CIDR,45.121.184.0/24
+IP-CIDR,103.10.124.0/23
+IP-CIDR,103.28.54.0/24
+IP-CIDR,146.66.152.0/24
+IP-CIDR,146.66.155.0/24
+IP-CIDR,153.254.86.0/24
+IP-CIDR,155.133.224.0/22
+IP-CIDR,155.133.230.0/24
+IP-CIDR,155.133.232.0/23
+IP-CIDR,155.133.234.0/24
+IP-CIDR,155.133.236.0/22
+IP-CIDR,155.133.240.0/23
+IP-CIDR,155.133.244.0/23
+IP-CIDR,155.133.246.0/24
+IP-CIDR,155.133.248.0/21
+IP-CIDR,162.254.192.0/21
+IP-CIDR,185.25.182.0/23
+IP-CIDR,190.217.32.0/22
+IP-CIDR,192.69.96.0/22
+IP-CIDR,205.196.6.0/24
+IP-CIDR,208.64.200.0/22
+IP-CIDR,208.78.164.0/22
+IP-CIDR,205.185.194.0/24

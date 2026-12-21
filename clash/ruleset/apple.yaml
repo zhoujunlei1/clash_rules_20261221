@@ -1,6 +1,6 @@
 # Apple 服务
 # Apple 全家桶（含 17.0.0.0/8）
-# 来源：整理自用户原始规则（1708 条）
+# 来源：整理自用户原始规则（1698 条）
 
 payload:
   - 'DOMAIN-SUFFIX,news.apple.com'
@@ -1695,16 +1695,6 @@ payload:
   - 'DOMAIN,www.apple.com.edgekey.net.globalredir.akadns.net'
   - 'DOMAIN-SUFFIX,akadns.net'
   - 'DOMAIN-SUFFIX,appstore.com'
-  - 'IP-CIDR,17.0.0.0/8'
-  - 'IP-CIDR,63.92.224.0/19'
-  - 'IP-CIDR,65.199.22.0/23'
-  - 'IP-CIDR,139.178.128.0/18'
-  - 'IP-CIDR,144.178.0.0/19'
-  - 'IP-CIDR,144.178.36.0/22'
-  - 'IP-CIDR,144.178.48.0/20'
-  - 'IP-CIDR,192.35.50.0/24'
-  - 'IP-CIDR,198.183.17.0/24'
-  - 'IP-CIDR,205.180.175.0/24'
   - 'DOMAIN-SUFFIX,organicfruitapps.com'
   - 'DOMAIN-SUFFIX,cn.apple.com'
   - 'DOMAIN,api.smoot.apple.cn'

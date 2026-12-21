@@ -1,16 +1,8 @@
 # 内网/保留地址，直连
 # 内网与保留地址直连
-# 来源：整理自用户原始规则（11 条）
+# 来源：整理自用户原始规则（3 条）
 
 payload:
   - 'DOMAIN-SUFFIX,local'
   - 'DOMAIN-SUFFIX,lan'
   - 'DOMAIN-SUFFIX,home.arpa'
-  - 'IP-CIDR,192.168.0.0/16'
-  - 'IP-CIDR,10.0.0.0/8'
-  - 'IP-CIDR,172.16.0.0/12'
-  - 'IP-CIDR,100.64.0.0/10'
-  - 'IP-CIDR,127.0.0.0/8'
-  - 'IP-CIDR,169.254.0.0/16'
-  - 'IP-CIDR,224.0.0.0/4'
-  - 'IP-CIDR,255.255.255.255/32'

@@ -1,6 +1,6 @@
 # 腾讯系直连
 # QQ/微信/腾讯云/腾讯视频直播/音乐等直连
-# 来源：整理自用户原始规则（648 条）
+# 来源：整理自用户原始规则（639 条）
 
 payload:
   - 'DOMAIN-SUFFIX,douyu.com'
@@ -642,12 +642,3 @@ payload:
   - 'DOMAIN-SUFFIX,wxapp.tc.qq.com'
   - 'DOMAIN-SUFFIX,wechatlegal.net'
   - 'DOMAIN-SUFFIX,wechatpay.com'
-  - 'IP-CIDR,101.32.104.4/32'
-  - 'IP-CIDR,101.32.104.41/32'
-  - 'IP-CIDR,101.32.104.56/32'
-  - 'IP-CIDR,101.32.118.25/32'
-  - 'IP-CIDR,101.32.133.16/32'
-  - 'IP-CIDR,101.32.133.53/32'
-  - 'IP-CIDR,101.32.133.209/32'
-  - 'IP-CIDR,129.226.3.47/32'
-  - 'IP-CIDR,129.226.107.244/32'

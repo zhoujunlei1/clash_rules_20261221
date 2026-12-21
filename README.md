@@ -21,38 +21,52 @@ clash_rules_20261221/
 ├── source_rules.txt              # 整理后的原始规则（分组注释版，唯一真源）
 ├── clash/
 │   ├── main-config.yaml          # 主配置示例：rule-providers + rules + 策略组注释
-│   └── ruleset/                  # 19 个 classical 规则文件（类型+域名/IP，不含策略）
+│   └── ruleset/                  # 19 个域名规则文件 + 8 个 IP 规则文件（不含策略）
 ├── surge/
     ├── main-config.conf          # Surge [Rule] / [Proxy Group] 片段
-    └── ruleset/                  # 19 个 .list 规则文件（类型+域名/IP，不含策略）
+    └── ruleset/                  # 19 个域名规则文件 + 8 个 IP 规则文件（不含策略）
 └── py/
-    ├── generate_rules.py         # 生成脚本：source_rules.txt → 38 个规则文件
+    ├── generate_rules.py         # 生成脚本：source_rules.txt → 54 个规则文件
     └── README.md                 # 脚本用法与校验项说明
 ```
 
+## 域名与 IP 分开存放
+
+每个策略组的**域名规则**和 **IP/CIDR 规则**拆成两个独立文件，互不混放：
+
+| | Clash | Surge |
+|---|-------|-------|
+| 域名规则 | `clash/ruleset/google.yaml` | `surge/ruleset/Google.list` |
+| IP 规则 | `clash/ruleset/google-ip.yaml` | `surge/ruleset/Google-IP.list` |
+
+- 只有含 IP/CIDR 规则的分组才生成 IP 文件（当前 8 个组：LAN、Streaming、Google、X-Telegram、Social、Apple、CN-Tencent、CN-Other）；其余 11 个组没有 IP 规则，不生成空文件。
+- 主配置里**域名规则集排在 IP 规则集前面**：域名命中即短路，不会走到 IP 规则，也就不会为了比对网段而额外触发一次 DNS 解析。
+- 纯 IP 规则集可以单独引用 —— 只想用 Telegram 的官方网段时，直接引 `X-Telegram-IP.list` 即可。
+- 文件命名：Clash 用小写连字符（`google-ip.yaml`），Surge 用 CamelCase（`Google-IP.list`）。
+
 ## 文件对照表
 
-| # | 分组 | Clash 文件 | Surge 文件 | 条数 | 策略 |
-|---|------|-----------|-----------|-----:|------|
-| 1 | 内网 | `lan.yaml` | `LAN.list` | 11 | DIRECT |
-| 2 | 广告拦截 | `adblock.yaml` | `AdBlock.list` | 80 | AdBlock |
-| 3 | 国内金融 | `cn-finance.yaml` | `CN-Finance.list` | 61 | DIRECT |
-| 4 | 境外金融 | `finance.yaml` | `Finance.list` | 29 | Finance-Bank |
-| 5 | 加密/U 卡 | `crypto.yaml` | `Crypto.list` | 44 | Crypto-UCard |
-| 6 | AI | `ai.yaml` | `AI.list` | 263 | AI |
-| 7 | 国内 AI | `cn-ai.yaml` | `CN-AI.list` | 120 | DIRECT |
-| 8 | 开发 | `dev.yaml` | `Dev.list` | 99 | Dev |
-| 9 | 流媒体 | `streaming.yaml` | `Streaming.list` | 506 | Streaming |
-| 10 | Google | `google.yaml` | `Google.list` | 870 | Google-Dev |
-| 11 | 游戏平台 | `gaming.yaml` | `Gaming.list` | 445 | Gaming |
-| 12 | X/Telegram | `x-telegram.yaml` | `X-Telegram.list` | 64 | X-Telegram |
-| 13 | 社交平台 | `social.yaml` | `Social.list` | 530 | Social |
-| 14 | Apple | `apple.yaml` | `Apple.list` | 1708 | Apple |
-| 15 | Microsoft | `microsoft.yaml` | `Microsoft.list` | 676 | DIRECT |
-| 16 | 字节系 | `cn-bytedance.yaml` | `CN-ByteDance.list` | 47 | DIRECT |
-| 17 | 腾讯系 | `cn-tencent.yaml` | `CN-Tencent.list` | 648 | DIRECT |
-| 18 | 阿里系 | `cn-alibaba.yaml` | `CN-Alibaba.list` | 37 | DIRECT |
-| 19 | 其他国内 | `cn-other.yaml` | `CN-Other.list` | 146 | DIRECT |
+| # | 分组 | Clash 域名 | Clash IP | Surge 域名 | Surge IP | 域名 | IP | 合计 | 策略 |
+|---|------|-----------|----------|-----------|----------|-----:|---:|-----:|------|
+| 1 | 内网 | `lan.yaml` | `lan-ip.yaml` | `LAN.list` | `LAN-IP.list` | 3 | 8 | 11 | DIRECT |
+| 2 | 广告拦截 | `adblock.yaml` | — | `AdBlock.list` | — | 80 | 0 | 80 | AdBlock |
+| 3 | 国内金融 | `cn-finance.yaml` | — | `CN-Finance.list` | — | 61 | 0 | 61 | DIRECT |
+| 4 | 境外金融 | `finance.yaml` | — | `Finance.list` | — | 29 | 0 | 29 | Finance-Bank |
+| 5 | 加密/U 卡 | `crypto.yaml` | — | `Crypto.list` | — | 44 | 0 | 44 | Crypto-UCard |
+| 6 | AI | `ai.yaml` | — | `AI.list` | — | 263 | 0 | 263 | AI |
+| 7 | 国内 AI | `cn-ai.yaml` | — | `CN-AI.list` | — | 120 | 0 | 120 | DIRECT |
+| 8 | 开发 | `dev.yaml` | — | `Dev.list` | — | 99 | 0 | 99 | Dev |
+| 9 | 流媒体 | `streaming.yaml` | `streaming-ip.yaml` | `Streaming.list` | `Streaming-IP.list` | 488 | 18 | 506 | Streaming |
+| 10 | Google | `google.yaml` | `google-ip.yaml` | `Google.list` | `Google-IP.list` | 842 | 28 | 870 | Google-Dev |
+| 11 | 游戏平台 | `gaming.yaml` | — | `Gaming.list` | — | 445 | 0 | 445 | Gaming |
+| 12 | X/Telegram | `x-telegram.yaml` | `x-telegram-ip.yaml` | `X-Telegram.list` | `X-Telegram-IP.list` | 49 | 15 | 64 | X-Telegram |
+| 13 | 社交平台 | `social.yaml` | `social-ip.yaml` | `Social.list` | `Social-IP.list` | 516 | 14 | 530 | Social |
+| 14 | Apple | `apple.yaml` | `apple-ip.yaml` | `Apple.list` | `Apple-IP.list` | 1698 | 10 | 1708 | Apple |
+| 15 | Microsoft | `microsoft.yaml` | — | `Microsoft.list` | — | 676 | 0 | 676 | DIRECT |
+| 16 | 字节系 | `cn-bytedance.yaml` | — | `CN-ByteDance.list` | — | 47 | 0 | 47 | DIRECT |
+| 17 | 腾讯系 | `cn-tencent.yaml` | `cn-tencent-ip.yaml` | `CN-Tencent.list` | `CN-Tencent-IP.list` | 639 | 9 | 648 | DIRECT |
+| 18 | 阿里系 | `cn-alibaba.yaml` | — | `CN-Alibaba.list` | — | 37 | 0 | 37 | DIRECT |
+| 19 | 其他国内 | `cn-other.yaml` | `cn-other-ip.yaml` | `CN-Other.list` | `CN-Other-IP.list` | 123 | 23 | 146 | DIRECT |
 
 合计 6384 条。
 
@@ -71,15 +85,17 @@ clash_rules_20261221/
 2. 在 `main-config.yaml` 里补上自己的 `proxies`，并按注释启用 `proxy-groups`。
 3. `rule-providers` 用 `behavior: classical`，规则行写成 `DOMAIN-SUFFIX,域名` 即可，**不要在规则行里追加策略名**；策略写在 `rules:` 的 `RULE-SET,名称,策略` 上。
 4. 策略名必须与主配置里引用的名字一致：`AdBlock`、`Finance-Bank`、`Crypto-UCard`、`AI`、`Dev`、`Google-Dev`、`Streaming`、`Gaming`、`X-Telegram`、`Social`、`Apple`、`PROXY`。
+5. 含 IP 的分组有两个 rule-provider（域名 + IP），`rules:` 里域名那条在前、IP 那条在后。
 
 ### Surge
 1. `surge/ruleset/` 与 `surge/main-config.conf` 放同一目录。
 2. 把 `main-config.conf` 中 `[Rule]`、`[Proxy Group]` 段落合并进自己的配置文件。
 3. 规则文件一行一条规则、不带策略，策略在 `[Rule]` 的 `RULE-SET, 路径, 策略` 上指定。
 4. 规则文件也可以改写成远程 URL：`RULE-SET, https://your-host/AI.list, AI`。
+5. 含 IP 的分组有两个 rule-set（域名 + IP），`[Rule]` 里域名那条在前、IP 那条在后。
 
 ### 修改规则的正确方式
-改 `source_rules.txt`（按 `# group:` 分段，规则行同样只写 `类型,域名/IP`），然后重新生成 38 个规则文件：
+改 `source_rules.txt`（按 `# group:` 分段，规则行同样只写 `类型,域名/IP`），然后重新生成 54 个规则文件：
 
 ```bash
 python py/generate_rules.py          # 重新生成
@@ -90,9 +106,9 @@ python py/generate_rules.py --check  # 只校验，不写文件
 
 生成脚本会做这些事：
 
-- 按 `# group:` 分段把 `source_rules.txt` 渲染成 19 个 Clash YAML + 19 个 Surge LIST
+- 按 `# group:` 分段把 `source_rules.txt` 渲染成 19 个 Clash YAML + 19 个 Surge LIST 的域名文件，外加 8 个分组的 IP 文件（Clash `*-ip.yaml` / Surge `*-IP.list`）
 - 生成前校验规则格式（必须是 `类型,域名/IP`、类型合法、CIDR 合法、同组内不重复）
-- `--check` 时比对已生成文件是否与源文件同步，并核对两个主配置里的 `RULE-SET` 策略与本 README 对照表的条数
+- `--check` 时比对已生成文件是否与源文件同步，并核对两个主配置里的 `RULE-SET` 策略、IP 文件引用与域名文件的先后顺序，以及本 README 对照表的条数
 
 分组与策略的对应关系写在脚本的 `GROUPS` 表里（分组 → Clash 文件名 / Surge 文件名 / 策略名 / 头部注释），落到主配置的 `RULE-SET` 行上。仓库还带了一条 GitHub Actions 工作流（`.github/workflows/check-rules.yml`），每次推送都会跑 `--check`，防止规则文件与源文件脱节。
 
@@ -139,7 +155,7 @@ DOMAIN-SUFFIX,openai.com
 `.github/workflows/sync-upstream.yml` 每天 UTC 03:00（以及手动触发）运行：
 
 1. `python py/sync_upstream.py` 刷新托管区块
-2. `python py/generate_rules.py` 重新生成 38 个规则文件并更新 README 对照表
+2. `python py/generate_rules.py` 重新生成 54 个规则文件并更新 README 对照表
 3. `git commit` + `git push` —— 有变化才会提交
 
 `.github/workflows/check-rules.yml` 在每次推送时校验生成文件与源文件是否同步。
@@ -175,3 +191,4 @@ DOMAIN-SUFFIX,openai.com
 - `Meta` 组改名 `Social` 并扩容（加入 Discord、Reddit）
 - 绝大部分规则改为从上游仓库自动同步，见「上游规则与自动同步」
 - 全部规则行去掉了策略名，只保留 `类型,域名/IP`；`IP-CIDR` 行原本带的 `no-resolve`（54 条）也一并去掉，如需该行为请自行在网段后补 `,no-resolve`
+- 域名规则与 IP/CIDR 规则拆到不同文件：IP 文件里现在只有网段，加 `no-resolve` 不会再误伤域名规则，可以放心在 `source_rules.txt` 的 IP 行上补第三个字段 `,no-resolve`

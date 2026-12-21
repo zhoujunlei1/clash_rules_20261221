@@ -3,15 +3,16 @@
 
 ``source_rules.txt`` is the single source of truth: one rule per line
 (``TYPE,DOMAIN`` / ``TYPE,CIDR``) grouped by ``# group:`` headers.  This
-script renders 16 Clash rule-provider YAML files and 16 Surge rule-set LIST
-files from it.
+script renders one Clash rule-provider YAML file and one Surge rule-set LIST
+file per group for the domain rules, plus a second pair per group that owns
+IP rules (domain rules and IP/CIDR rules never share a file).
 
 Rule lines carry no policy.  The policy is assigned where the set is
 referenced (``RULE-SET,name,POLICY`` in the main config), which is the format
 Mihomo's ``behavior: classical`` and Surge's ``RULE-SET`` expect.
 
 Usage:
-    python py/generate_rules.py            # regenerate the 32 rule files
+    python py/generate_rules.py            # regenerate every rule file
     python py/generate_rules.py --check    # verify files are in sync (CI)
     python py/generate_rules.py --mrs      # also emit .mrs via mihomo
 """
@@ -53,6 +54,16 @@ class Group:
     policy: str        # policy applied at the RULE-SET reference
     title: str         # first header line
     subtitle: str      # second header line
+
+    @property
+    def clash_ip(self) -> str:
+        """Name of the Clash file holding this group's IP/CIDR rules."""
+        return f"{self.clash}-ip"
+
+    @property
+    def surge_ip(self) -> str:
+        """Name of the Surge file holding this group's IP/CIDR rules."""
+        return f"{self.surge}-IP"
 
 
 # Order is the priority order used by the main configs.
@@ -139,38 +150,83 @@ def validate_rule(group: str, rule: str) -> None:
             raise ValueError(f"{group}: {value} must use {expected}, not {rule_type}")
 
 
-def render_clash(group: Group, rules: list[str]) -> str:
-    lines = [
-        f"# {group.title}",
-        f"# {group.subtitle}",
-        f"# 来源：整理自用户原始规则（{len(rules)} 条）",
-        "",
-        "payload:",
-    ]
+def split_rules(rules: list[str]) -> tuple[list[str], list[str]]:
+    """Split a group's rules into (domain rules, IP/CIDR rules).
+
+    Domain rules and IP rules live in separate files so a consumer can point
+    a pure-IP ruleset at the network file without dragging in domain rules
+    (and vice versa).  Port rules are network rules too, so they ride along
+    with the IP bucket.
+    """
+    domains: list[str] = []
+    ips: list[str] = []
+    for rule in rules:
+        rule_type = rule.split(",", 1)[0].strip()
+        if rule_type in DOMAIN_TYPES:
+            domains.append(rule)
+        else:
+            ips.append(rule)
+    return domains, ips
+
+
+def render_clash(group: Group, rules: list[str], kind: str) -> str:
+    if kind == "domain":
+        lines = [
+            f"# {group.title}",
+            f"# {group.subtitle}",
+            f"# 来源：整理自用户原始规则（{len(rules)} 条）",
+            "",
+            "payload:",
+        ]
+    else:
+        lines = [
+            f"# {group.title} · IP 网段",
+            f"# {group.subtitle}",
+            f"# 来源：整理自用户原始规则（{len(rules)} 条 IP/CIDR 规则）",
+            "",
+            "payload:",
+        ]
     for rule in rules:
         lines.append(f"  - '{rule}'")
     return "\n".join(lines) + "\n"
 
 
-def render_surge(group: Group, rules: list[str]) -> str:
-    lines = [
-        f"# {group.title}",
-        f"# {group.subtitle}",
-        f"# 共 {len(rules)} 条",
-    ]
+def render_surge(group: Group, rules: list[str], kind: str) -> str:
+    if kind == "domain":
+        lines = [
+            f"# {group.title}",
+            f"# {group.subtitle}",
+            f"# 共 {len(rules)} 条",
+        ]
+    else:
+        lines = [
+            f"# {group.title} · IP 网段",
+            f"# {group.subtitle}",
+            f"# 共 {len(rules)} 条 IP/CIDR 规则",
+        ]
     lines.extend(rules)
     return "\n".join(lines) + "\n"
 
 
 def expected_outputs(root: Path, groups: dict[str, list[str]]) -> dict[Path, str]:
+    """Render every rule file: one domain pair per group, one IP pair on top."""
     outputs: dict[Path, str] = {}
     for group in GROUPS:
         rules = groups.get(group.name)
         if rules is None:
             raise ValueError(f"group missing from source: {group.name}")
-        outputs[CLASH_DIR / f"{group.clash}.yaml"] = render_clash(group, rules)
-        outputs[SURGE_DIR / f"{group.surge}.list"] = render_surge(group, rules)
+        domains, ips = split_rules(rules)
+        outputs[CLASH_DIR / f"{group.clash}.yaml"] = render_clash(group, domains, "domain")
+        outputs[SURGE_DIR / f"{group.surge}.list"] = render_surge(group, domains, "domain")
+        if ips:
+            outputs[CLASH_DIR / f"{group.clash_ip}.yaml"] = render_clash(group, ips, "ip")
+            outputs[SURGE_DIR / f"{group.surge_ip}.list"] = render_surge(group, ips, "ip")
     return outputs
+
+
+def groups_with_ips(groups: dict[str, list[str]]) -> list[Group]:
+    """Groups that own at least one IP/CIDR rule and therefore need IP files."""
+    return [group for group in GROUPS if split_rules(groups.get(group.name, []))[1]]
 
 
 def find_orphans(root: Path, outputs: dict[Path, str]) -> list[Path]:
@@ -184,9 +240,10 @@ def find_orphans(root: Path, outputs: dict[Path, str]) -> list[Path]:
     return orphans
 
 
-def check_main_configs(root: Path) -> list[str]:
+def check_main_configs(root: Path, groups: dict[str, list[str]]) -> list[str]:
     """Verify both main configs reference every group with the expected policy."""
     failures: list[str] = []
+    ip_groups = {group.name for group in groups_with_ips(groups)}
 
     clash_main = (root / CLASH_MAIN).read_text(encoding="utf-8")
     clash_rules = dict(re.findall(r"^\s*-\s*RULE-SET,([a-z0-9-]+),([A-Za-z-]+)\s*$", clash_main, re.MULTILINE))
@@ -202,9 +259,29 @@ def check_main_configs(root: Path) -> list[str]:
             )
         if clash_paths.get(group.clash) != group.clash:
             failures.append(f"{CLASH_MAIN}: rule-provider path mismatch for {group.clash}")
+        if group.name in ip_groups:
+            if clash_rules.get(group.clash_ip) != group.policy:
+                failures.append(
+                    f"{CLASH_MAIN}: RULE-SET,{group.clash_ip} expects {group.policy}, "
+                    f"found {clash_rules.get(group.clash_ip, 'nothing')}"
+                )
+            if clash_paths.get(group.clash_ip) != group.clash_ip:
+                failures.append(f"{CLASH_MAIN}: rule-provider path mismatch for {group.clash_ip}")
+        else:
+            if group.clash_ip in clash_rules:
+                failures.append(
+                    f"{CLASH_MAIN}: RULE-SET,{group.clash_ip} is referenced but "
+                    f"{group.name} has no IP rules"
+                )
+            if group.clash_ip in clash_paths:
+                failures.append(
+                    f"{CLASH_MAIN}: rule-provider {group.clash_ip} is declared but "
+                    f"{group.name} has no IP rules"
+                )
     for name in clash_rules:
-        if name not in {group.clash for group in GROUPS}:
+        if name not in {group.clash for group in GROUPS} | {group.clash_ip for group in GROUPS}:
             failures.append(f"{CLASH_MAIN}: RULE-SET references unknown provider: {name}")
+    failures.extend(check_rule_order(clash_main, "clash"))
 
     surge_main = (root / SURGE_MAIN).read_text(encoding="utf-8")
     surge_rules = dict(
@@ -216,30 +293,70 @@ def check_main_configs(root: Path) -> list[str]:
                 f"{SURGE_MAIN}: RULE-SET ruleset/{group.surge}.list expects {group.policy}, "
                 f"found {surge_rules.get(group.surge, 'nothing')}"
             )
+        if group.name in ip_groups:
+            if surge_rules.get(group.surge_ip) != group.policy:
+                failures.append(
+                    f"{SURGE_MAIN}: RULE-SET ruleset/{group.surge_ip}.list expects {group.policy}, "
+                    f"found {surge_rules.get(group.surge_ip, 'nothing')}"
+                )
+        elif group.surge_ip in surge_rules:
+            failures.append(
+                f"{SURGE_MAIN}: RULE-SET ruleset/{group.surge_ip}.list is referenced but "
+                f"{group.name} has no IP rules"
+            )
     for name in surge_rules:
-        if name not in {group.surge for group in GROUPS}:
+        if name not in {group.surge for group in GROUPS} | {group.surge_ip for group in GROUPS}:
             failures.append(f"{SURGE_MAIN}: RULE-SET references unknown set: {name}")
+    failures.extend(check_rule_order(surge_main, "surge"))
 
+    return failures
+
+
+def check_rule_order(main_text: str, flavour: str) -> list[str]:
+    """A group's domain rule-set must be matched before its IP rule-set.
+
+    Domain rules short-circuit, so a matching domain never reaches the IP
+    rules and never triggers a DNS lookup for the IP comparison.
+    """
+    failures: list[str] = []
+    positions: dict[str, int] = {}
+    if flavour == "clash":
+        pattern = r"^\s*-\s*RULE-SET,([a-z0-9-]+),"
+    else:
+        pattern = r"^RULE-SET,\s*ruleset/([A-Za-z-]+)\.list,"
+    for match in re.finditer(pattern, main_text, re.MULTILINE):
+        positions.setdefault(match.group(1), match.start())
+    label = CLASH_MAIN if flavour == "clash" else SURGE_MAIN
+    for group in GROUPS:
+        domain = group.clash if flavour == "clash" else group.surge
+        ip = group.clash_ip if flavour == "clash" else group.surge_ip
+        if domain in positions and ip in positions and positions[domain] > positions[ip]:
+            failures.append(
+                f"{label}: {domain} must come before {ip} so domains match before the IP rules"
+            )
     return failures
 
 
 def render_readme_table(groups: dict[str, list[str]]) -> str:
     """Render the README file-comparison table from the group table."""
     lines = [
-        "| # | 分组 | Clash 文件 | Surge 文件 | 条数 | 策略 |",
-        "|---|------|-----------|-----------|-----:|------|",
+        "| # | 分组 | Clash 域名 | Clash IP | Surge 域名 | Surge IP | 域名 | IP | 合计 | 策略 |",
+        "|---|------|-----------|----------|-----------|----------|-----:|---:|-----:|------|",
     ]
     for index, group in enumerate(GROUPS, 1):
-        count = len(groups.get(group.name, []))
+        domains, ips = split_rules(groups.get(group.name, []))
+        clash_ip = f"`{group.clash_ip}.yaml`" if ips else "—"
+        surge_ip = f"`{group.surge_ip}.list`" if ips else "—"
         lines.append(
-            f"| {index} | {group.label} | `{group.clash}.yaml` | `{group.surge}.list` "
-            f"| {count} | {group.policy} |"
+            f"| {index} | {group.label} | `{group.clash}.yaml` | {clash_ip} "
+            f"| `{group.surge}.list` | {surge_ip} "
+            f"| {len(domains)} | {len(ips)} | {len(domains) + len(ips)} | {group.policy} |"
         )
     return "\n".join(lines)
 
 
 README_TABLE = re.compile(
-    r"\| # \| 分组 \| Clash 文件 \| Surge 文件 \| 条数 \| 策略 \|\n"
+    r"\| # \| 分组 \| Clash 域名 \| Clash IP \| Surge 域名 \| Surge IP \| 域名 \| IP \| 合计 \| 策略 \|\n"
     r"\|[-: |]+\|\n"
     r"(?:\|.*\n)*"
 )
@@ -249,7 +366,8 @@ def update_readme_text(text: str, groups: dict[str, list[str]]) -> str:
     """Refresh the generated numbers and the file table in a README."""
     total = sum(len(rules) for rules in groups.values())
     count = len(GROUPS)
-    files = count * 2
+    ip_count = len(groups_with_ips(groups))
+    files = count * 2 + ip_count * 2
     text = README_TABLE.sub(render_readme_table(groups) + "\n", text, count=1)
     text = re.sub(r"共 \*\*\d+ 个策略组 / \d+ 条规则\*\*",
                   f"共 **{count} 个策略组 / {total} 条规则**", text)
@@ -257,8 +375,16 @@ def update_readme_text(text: str, groups: dict[str, list[str]]) -> str:
     text = re.sub(r"\d+ 个策略组 / \d+ 条规则", f"{count} 个策略组 / {total} 条规则", text)
     text = re.sub(r"\d+ 个 Clash 规则集", f"{count} 个 Clash 规则集", text)
     text = re.sub(r"\d+ 个 Surge 规则集", f"{count} 个 Surge 规则集", text)
-    text = re.sub(r"\d+ 个 classical 规则文件", f"{count} 个 classical 规则文件", text)
-    text = re.sub(r"\d+ 个 \.list 规则文件", f"{count} 个 .list 规则文件", text)
+    text = re.sub(r"\d+ 个 Clash 域名规则集 \+ \d+ 个 Clash IP 规则集",
+                  f"{count} 个 Clash 域名规则集 + {ip_count} 个 Clash IP 规则集", text)
+    text = re.sub(r"\d+ 个 Surge 域名规则集 \+ \d+ 个 Surge IP 规则集",
+                  f"{count} 个 Surge 域名规则集 + {ip_count} 个 Surge IP 规则集", text)
+    text = re.sub(r"\d+ 个域名规则文件 \+ \d+ 个 IP 规则文件",
+                  f"{count} 个域名规则文件 + {ip_count} 个 IP 规则文件", text)
+    text = re.sub(r"\d+ 个域名规则集（`clash/ruleset/\*\.yaml`）和 \d+ 个 Surge 域名规则集"
+                  r"（`surge/ruleset/\*\.list`）",
+                  f"{count} 个域名规则集（`clash/ruleset/*.yaml`）和 {count} 个 Surge 域名规则集"
+                  f"（`surge/ruleset/*.list`）", text)
     text = re.sub(r"重新生成 \d+ 个规则文件", f"重新生成 {files} 个规则文件", text)
     text = re.sub(r"→ \d+ 个规则文件", f"→ {files} 个规则文件", text)
     text = re.sub(r"重新生成 \d+ 个规则集", f"重新生成 {files} 个规则集", text)
@@ -332,7 +458,7 @@ def main() -> int:
                 failures.append(f"stale generated file: {relative}")
         for orphan in find_orphans(root, outputs):
             failures.append(f"orphaned generated file: {orphan.relative_to(root)}")
-        failures.extend(check_main_configs(root))
+        failures.extend(check_main_configs(root, groups))
         failures.extend(check_readme_counts(root, groups))
         if failures:
             for failure in failures:
@@ -367,7 +493,8 @@ def main() -> int:
 
     print(message)
     for group in GROUPS:
-        print(f"  {group.name:<14} {len(groups[group.name]):>4} rules  "
+        domains, ips = split_rules(groups[group.name])
+        print(f"  {group.name:<14} {len(domains):>4} domains  {len(ips):>3} ips  "
               f"clash/ruleset/{group.clash}.yaml  surge/ruleset/{group.surge}.list")
     return 0
 

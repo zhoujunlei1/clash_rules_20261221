@@ -11,6 +11,10 @@ rule-providers:
     type: file
     behavior: classical
     path: ./ruleset/lan.yaml
+  lan-ip:
+    type: file
+    behavior: classical
+    path: ./ruleset/lan-ip.yaml
   adblock:
     type: file
     behavior: classical
@@ -43,10 +47,18 @@ rule-providers:
     type: file
     behavior: classical
     path: ./ruleset/streaming.yaml
+  streaming-ip:
+    type: file
+    behavior: classical
+    path: ./ruleset/streaming-ip.yaml
   google:
     type: file
     behavior: classical
     path: ./ruleset/google.yaml
+  google-ip:
+    type: file
+    behavior: classical
+    path: ./ruleset/google-ip.yaml
   gaming:
     type: file
     behavior: classical
@@ -55,14 +67,26 @@ rule-providers:
     type: file
     behavior: classical
     path: ./ruleset/x-telegram.yaml
+  x-telegram-ip:
+    type: file
+    behavior: classical
+    path: ./ruleset/x-telegram-ip.yaml
   social:
     type: file
     behavior: classical
     path: ./ruleset/social.yaml
+  social-ip:
+    type: file
+    behavior: classical
+    path: ./ruleset/social-ip.yaml
   apple:
     type: file
     behavior: classical
     path: ./ruleset/apple.yaml
+  apple-ip:
+    type: file
+    behavior: classical
+    path: ./ruleset/apple-ip.yaml
   microsoft:
     type: file
     behavior: classical
@@ -75,6 +99,10 @@ rule-providers:
     type: file
     behavior: classical
     path: ./ruleset/cn-tencent.yaml
+  cn-tencent-ip:
+    type: file
+    behavior: classical
+    path: ./ruleset/cn-tencent-ip.yaml
   cn-alibaba:
     type: file
     behavior: classical
@@ -83,11 +111,18 @@ rule-providers:
     type: file
     behavior: classical
     path: ./ruleset/cn-other.yaml
+  cn-other-ip:
+    type: file
+    behavior: classical
+    path: ./ruleset/cn-other-ip.yaml
 
 # 顺序即优先级：内网 → 广告 → 金融 → 加密 → AI → 国内 AI → 开发 → 流媒体 → Google
 #              → 游戏 → X/Telegram → 社交 → Apple → 微软 → 国内 → 兜底
+# 每个分组先匹配域名规则、再匹配 IP 规则：域名命中即短路，
+# 不会为了比对网段而额外触发 DNS 解析。
 rules:
   - RULE-SET,lan,DIRECT
+  - RULE-SET,lan-ip,DIRECT
   - RULE-SET,adblock,AdBlock
   - RULE-SET,cn-finance,DIRECT
   - RULE-SET,finance,Finance-Bank
@@ -96,16 +131,23 @@ rules:
   - RULE-SET,cn-ai,DIRECT
   - RULE-SET,dev,Dev
   - RULE-SET,streaming,Streaming
+  - RULE-SET,streaming-ip,Streaming
   - RULE-SET,google,Google-Dev
+  - RULE-SET,google-ip,Google-Dev
   - RULE-SET,gaming,Gaming
   - RULE-SET,x-telegram,X-Telegram
+  - RULE-SET,x-telegram-ip,X-Telegram
   - RULE-SET,social,Social
+  - RULE-SET,social-ip,Social
   - RULE-SET,apple,Apple
+  - RULE-SET,apple-ip,Apple
   - RULE-SET,microsoft,DIRECT
   - RULE-SET,cn-bytedance,DIRECT
   - RULE-SET,cn-tencent,DIRECT
+  - RULE-SET,cn-tencent-ip,DIRECT
   - RULE-SET,cn-alibaba,DIRECT
   - RULE-SET,cn-other,DIRECT
+  - RULE-SET,cn-other-ip,DIRECT
   # 兜底
   - GEOSITE,private,DIRECT
   - GEOSITE,cn,DIRECT

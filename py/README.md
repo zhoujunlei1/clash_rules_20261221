@@ -1,7 +1,8 @@
 # py
 
 规则集生成与上游同步工具。`source_rules.txt` 是唯一真源，本目录下的脚本负责把它渲染成
-19 个 Clash 规则集（`clash/ruleset/*.yaml`）和 19 个 Surge 规则集（`surge/ruleset/*.list`）。
+19 个 Clash 域名规则集（`clash/ruleset/*.yaml`）和 19 个 Surge 域名规则集（`surge/ruleset/*.list`），
+外加 8 个含 IP/CIDR 规则的分组各自再生成一份 IP 规则集（`*-ip.yaml` / `*-IP.list`）。
 
 | 文件 | 作用 |
 |------|------|
@@ -12,7 +13,7 @@
 ## 用法
 
 ```bash
-# 重新生成 38 个规则文件
+# 重新生成 54 个规则文件
 python py/generate_rules.py
 
 # 只校验不写文件（CI 用；不一致时退出码为 1）
@@ -71,17 +72,24 @@ python py/sync_upstream.py --adopt
 | `name` | `source_rules.txt` 里的 `# group:` 名称 |
 | `clash` | `clash/ruleset/<clash>.yaml` |
 | `surge` | `surge/ruleset/<surge>.list` |
+| `clash_ip` / `surge_ip` | 该组 IP 文件名（由 `clash` / `surge` 自动派生：`google` → `google-ip`、`Google` → `Google-IP`） |
 | `policy` | 该分组在主配置 `RULE-SET` 行上使用的策略名 |
 | `title` / `subtitle` | 生成文件的头两行注释 |
 
 规则行里不含策略，策略只在这里声明一次，由主配置的 `RULE-SET,名称,策略` 引用。
 
+域名规则与 IP/CIDR 规则**分文件存放**：每组固定生成 `clash` / `surge` 两个域名文件，
+只有当该组确实含 IP/CIDR 规则时才额外生成 `clash_ip` / `surge_ip` 两个 IP 文件
+（避免留下 11 个空文件）。主配置里域名规则集必须排在 IP 规则集前面，`--check` 会强制这一点。
+
 ## `--check` 校验的内容
 
-1. 38 个规则文件与 `source_rules.txt` 渲染结果是否逐字节一致
+1. 54 个规则文件与 `source_rules.txt` 渲染结果是否逐字节一致
 2. `clash/main-config.yaml` 与 `surge/main-config.conf` 里每个分组的 `RULE-SET` 策略
    是否与 `GROUPS` 表一致，有无多余或缺失的引用
-3. 根目录 README 对照表里的条数是否与源文件一致
+3. 含 IP 规则的分组是否引用了对应的 IP 规则集、不含 IP 规则的分组是否多余引用
+4. 每组的域名规则集是否排在 IP 规则集之前（域名命中即短路，避免多余的 DNS 解析）
+5. 根目录 README 对照表里的条数是否与源文件一致
 
 另外，脚本在生成前会拒绝这些输入：规则行不是 `TYPE,VALUE`、未知规则类型、
 非法 CIDR、同一分组内重复规则、出现未登记的分组名。

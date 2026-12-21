@@ -1,12 +1,12 @@
 # py
 
 规则集生成工具。`source_rules.txt` 是唯一真源，本目录下的脚本负责把它渲染成
-16 个 Clash 规则集（`clash/ruleset/*.yaml`）和 16 个 Surge 规则集（`surge/ruleset/*.list`）。
+17 个 Clash 规则集（`clash/ruleset/*.yaml`）和 17 个 Surge 规则集（`surge/ruleset/*.list`）。
 
 ## 用法
 
 ```bash
-# 重新生成 32 个规则文件
+# 重新生成 34 个规则文件
 python py/generate_rules.py
 
 # 只校验不写文件（CI 用；不一致时退出码为 1）
@@ -33,7 +33,7 @@ python py/generate_rules.py --mrs
 
 ## `--check` 校验的内容
 
-1. 32 个规则文件与 `source_rules.txt` 渲染结果是否逐字节一致
+1. 34 个规则文件与 `source_rules.txt` 渲染结果是否逐字节一致
 2. `clash/main-config.yaml` 与 `surge/main-config.conf` 里每个分组的 `RULE-SET` 策略
    是否与 `GROUPS` 表一致，有无多余或缺失的引用
 3. 根目录 README 对照表里的条数是否与源文件一致

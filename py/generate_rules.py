@@ -68,6 +68,8 @@ GROUPS: tuple[Group, ...] = (
           "交易所/U 卡/钱包/链上浏览器", "加密交易所、U 卡、钱包、行情与区块浏览器"),
     Group("AI", "ai", "AI", "AI",
           "AI 服务", "AI 模型、对话、编程与生成类服务"),
+    Group("CN-AI", "cn-ai", "CN-AI", "DIRECT",
+          "国内 AI 服务，直连", "国内大模型、AI 编程与应用平台，直连不代理"),
     Group("Dev", "dev", "Dev", "Dev",
           "开发者平台与工具", "GitHub、包管理、Docker、Cloudflare/Vercel、Discord 等"),
     Group("Google", "google", "Google", "Google-Dev",

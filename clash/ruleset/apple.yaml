@@ -1,0 +1,30 @@
+# Apple 服务
+# Apple 全家桶（含 17.0.0.0/8）
+# 来源：整理自用户原始规则（25 条）
+
+payload:
+  - 'DOMAIN-SUFFIX,apple.news,PROXY'
+  - 'DOMAIN-SUFFIX,news.apple.com,PROXY'
+  - 'DOMAIN-SUFFIX,news-edge.apple.com,PROXY'
+  - 'DOMAIN-SUFFIX,tv.apple.com,PROXY'
+  - 'DOMAIN-SUFFIX,apple.com,Apple'
+  - 'DOMAIN-SUFFIX,apple.co,Apple'
+  - 'DOMAIN-SUFFIX,appsto.re,Apple'
+  - 'DOMAIN-SUFFIX,itunes.com,Apple'
+  - 'DOMAIN-SUFFIX,mzstatic.com,Apple'
+  - 'DOMAIN-SUFFIX,aaplimg.com,Apple'
+  - 'DOMAIN-SUFFIX,cdn-apple.com,Apple'
+  - 'DOMAIN-SUFFIX,icloud.com,Apple'
+  - 'DOMAIN-SUFFIX,icloud-content.com,Apple'
+  - 'DOMAIN-SUFFIX,apple-cloudkit.com,Apple'
+  - 'DOMAIN-SUFFIX,apple-livephotoskit.com,Apple'
+  - 'DOMAIN-SUFFIX,apple-mapkit.com,Apple'
+  - 'DOMAIN-SUFFIX,apple-dns.net,Apple'
+  - 'DOMAIN-SUFFIX,me.com,Apple'
+  - 'DOMAIN-SUFFIX,apple.com.akadns.net,Apple'
+  - 'DOMAIN-SUFFIX,icloud.com.akadns.net,Apple'
+  - 'DOMAIN-SUFFIX,ls-apple.com.akadns.net,Apple'
+  - 'DOMAIN-SUFFIX,push-apple.com.akadns.net,Apple'
+  - 'DOMAIN-SUFFIX,mzstatic.com.edgekey.net,Apple'
+  - 'DOMAIN-SUFFIX,apple.com.edgekey.net,Apple'
+  - 'IP-CIDR,17.0.0.0/8,Apple,no-resolve'

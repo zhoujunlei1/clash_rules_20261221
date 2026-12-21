@@ -1,0 +1,30 @@
+# 开发者平台与工具
+# GitHub、包管理、Docker、Cloudflare/Vercel、Discord 等
+# 来源：整理自用户原始规则（25 条）
+
+payload:
+  - 'DOMAIN-SUFFIX,github.com,Dev'
+  - 'DOMAIN-SUFFIX,githubusercontent.com,Dev'
+  - 'DOMAIN-SUFFIX,githubassets.com,Dev'
+  - 'DOMAIN-SUFFIX,github.io,Dev'
+  - 'DOMAIN-SUFFIX,golang.org,Dev'
+  - 'DOMAIN-SUFFIX,pkg.go.dev,Dev'
+  - 'DOMAIN-SUFFIX,npmjs.org,Dev'
+  - 'DOMAIN-SUFFIX,npmjs.com,Dev'
+  - 'DOMAIN-SUFFIX,pypi.org,Dev'
+  - 'DOMAIN-SUFFIX,docker.io,Dev'
+  - 'DOMAIN-SUFFIX,docker.com,Dev'
+  - 'DOMAIN-SUFFIX,ghcr.io,Dev'
+  - 'DOMAIN-SUFFIX,cloudflare.com,Dev'
+  - 'DOMAIN-SUFFIX,workers.dev,Dev'
+  - 'DOMAIN-SUFFIX,pages.dev,Dev'
+  - 'DOMAIN-SUFFIX,vercel.com,Dev'
+  - 'DOMAIN-SUFFIX,vercel.app,Dev'
+  - 'DOMAIN-SUFFIX,supabase.com,Dev'
+  - 'DOMAIN-SUFFIX,supabase.co,Dev'
+  - 'DOMAIN-SUFFIX,brew.sh,Dev'
+  - 'DOMAIN-SUFFIX,discord.com,Dev'
+  - 'DOMAIN-SUFFIX,discordapp.com,Dev'
+  - 'DOMAIN-SUFFIX,discord.gg,Dev'
+  - 'DOMAIN-SUFFIX,discord.media,Dev'
+  - 'DOMAIN-SUFFIX,discordapp.net,Dev'

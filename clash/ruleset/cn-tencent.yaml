@@ -1,0 +1,27 @@
+# 腾讯系直连
+# QQ/微信/腾讯云/腾讯视频直播/音乐等直连
+# 来源：整理自用户原始规则（22 条）
+
+payload:
+  - 'DOMAIN-SUFFIX,qq.com,DIRECT'
+  - 'DOMAIN-SUFFIX,weixin.com,DIRECT'
+  - 'DOMAIN-SUFFIX,wechat.com,DIRECT'
+  - 'DOMAIN-SUFFIX,qpic.cn,DIRECT'
+  - 'DOMAIN-SUFFIX,qlogo.cn,DIRECT'
+  - 'DOMAIN-SUFFIX,gtimg.com,DIRECT'
+  - 'DOMAIN-SUFFIX,myqcloud.com,DIRECT'
+  - 'DOMAIN-SUFFIX,tencent.com,DIRECT'
+  - 'DOMAIN-SUFFIX,tencent-cloud.net,DIRECT'
+  - 'DOMAIN-SUFFIX,weixinbridge.com,DIRECT'
+  - 'DOMAIN-SUFFIX,servicewechat.com,DIRECT'
+  - 'DOMAIN-SUFFIX,dnsv1.com,DIRECT'
+  - 'DOMAIN-SUFFIX,dnspod.cn,DIRECT'
+  - 'DOMAIN-SUFFIX,tlivecdn.com,DIRECT'
+  - 'DOMAIN-SUFFIX,qcloudcdn.com,DIRECT'
+  - 'DOMAIN-SUFFIX,douyu.com,DIRECT'
+  - 'DOMAIN-SUFFIX,douyucdn.cn,DIRECT'
+  - 'DOMAIN-SUFFIX,douyucdn2.cn,DIRECT'
+  - 'DOMAIN-SUFFIX,huya.com,DIRECT'
+  - 'DOMAIN-SUFFIX,msstatic.com,DIRECT'
+  - 'DOMAIN-SUFFIX,kugou.com,DIRECT'
+  - 'DOMAIN-SUFFIX,kuwo.cn,DIRECT'

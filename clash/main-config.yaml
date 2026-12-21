@@ -1,0 +1,137 @@
+# ============================================================
+# Clash / Clash Verge / Mihomo 主配置示例
+# 规则分文件存放于同目录 ruleset/ 下，按优先级从上到下匹配
+# 使用时：把本文件放到 profiles 目录，ruleset/ 一起放过去，
+#        然后自行补充 proxies / proxy-groups 段
+# ============================================================
+
+# rule-providers：每个文件一条，behavior 为 classical
+rule-providers:
+  lan:
+    type: file
+    behavior: classical
+    path: ./ruleset/lan.yaml
+  adblock:
+    type: file
+    behavior: classical
+    path: ./ruleset/adblock.yaml
+  cn-finance:
+    type: file
+    behavior: classical
+    path: ./ruleset/cn-finance.yaml
+  finance:
+    type: file
+    behavior: classical
+    path: ./ruleset/finance.yaml
+  crypto:
+    type: file
+    behavior: classical
+    path: ./ruleset/crypto.yaml
+  ai:
+    type: file
+    behavior: classical
+    path: ./ruleset/ai.yaml
+  dev:
+    type: file
+    behavior: classical
+    path: ./ruleset/dev.yaml
+  google:
+    type: file
+    behavior: classical
+    path: ./ruleset/google.yaml
+  streaming:
+    type: file
+    behavior: classical
+    path: ./ruleset/streaming.yaml
+  x-telegram:
+    type: file
+    behavior: classical
+    path: ./ruleset/x-telegram.yaml
+  meta:
+    type: file
+    behavior: classical
+    path: ./ruleset/meta.yaml
+  apple:
+    type: file
+    behavior: classical
+    path: ./ruleset/apple.yaml
+  cn-bytedance:
+    type: file
+    behavior: classical
+    path: ./ruleset/cn-bytedance.yaml
+  cn-tencent:
+    type: file
+    behavior: classical
+    path: ./ruleset/cn-tencent.yaml
+  cn-alibaba:
+    type: file
+    behavior: classical
+    path: ./ruleset/cn-alibaba.yaml
+  cn-other:
+    type: file
+    behavior: classical
+    path: ./ruleset/cn-other.yaml
+
+# 顺序即优先级：内网 → 广告 → 金融 → 加密 → AI/开发/Google → 流媒体/社交 → Apple → 国内 → 兜底
+rules:
+  - RULE-SET,lan,DIRECT
+  - RULE-SET,adblock,AdBlock
+  - RULE-SET,cn-finance,DIRECT
+  - RULE-SET,finance,Finance-Bank
+  - RULE-SET,crypto,Crypto-UCard
+  - RULE-SET,ai,AI
+  - RULE-SET,dev,Dev
+  - RULE-SET,google,Google-Dev
+  - RULE-SET,streaming,Streaming
+  - RULE-SET,x-telegram,X-Telegram
+  - RULE-SET,meta,Meta
+  - RULE-SET,apple,Apple
+  - RULE-SET,cn-bytedance,DIRECT
+  - RULE-SET,cn-tencent,DIRECT
+  - RULE-SET,cn-alibaba,DIRECT
+  - RULE-SET,cn-other,DIRECT
+  # 兜底
+  - GEOSITE,private,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
+
+# ------------------------------------------------------------
+# 需要与之对应的 proxy-groups 示例（按需修改节点名）
+# ------------------------------------------------------------
+# proxy-groups:
+#   - name: PROXY
+#     type: select
+#     proxies: [自动选择, 节点A, 节点B, DIRECT]
+#   - name: 自动选择
+#     type: url-test
+#     url: http://www.gstatic.com/generate_204
+#     interval: 300
+#     proxies: [节点A, 节点B]
+#   - name: AI
+#     type: select
+#     proxies: [PROXY, 美国节点, 日本节点]
+#   - name: Google-Dev
+#     type: select
+#     proxies: [PROXY, 自动选择]
+#   - name: Streaming
+#     type: select
+#     proxies: [PROXY, 自动选择]
+#   - name: X-Telegram
+#     type: select
+#     proxies: [PROXY, 自动选择]
+#   - name: Meta
+#     type: select
+#     proxies: [PROXY, 自动选择]
+#   - name: Finance-Bank
+#     type: select
+#     proxies: [PROXY, 新加坡节点, 香港节点]
+#   - name: Crypto-UCard
+#     type: select
+#     proxies: [PROXY, 日本节点, 新加坡节点]
+#   - name: Apple
+#     type: select
+#     proxies: [DIRECT, PROXY]
+#   - name: AdBlock
+#     type: select
+#     proxies: [REJECT, DIRECT]

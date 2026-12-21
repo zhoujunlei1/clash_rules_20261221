@@ -1,0 +1,16 @@
+# Meta 系社交
+# Facebook、Instagram、WhatsApp、Threads
+# 共 13 条
+DOMAIN-SUFFIX,meta.com,Meta
+DOMAIN-SUFFIX,meta.ai,Meta
+DOMAIN-SUFFIX,facebook.com,Meta
+DOMAIN-SUFFIX,fb.com,Meta
+DOMAIN-SUFFIX,fbcdn.net,Meta
+DOMAIN-SUFFIX,fbsbx.com,Meta
+DOMAIN-SUFFIX,messenger.com,Meta
+DOMAIN-SUFFIX,instagram.com,Meta
+DOMAIN-SUFFIX,cdninstagram.com,Meta
+DOMAIN-SUFFIX,threads.net,Meta
+DOMAIN-SUFFIX,threads.com,Meta
+DOMAIN-SUFFIX,whatsapp.com,Meta
+DOMAIN-SUFFIX,whatsapp.net,Meta

@@ -282,6 +282,7 @@ def check_main_configs(root: Path, groups: dict[str, list[str]]) -> list[str]:
         if name not in {group.clash for group in GROUPS} | {group.clash_ip for group in GROUPS}:
             failures.append(f"{CLASH_MAIN}: RULE-SET references unknown provider: {name}")
     failures.extend(check_rule_order(clash_main, "clash"))
+    failures.extend(check_clash_policies(clash_main))
 
     surge_main = (root / SURGE_MAIN).read_text(encoding="utf-8")
     surge_rules = dict(
@@ -308,7 +309,45 @@ def check_main_configs(root: Path, groups: dict[str, list[str]]) -> list[str]:
         if name not in {group.surge for group in GROUPS} | {group.surge_ip for group in GROUPS}:
             failures.append(f"{SURGE_MAIN}: RULE-SET references unknown set: {name}")
     failures.extend(check_rule_order(surge_main, "surge"))
+    failures.extend(check_surge_policies(surge_main))
 
+    return failures
+
+
+BUILTIN_POLICIES = {"DIRECT", "REJECT", "PASS", "COMPATIBLE", "GLOBAL"}
+
+
+def check_clash_policies(clash_main: str) -> list[str]:
+    """Every policy used by ``rules:`` needs a proxy-group of the same name."""
+    failures: list[str] = []
+    used = {
+        match.group(1)
+        for match in re.finditer(r"^\s*-\s*RULE-SET,[a-z0-9-]+,([A-Za-z-]+)\s*$", clash_main, re.MULTILINE)
+    }
+    declared = {
+        match.group(1)
+        for match in re.finditer(r"^#\s+-\s+name:\s*(\S+)\s*$", clash_main, re.MULTILINE)
+    }
+    for policy in sorted(used - BUILTIN_POLICIES):
+        if policy not in declared:
+            failures.append(f"{CLASH_MAIN}: policy {policy} has no proxy-group")
+    return failures
+
+
+def check_surge_policies(surge_main: str) -> list[str]:
+    """Every policy used by ``[Rule]`` needs a proxy group of the same name."""
+    failures: list[str] = []
+    used = {
+        match.group(1)
+        for match in re.finditer(r"^RULE-SET,\s*ruleset/[A-Za-z-]+\.list,\s*([A-Za-z-]+)\s*$", surge_main, re.MULTILINE)
+    }
+    declared = {
+        match.group(1)
+        for match in re.finditer(r"^([A-Za-z-]+)\s*=\s*select,", surge_main, re.MULTILINE)
+    }
+    for policy in sorted(used - BUILTIN_POLICIES):
+        if policy not in declared:
+            failures.append(f"{SURGE_MAIN}: policy {policy} has no proxy group")
     return failures
 
 

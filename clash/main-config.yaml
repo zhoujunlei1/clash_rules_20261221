@@ -178,13 +178,13 @@ rules:
 #   - name: Google-Dev
 #     type: select
 #     proxies: [PROXY, 自动选择]
+#   - name: Dev
+#     type: select
+#     proxies: [PROXY, 自动选择]
 #   - name: Streaming
 #     type: select
 #     proxies: [PROXY, 自动选择]
 #   - name: X-Telegram
-#     type: select
-#     proxies: [PROXY, 自动选择]
-#   - name: Meta
 #     type: select
 #     proxies: [PROXY, 自动选择]
 #   - name: Finance-Bank

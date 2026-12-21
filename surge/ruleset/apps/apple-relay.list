@@ -1,0 +1,6 @@
+# Apple 私密代理
+# AI · Apple Private Relay 中转域名
+# 共 3 条
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com

@@ -1,0 +1,7 @@
+# 小红书
+# 其他国内 · 小红书，直连
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,xiaohongshu.com'
+  - 'DOMAIN-SUFFIX,xhscdn.com'

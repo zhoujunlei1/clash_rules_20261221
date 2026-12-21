@@ -1,0 +1,7 @@
+# Notion AI
+# AI · notion.so 的 AI 入口
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,notion.so'
+  - 'DOMAIN-SUFFIX,notion.site'

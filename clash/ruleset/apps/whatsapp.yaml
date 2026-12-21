@@ -1,0 +1,7 @@
+# WhatsApp
+# 社交平台 · WhatsApp 主站与 API
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,whatsapp.com'
+  - 'DOMAIN-SUFFIX,whatsapp.net'

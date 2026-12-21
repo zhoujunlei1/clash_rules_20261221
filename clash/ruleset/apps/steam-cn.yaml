@@ -1,0 +1,9 @@
+# Steam 国内
+# 其他国内 · Steam 国内下载，直连
+# 共 4 条
+
+payload:
+  - 'DOMAIN,dl.steam.ksyna.com'
+  - 'DOMAIN,steampipe.steamcontent.tnkjmec.com'
+  - 'DOMAIN-SUFFIX,cm.steampowered.com'
+  - 'DOMAIN-SUFFIX,steamcontent.com'

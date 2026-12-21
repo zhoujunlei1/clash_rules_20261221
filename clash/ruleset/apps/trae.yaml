@@ -1,0 +1,12 @@
+# Trae
+# 国内 AI · 字节 AI IDE，直连
+# 共 7 条
+
+payload:
+  - 'DOMAIN-SUFFIX,doudou.com'
+  - 'DOMAIN-SUFFIX,marscode.cn'
+  - 'DOMAIN-SUFFIX,marscode.com.cn'
+  - 'DOMAIN-SUFFIX,mcbaas.work'
+  - 'DOMAIN-SUFFIX,trae.cn'
+  - 'DOMAIN-SUFFIX,trae.com.cn'
+  - 'DOMAIN-SUFFIX,yoma.cn'

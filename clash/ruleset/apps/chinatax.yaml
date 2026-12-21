@@ -1,0 +1,6 @@
+# 国家税务总局
+# 其他国内 · 税务局，直连
+# 共 1 条
+
+payload:
+  - 'DOMAIN-SUFFIX,chinatax.gov.cn'

@@ -1,35 +1,794 @@
 {
-  "_comment": [
-    "上游规则源清单。py/sync_upstream.py 按此清单抓取并规范化规则，写入 source_rules.txt",
-    "的 # >>> upstream >>> 托管区块。分组决定规则落到哪个策略组，exclude 是正则黑名单。",
-    "新增数据源时用 'id' 唯一标识，'format' 支持 v2fly / clash / surge / list。"
-  ],
-  "v2fly_base": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
-  "v2fly_index": "https://api.github.com/repos/v2fly/domain-list-community/git/trees/master?recursive=1",
+  "apps": {
+    "ai": {
+      "group": "AI",
+      "label": "AI 通用",
+      "note": "主流 AI 服务（未被单独拆分的部分）"
+    },
+    "openai": {
+      "group": "AI",
+      "label": "OpenAI / ChatGPT",
+      "note": "ChatGPT、API、Sora、DALL·E"
+    },
+    "anthropic": {
+      "group": "AI",
+      "label": "Anthropic / Claude",
+      "note": "Claude 与 Anthropic API"
+    },
+    "gemini": {
+      "group": "AI",
+      "label": "Google Gemini",
+      "note": "Gemini 与 Generative Language API"
+    },
+    "code-assist": {
+      "group": "AI",
+      "label": "Google Code Assist",
+      "note": "Gemini in IDE / Code Assist"
+    },
+    "cursor": {
+      "group": "AI",
+      "label": "Cursor",
+      "note": "Cursor IDE 与其 API"
+    },
+    "copilot": {
+      "group": "AI",
+      "label": "GitHub Copilot",
+      "note": "Copilot、Copilot API 与插件"
+    },
+    "perplexity": {
+      "group": "AI",
+      "label": "Perplexity",
+      "note": "Perplexity AI 与 Sonar API"
+    },
+    "poe": {
+      "group": "AI",
+      "label": "Poe",
+      "note": "poe.com 多模型聚合"
+    },
+    "groq": {
+      "group": "AI",
+      "label": "Groq",
+      "note": "Groq LPU 推理 API"
+    },
+    "xai": {
+      "group": "AI",
+      "label": "xAI / Grok",
+      "note": "grok.com 与 x.ai API"
+    },
+    "huggingface": {
+      "group": "AI",
+      "label": "Hugging Face",
+      "note": "模型库与推理 Endpoint"
+    },
+    "jetbrains-ai": {
+      "group": "AI",
+      "label": "JetBrains AI",
+      "note": "Junie 等 IDE 内置 AI"
+    },
+    "windsurf": {
+      "group": "AI",
+      "label": "Windsurf",
+      "note": "Windsurf IDE 与 Codeium 域名"
+    },
+    "manus": {
+      "group": "AI",
+      "label": "Manus",
+      "note": "manus.im 通用 AI 代理"
+    },
+    "elevenlabs": {
+      "group": "AI",
+      "label": "ElevenLabs",
+      "note": "语音合成与配音"
+    },
+    "cerebras": {
+      "group": "AI",
+      "label": "Cerebras",
+      "note": "Cerebras 推理 API"
+    },
+    "meta-ai": {
+      "group": "AI",
+      "label": "Meta AI",
+      "note": "meta.ai 与 Llama 站点"
+    },
+    "comfy": {
+      "group": "AI",
+      "label": "ComfyUI",
+      "note": "ComfyUI 节点式 AI 绘图与工作流"
+    },
+    "bytedance-ai": {
+      "group": "AI",
+      "label": "字节 AI（海外入口）",
+      "note": "豆包海外入口与字节 AI 产品"
+    },
+    "runway": {
+      "group": "AI",
+      "label": "Runway",
+      "note": "Runway 视频生成"
+    },
+    "notion": {
+      "group": "AI",
+      "label": "Notion AI",
+      "note": "notion.so 的 AI 入口"
+    },
+    "apple-relay": {
+      "group": "AI",
+      "label": "Apple 私密代理",
+      "note": "Apple Private Relay 中转域名"
+    },
+    "cn-ai": {
+      "group": "CN-AI",
+      "label": "国内 AI 通用",
+      "note": "国内 AI 服务（未被单独拆分的部分）"
+    },
+    "deepseek": {
+      "group": "CN-AI",
+      "label": "DeepSeek",
+      "note": "深度求索，直连"
+    },
+    "doubao": {
+      "group": "CN-AI",
+      "label": "豆包 / Coze",
+      "note": "字节跳动，直连"
+    },
+    "xiaomi-ai": {
+      "group": "CN-AI",
+      "label": "小米 MiMo",
+      "note": "小米 AI，直连"
+    },
+    "trae": {
+      "group": "CN-AI",
+      "label": "Trae",
+      "note": "字节 AI IDE，直连"
+    },
+    "github": {
+      "group": "Dev",
+      "label": "GitHub",
+      "note": "GitHub 主站与 API"
+    },
+    "npm": {
+      "group": "Dev",
+      "label": "npm / npmjs",
+      "note": "npm registry 与相关服务"
+    },
+    "docker": {
+      "group": "Dev",
+      "label": "Docker",
+      "note": "Docker Hub 与相关服务"
+    },
+    "developer": {
+      "group": "Dev",
+      "label": "开发者平台",
+      "note": "GitLab、Codeberg、Vercel、Supabase 等开发平台"
+    },
+    "golang": {
+      "group": "Dev",
+      "label": "Go 语言",
+      "note": "go.dev、golang.org 与 pkg.go.dev"
+    },
+    "pypi": {
+      "group": "Dev",
+      "label": "PyPI",
+      "note": "Python 包索引"
+    },
+    "cloudflare": {
+      "group": "Dev",
+      "label": "Cloudflare",
+      "note": "Workers、Pages 与 CDN"
+    },
+    "vercel": {
+      "group": "Dev",
+      "label": "Vercel",
+      "note": "vercel.app 与相关服务"
+    },
+    "supabase": {
+      "group": "Dev",
+      "label": "Supabase",
+      "note": "Supabase 后端服务"
+    },
+    "homebrew": {
+      "group": "Dev",
+      "label": "Homebrew",
+      "note": "macOS 包管理器"
+    },
+    "swift": {
+      "group": "Dev",
+      "label": "Swift",
+      "note": "Swift 语言与 swift.org"
+    },
+    "youtube": {
+      "group": "Streaming",
+      "label": "YouTube",
+      "note": "YouTube 主站与 API"
+    },
+    "youtube-music": {
+      "group": "Streaming",
+      "label": "YouTube Music",
+      "note": "YouTube 音乐版"
+    },
+    "netflix": {
+      "group": "Streaming",
+      "label": "Netflix",
+      "note": "Netflix 流媒体"
+    },
+    "disney": {
+      "group": "Streaming",
+      "label": "Disney+",
+      "note": "Disney+ 与旗下流媒体"
+    },
+    "abc": {
+      "group": "Streaming",
+      "label": "ABC",
+      "note": "ABC 直播与点播"
+    },
+    "bamtech": {
+      "group": "Streaming",
+      "label": "BAMTECH",
+      "note": "Disney 流媒体技术底座"
+    },
+    "espn": {
+      "group": "Streaming",
+      "label": "ESPN",
+      "note": "ESPN 体育直播"
+    },
+    "hotstar": {
+      "group": "Streaming",
+      "label": "Hotstar",
+      "note": "Hotstar 流媒体"
+    },
+    "hulu": {
+      "group": "Streaming",
+      "label": "Hulu",
+      "note": "Hulu 流媒体"
+    },
+    "marvel": {
+      "group": "Streaming",
+      "label": "Marvel",
+      "note": "漫威相关站点"
+    },
+    "nationalgeographic": {
+      "group": "Streaming",
+      "label": "National Geographic",
+      "note": "国家地理内容"
+    },
+    "starplus": {
+      "group": "Streaming",
+      "label": "Star+",
+      "note": "Star+ 流媒体"
+    },
+    "spotify": {
+      "group": "Streaming",
+      "label": "Spotify",
+      "note": "Spotify 音乐"
+    },
+    "twitch": {
+      "group": "Streaming",
+      "label": "Twitch",
+      "note": "Twitch 直播"
+    },
+    "tiktok": {
+      "group": "Streaming",
+      "label": "TikTok",
+      "note": "TikTok 与其服务"
+    },
+    "google": {
+      "group": "Google",
+      "label": "Google 通用",
+      "note": "Google 全家桶（不含已单独拆分的部分）"
+    },
+    "google-fcm": {
+      "group": "Google",
+      "label": "Google FCM",
+      "note": "FCM 推送与相关服务"
+    },
+    "google-play": {
+      "group": "Google",
+      "label": "Google Play",
+      "note": "Play 商店与相关服务"
+    },
+    "google-scholar": {
+      "group": "Google",
+      "label": "Google Scholar",
+      "note": "学术搜索"
+    },
+    "firebase": {
+      "group": "Google",
+      "label": "Firebase",
+      "note": "Firebase 开发平台"
+    },
+    "kaggle": {
+      "group": "Google",
+      "label": "Kaggle",
+      "note": "数据科学与 competitions"
+    },
+    "steam": {
+      "group": "Gaming",
+      "label": "Steam",
+      "note": "Steam 商店与游戏平台"
+    },
+    "epicgames": {
+      "group": "Gaming",
+      "label": "Epic Games",
+      "note": "Epic 商城与游戏"
+    },
+    "epic-browser": {
+      "group": "Gaming",
+      "label": "Epic 浏览器",
+      "note": "Epic 隐私浏览器"
+    },
+    "xbox": {
+      "group": "Gaming",
+      "label": "Xbox / Game Pass",
+      "note": "Xbox 商店与 Game Pass"
+    },
+    "bethesda": {
+      "group": "Gaming",
+      "label": "Bethesda",
+      "note": "贝塞斯达与 ZeniMax"
+    },
+    "playstation": {
+      "group": "Gaming",
+      "label": "PlayStation",
+      "note": "PSN 与索尼游戏"
+    },
+    "nintendo": {
+      "group": "Gaming",
+      "label": "Nintendo",
+      "note": "Switch 与任天堂商店"
+    },
+    "riot": {
+      "group": "Gaming",
+      "label": "Riot",
+      "note": "英雄联盟与瓦罗兰特"
+    },
+    "blizzard": {
+      "group": "Gaming",
+      "label": "暴雪",
+      "note": "战网与暴雪游戏"
+    },
+    "ubisoft": {
+      "group": "Gaming",
+      "label": "育碧",
+      "note": "Ubisoft Connect"
+    },
+    "gog": {
+      "group": "Gaming",
+      "label": "GOG",
+      "note": "GOG.com 游戏商店"
+    },
+    "itchio": {
+      "group": "Gaming",
+      "label": "itch.io",
+      "note": "独立游戏平台"
+    },
+    "origin": {
+      "group": "Gaming",
+      "label": "EA / Origin",
+      "note": "EA 客户端与 Origin"
+    },
+    "twitter": {
+      "group": "X-Telegram",
+      "label": "X / Twitter",
+      "note": "X 平台与推特相关服务"
+    },
+    "telegram": {
+      "group": "X-Telegram",
+      "label": "Telegram",
+      "note": "Telegram 客户端与官方 IP 段"
+    },
+    "facebook": {
+      "group": "Social",
+      "label": "Facebook",
+      "note": "Facebook 主站与静态资源"
+    },
+    "meta": {
+      "group": "Social",
+      "label": "Meta 平台",
+      "note": "meta.com 与 Messenger"
+    },
+    "instagram": {
+      "group": "Social",
+      "label": "Instagram",
+      "note": "Instagram 主站与 API"
+    },
+    "threads": {
+      "group": "Social",
+      "label": "Threads",
+      "note": "Threads 主站"
+    },
+    "whatsapp": {
+      "group": "Social",
+      "label": "WhatsApp",
+      "note": "WhatsApp 主站与 API"
+    },
+    "discord": {
+      "group": "Social",
+      "label": "Discord",
+      "note": "Discord 主站与 API"
+    },
+    "reddit": {
+      "group": "Social",
+      "label": "Reddit",
+      "note": "Reddit 社区与 API"
+    },
+    "apple": {
+      "group": "Apple",
+      "label": "Apple 通用",
+      "note": "Apple 全家桶（不含已单独拆分的部分）"
+    },
+    "icloud": {
+      "group": "Apple",
+      "label": "iCloud",
+      "note": "iCloud 与 iCloud Drive"
+    },
+    "itunes": {
+      "group": "Apple",
+      "label": "iTunes / App Store",
+      "note": "iTunes 与 App Store"
+    },
+    "apple-music": {
+      "group": "Apple",
+      "label": "Apple Music",
+      "note": "Apple Music 音乐服务"
+    },
+    "apple-tvplus": {
+      "group": "Apple",
+      "label": "Apple TV+",
+      "note": "Apple TV+ 视频服务"
+    },
+    "apple-podcasts": {
+      "group": "Apple",
+      "label": "Apple Podcasts",
+      "note": "播客客户端"
+    },
+    "apple-update": {
+      "group": "Apple",
+      "label": "Apple 更新",
+      "note": "系统与固件更新"
+    },
+    "apple-news": {
+      "group": "Apple",
+      "label": "Apple News",
+      "note": "Apple 新闻"
+    },
+    "beats": {
+      "group": "Apple",
+      "label": "Beats",
+      "note": "Beats 音乐与硬件"
+    },
+    "apple-cn": {
+      "group": "Apple",
+      "label": "Apple 中国",
+      "note": "国区 Apple 服务"
+    },
+    "microsoft": {
+      "group": "Microsoft",
+      "label": "Microsoft 通用",
+      "note": "Microsoft 365、Azure 入口与系统服务"
+    },
+    "onedrive": {
+      "group": "Microsoft",
+      "label": "OneDrive",
+      "note": "OneDrive 与 SharePoint"
+    },
+    "azure": {
+      "group": "Microsoft",
+      "label": "Azure",
+      "note": "Azure 云服务"
+    },
+    "linkedin": {
+      "group": "Microsoft",
+      "label": "LinkedIn",
+      "note": "领英"
+    },
+    "tencent": {
+      "group": "CN-Tencent",
+      "label": "腾讯通用",
+      "note": "腾讯系通用服务"
+    },
+    "wechat": {
+      "group": "CN-Tencent",
+      "label": "微信",
+      "note": "微信与 WeChat"
+    },
+    "tencent-games": {
+      "group": "CN-Tencent",
+      "label": "腾讯游戏",
+      "note": "腾讯游戏平台"
+    },
+    "tencent-music": {
+      "group": "CN-Tencent",
+      "label": "腾讯音乐",
+      "note": "腾讯音乐人平台"
+    },
+    "kugou": {
+      "group": "CN-Tencent",
+      "label": "酷狗音乐",
+      "note": "酷狗音乐，直连"
+    },
+    "kuwo": {
+      "group": "CN-Tencent",
+      "label": "酷我音乐",
+      "note": "酷我音乐，直连"
+    },
+    "ximalaya": {
+      "group": "CN-Tencent",
+      "label": "喜马拉雅",
+      "note": "喜马拉雅，直连"
+    },
+    "qcloud": {
+      "group": "CN-Tencent",
+      "label": "腾讯云",
+      "note": "腾讯云，直连"
+    },
+    "sogou": {
+      "group": "CN-Tencent",
+      "label": "搜狗",
+      "note": "搜狗搜索与输入法"
+    },
+    "dnspod": {
+      "group": "CN-Tencent",
+      "label": "DNSPod",
+      "note": "腾讯 DNS 服务，直连"
+    },
+    "discuz": {
+      "group": "CN-Tencent",
+      "label": "Discuz",
+      "note": "康盛 Discuz，直连"
+    },
+    "yuewen": {
+      "group": "CN-Tencent",
+      "label": "阅文",
+      "note": "阅文集团，直连"
+    },
+    "douyu": {
+      "group": "CN-Tencent",
+      "label": "斗鱼",
+      "note": "斗鱼直播，直连"
+    },
+    "huya": {
+      "group": "CN-Tencent",
+      "label": "虎牙",
+      "note": "虎牙直播，直连"
+    },
+    "google-cn": {
+      "group": "CN-Other",
+      "label": "Google 中国",
+      "note": "Google 国内站点，直连"
+    },
+    "steam-cn": {
+      "group": "CN-Other",
+      "label": "Steam 国内",
+      "note": "Steam 国内下载，直连"
+    },
+    "steam-cdn": {
+      "group": "CN-Other",
+      "label": "Steam CDN",
+      "note": "Steam 下载 CDN，直连"
+    },
+    "xiaohongshu": {
+      "group": "CN-Other",
+      "label": "小红书",
+      "note": "小红书，直连"
+    },
+    "bilibili": {
+      "group": "CN-Other",
+      "label": "哔哩哔哩",
+      "note": "B 站，直连"
+    },
+    "kuaishou": {
+      "group": "CN-Other",
+      "label": "快手",
+      "note": "快手，直连"
+    },
+    "pinduoduo": {
+      "group": "CN-Other",
+      "label": "拼多多",
+      "note": "拼多多，直连"
+    },
+    "jd": {
+      "group": "CN-Other",
+      "label": "京东",
+      "note": "京东，直连"
+    },
+    "meituan": {
+      "group": "CN-Other",
+      "label": "美团",
+      "note": "美团点评，直连"
+    },
+    "baidu": {
+      "group": "CN-Other",
+      "label": "百度",
+      "note": "百度，直连"
+    },
+    "weibo": {
+      "group": "CN-Other",
+      "label": "微博",
+      "note": "新浪微博，直连"
+    },
+    "zhihu": {
+      "group": "CN-Other",
+      "label": "知乎",
+      "note": "知乎，直连"
+    },
+    "iqiyi": {
+      "group": "CN-Other",
+      "label": "爱奇艺",
+      "note": "爱奇艺，直连"
+    },
+    "mgtv": {
+      "group": "CN-Other",
+      "label": "芒果 TV",
+      "note": "芒果 TV，直连"
+    },
+    "netease": {
+      "group": "CN-Other",
+      "label": "网易",
+      "note": "网易邮箱与 163，直连"
+    },
+    "xiaomi": {
+      "group": "CN-Other",
+      "label": "小米",
+      "note": "小米官网与 MIUI，直连"
+    },
+    "huawei": {
+      "group": "CN-Other",
+      "label": "华为",
+      "note": "华为与华为云，直连"
+    },
+    "qiniu": {
+      "group": "CN-Other",
+      "label": "七牛云",
+      "note": "七牛云 CDN，直连"
+    },
+    "upyun": {
+      "group": "CN-Other",
+      "label": "又拍云",
+      "note": "又拍云 CDN，直连"
+    },
+    "chinamobile": {
+      "group": "CN-Other",
+      "label": "中国移动",
+      "note": "移动与 10086，直连"
+    },
+    "chinatelecom": {
+      "group": "CN-Other",
+      "label": "中国电信",
+      "note": "电信与 189.cn，直连"
+    },
+    "xfyun": {
+      "group": "CN-Other",
+      "label": "讯飞",
+      "note": "科大讯飞，直连"
+    },
+    "didi": {
+      "group": "CN-Other",
+      "label": "滴滴",
+      "note": "滴滴出行，直连"
+    },
+    "ctrip": {
+      "group": "CN-Other",
+      "label": "携程",
+      "note": "携程与去哪儿，直连"
+    },
+    "hellobike": {
+      "group": "CN-Other",
+      "label": "哈啰",
+      "note": "哈啰出行，直连"
+    },
+    "sf-express": {
+      "group": "CN-Other",
+      "label": "顺丰",
+      "note": "顺丰速运，直连"
+    },
+    "zto": {
+      "group": "CN-Other",
+      "label": "中通",
+      "note": "中通快递，直连"
+    },
+    "yto": {
+      "group": "CN-Other",
+      "label": "圆通",
+      "note": "圆通速递，直连"
+    },
+    "sto": {
+      "group": "CN-Other",
+      "label": "申通",
+      "note": "申通快递，直连"
+    },
+    "yunda": {
+      "group": "CN-Other",
+      "label": "韵达",
+      "note": "韵达快递，直连"
+    },
+    "netdisk": {
+      "group": "CN-Other",
+      "label": "网盘",
+      "note": "115、蓝奏云、123pan 等网盘，直连"
+    },
+    "douban": {
+      "group": "CN-Other",
+      "label": "豆瓣",
+      "note": "豆瓣，直连"
+    },
+    "wps": {
+      "group": "CN-Other",
+      "label": "WPS / 金山",
+      "note": "WPS Office 与金山文档，直连"
+    },
+    "yuque": {
+      "group": "CN-Other",
+      "label": "语雀",
+      "note": "语雀，直连"
+    },
+    "mijia": {
+      "group": "CN-Other",
+      "label": "米家",
+      "note": "米家与小米 IoT，直连"
+    },
+    "tuya": {
+      "group": "CN-Other",
+      "label": "涂鸦智能",
+      "note": "Tuya 智能家居，直连"
+    },
+    "oppo": {
+      "group": "CN-Other",
+      "label": "OPPO",
+      "note": "OPPO 与 ColorOS，直连"
+    },
+    "vivo": {
+      "group": "CN-Other",
+      "label": "vivo",
+      "note": "vivo 与 OriginOS，直连"
+    },
+    "hihonor": {
+      "group": "CN-Other",
+      "label": "荣耀",
+      "note": "荣耀手机与 MagicOS，直连"
+    },
+    "microsoft-update": {
+      "group": "CN-Other",
+      "label": "Windows 更新",
+      "note": "Windows 更新与连通性检测，直连"
+    },
+    "gov": {
+      "group": "CN-Other",
+      "label": "政务",
+      "note": "政务网站，直连"
+    },
+    "12306": {
+      "group": "CN-Other",
+      "label": "铁路 12306",
+      "note": "中国铁路，直连"
+    },
+    "chinatax": {
+      "group": "CN-Other",
+      "label": "国家税务总局",
+      "note": "税务局，直连"
+    }
+  },
   "sources": [
     {
       "id": "v2fly/category-ai-!cn",
       "format": "v2fly",
       "file": "category-ai-!cn",
-      "group": "AI",
       "type": "DOMAIN-SUFFIX",
       "exclude": [
         "^oaistatsig\\.com$",
         "^oystermercury\\.top$",
         "^crixet\\.com$"
-      ]
+      ],
+      "app": "ai"
     },
     {
       "id": "sukkaw/ai",
       "format": "surge",
       "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/ai.conf",
-      "group": "AI"
+      "app": "ai"
     },
     {
       "id": "acl4ssr/AI",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/AI.yaml",
-      "group": "AI",
       "exclude": [
         "^auth0\\.com$",
         "^intercom\\.io$",
@@ -41,13 +800,13 @@
         "^apis\\.google\\.com$",
         "^sentry\\.io$",
         "^challenges\\.cloudflare\\.com$"
-      ]
+      ],
+      "app": "ai"
     },
     {
       "id": "v2fly/category-ai-cn",
       "format": "v2fly",
       "file": "category-ai-cn",
-      "group": "CN-AI",
       "type": "DOMAIN-SUFFIX",
       "exclude": [
         "^cozetest\\d*\\.cn$",
@@ -68,532 +827,997 @@
         "^mcprev\\.cn$",
         "^tcwqqdy\\.guru$",
         "^trae\\.guru$"
-      ]
+      ],
+      "app": "cn-ai"
     },
     {
       "id": "v2fly/github",
       "format": "v2fly",
       "file": "github",
-      "group": "Dev",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "github"
     },
     {
       "id": "v2fly/docker",
       "format": "v2fly",
       "file": "docker",
-      "group": "Dev",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "docker"
     },
     {
       "id": "acl4ssr/Github",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Github.yaml",
-      "group": "Dev"
+      "app": "github"
     },
     {
       "id": "acl4ssr/Docker",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Docker.yaml",
-      "group": "Dev"
+      "app": "docker"
     },
     {
       "id": "acl4ssr/Developer",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Developer.yaml",
-      "group": "Dev",
       "exclude": [
         "^reddit\\.com$",
         "^redd\\.it$"
-      ]
+      ],
+      "app": "developer"
     },
     {
       "id": "v2fly/youtube",
       "format": "v2fly",
       "file": "youtube",
-      "group": "Streaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "youtube"
     },
     {
       "id": "v2fly/netflix",
       "format": "v2fly",
       "file": "netflix",
-      "group": "Streaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "netflix"
     },
     {
       "id": "v2fly/disney",
       "format": "v2fly",
       "file": "disney",
-      "group": "Streaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "disney"
     },
     {
       "id": "v2fly/spotify",
       "format": "v2fly",
       "file": "spotify",
-      "group": "Streaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "spotify"
     },
     {
       "id": "acl4ssr/YouTube",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/YouTube.yaml",
-      "group": "Streaming"
+      "app": "youtube"
     },
     {
       "id": "acl4ssr/YouTubeMusic",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/YouTubeMusic.yaml",
-      "group": "Streaming"
+      "app": "youtube-music"
     },
     {
       "id": "acl4ssr/Netflix",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Netflix.yaml",
-      "group": "Streaming"
+      "app": "netflix"
     },
     {
       "id": "acl4ssr/DisneyPlus",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/DisneyPlus.yaml",
-      "group": "Streaming"
+      "app": "disney"
     },
     {
       "id": "acl4ssr/Spotify",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Spotify.yaml",
-      "group": "Streaming"
+      "app": "spotify"
     },
     {
       "id": "acl4ssr/Twitch",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Twitch.yaml",
-      "group": "Streaming"
+      "app": "twitch"
     },
     {
       "id": "acl4ssr/TikTok",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/TikTok.yaml",
-      "group": "Streaming"
+      "app": "tiktok"
     },
     {
       "id": "v2fly/google",
       "format": "v2fly",
       "file": "google",
-      "group": "Google",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "google"
     },
     {
       "id": "v2fly/googlefcm",
       "format": "v2fly",
       "file": "googlefcm",
-      "group": "Google",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "google-fcm"
     },
     {
       "id": "v2fly/google-play",
       "format": "v2fly",
       "file": "google-play",
-      "group": "Google",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "google-play"
     },
     {
       "id": "acl4ssr/Google",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Google.yaml",
-      "group": "Google"
+      "app": "google"
     },
     {
       "id": "acl4ssr/GoogleFCM",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/GoogleFCM.yaml",
-      "group": "Google"
+      "app": "google-fcm"
     },
     {
       "id": "v2fly/steam",
       "format": "v2fly",
       "file": "steam",
-      "group": "Gaming",
       "type": "DOMAIN-SUFFIX",
       "exclude": [
         "^steamcontent\\.com$",
         "^cm\\.steampowered\\.com$",
         "^steamcdn-a\\.akamaihd\\.net$",
         "^steamserver\\.net$"
-      ]
+      ],
+      "app": "steam"
     },
     {
       "id": "v2fly/steaminventoryhelper",
       "format": "v2fly",
       "file": "steaminventoryhelper",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "steam"
     },
     {
       "id": "v2fly/epicgames",
       "format": "v2fly",
       "file": "epicgames",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "epicgames"
     },
     {
       "id": "v2fly/epicbrowser",
       "format": "v2fly",
       "file": "epicbrowser",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "epic-browser"
     },
     {
       "id": "v2fly/xbox",
       "format": "v2fly",
       "file": "xbox",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "xbox"
     },
     {
       "id": "v2fly/playstation",
       "format": "v2fly",
       "file": "playstation",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "playstation"
     },
     {
       "id": "v2fly/nintendo",
       "format": "v2fly",
       "file": "nintendo",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "nintendo"
     },
     {
       "id": "v2fly/riot",
       "format": "v2fly",
       "file": "riot",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "riot"
     },
     {
       "id": "v2fly/blizzard",
       "format": "v2fly",
       "file": "blizzard",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "blizzard"
     },
     {
       "id": "v2fly/ubisoft",
       "format": "v2fly",
       "file": "ubisoft",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "ubisoft"
     },
     {
       "id": "v2fly/gog",
       "format": "v2fly",
       "file": "gog",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "gog"
     },
     {
       "id": "v2fly/itchio",
       "format": "v2fly",
       "file": "itchio",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "itchio"
     },
     {
       "id": "v2fly/origin",
       "format": "v2fly",
       "file": "origin",
-      "group": "Gaming",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "origin"
     },
     {
       "id": "acl4ssr/Steam",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Steam.yaml",
-      "group": "Gaming",
       "exclude": [
         "^steamcontent\\.com$",
         "^cm\\.steampowered\\.com$",
         "^steamcdn-a\\.akamaihd\\.net$",
         "^steamserver\\.net$"
-      ]
+      ],
+      "app": "steam"
     },
     {
       "id": "acl4ssr/SteamRegionCheck",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/SteamRegionCheck.yaml",
-      "group": "Gaming"
+      "app": "steam"
     },
     {
       "id": "acl4ssr/Epic",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Epic.yaml",
-      "group": "Gaming"
+      "app": "epicgames"
     },
     {
       "id": "acl4ssr/Xbox",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Xbox.yaml",
-      "group": "Gaming"
+      "app": "xbox"
     },
     {
       "id": "acl4ssr/Nintendo",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Nintendo.yaml",
-      "group": "Gaming"
+      "app": "nintendo"
     },
     {
       "id": "acl4ssr/Blizzard",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Blizzard.yaml",
-      "group": "Gaming"
+      "app": "blizzard"
     },
     {
       "id": "acl4ssr/Origin",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Origin.yaml",
-      "group": "Gaming"
+      "app": "origin"
     },
     {
       "id": "acl4ssr/Sony",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Sony.yaml",
-      "group": "Gaming"
+      "app": "playstation"
     },
     {
       "id": "v2fly/twitter",
       "format": "v2fly",
       "file": "twitter",
-      "group": "X-Telegram",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "twitter"
     },
     {
       "id": "v2fly/telegram",
       "format": "v2fly",
       "file": "telegram",
-      "group": "X-Telegram",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "telegram"
     },
     {
       "id": "acl4ssr/Twitter",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Twitter.yaml",
-      "group": "X-Telegram"
+      "app": "twitter"
     },
     {
       "id": "acl4ssr/Telegram",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Telegram.yaml",
-      "group": "X-Telegram"
+      "app": "telegram"
     },
     {
       "id": "sukkaw/telegram",
       "format": "surge",
       "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/telegram.conf",
-      "group": "X-Telegram"
+      "app": "telegram"
     },
     {
       "id": "v2fly/discord",
       "format": "v2fly",
       "file": "discord",
-      "group": "Social",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "discord"
     },
     {
       "id": "v2fly/reddit",
       "format": "v2fly",
       "file": "reddit",
-      "group": "Social",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "reddit"
     },
     {
       "id": "v2fly/facebook",
       "format": "v2fly",
       "file": "facebook",
-      "group": "Social",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "facebook"
     },
     {
       "id": "v2fly/instagram",
       "format": "v2fly",
       "file": "instagram",
-      "group": "Social",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "instagram"
     },
     {
       "id": "acl4ssr/Discord",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Discord.yaml",
-      "group": "Social"
+      "app": "discord"
     },
     {
       "id": "acl4ssr/Reddit",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Reddit.yaml",
-      "group": "Social"
+      "app": "reddit"
     },
     {
       "id": "acl4ssr/Facebook",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Facebook.yaml",
-      "group": "Social"
+      "app": "facebook"
     },
     {
       "id": "acl4ssr/Instagram",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Instagram.yaml",
-      "group": "Social"
+      "app": "instagram"
     },
     {
       "id": "v2fly/apple",
       "format": "v2fly",
       "file": "apple",
-      "group": "Apple",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "apple"
     },
     {
       "id": "v2fly/apple-pki",
       "format": "v2fly",
       "file": "apple-pki",
-      "group": "Apple",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "apple"
     },
     {
       "id": "v2fly/apple-update",
       "format": "v2fly",
       "file": "apple-update",
-      "group": "Apple",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "apple-update"
     },
     {
       "id": "v2fly/apple-music",
       "format": "v2fly",
       "file": "apple-music",
-      "group": "Apple",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "apple-music"
     },
     {
       "id": "v2fly/apple-tvplus",
       "format": "v2fly",
       "file": "apple-tvplus",
-      "group": "Apple",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "apple-tvplus"
     },
     {
       "id": "v2fly/apple-podcasts",
       "format": "v2fly",
       "file": "apple-podcasts",
-      "group": "Apple",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "apple-podcasts"
     },
     {
       "id": "acl4ssr/Apple",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Apple.yaml",
-      "group": "Apple"
+      "app": "apple"
     },
     {
       "id": "sukkaw/apple_services",
       "format": "surge",
       "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_services.conf",
-      "group": "Apple"
+      "app": "apple"
     },
     {
       "id": "sukkaw/apple_cn",
       "format": "surge",
       "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/apple_cn.conf",
-      "group": "Apple"
+      "app": "apple-cn"
     },
     {
       "id": "v2fly/microsoft",
       "format": "v2fly",
       "file": "microsoft",
-      "group": "Microsoft",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "microsoft"
     },
     {
       "id": "v2fly/microsoft-pki",
       "format": "v2fly",
       "file": "microsoft-pki",
-      "group": "Microsoft",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "microsoft"
     },
     {
       "id": "v2fly/linkedin",
       "format": "v2fly",
       "file": "linkedin",
-      "group": "Microsoft",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "linkedin"
     },
     {
       "id": "v2fly/onedrive",
       "format": "v2fly",
       "file": "onedrive",
-      "group": "Microsoft",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "onedrive"
     },
     {
       "id": "acl4ssr/Microsoft",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Microsoft.yaml",
-      "group": "Microsoft"
+      "app": "microsoft"
     },
     {
       "id": "acl4ssr/OneDrive",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/OneDrive.yaml",
-      "group": "Microsoft"
+      "app": "onedrive"
     },
     {
       "id": "sukkaw/microsoft",
       "format": "surge",
       "url": "https://raw.githubusercontent.com/SukkaW/Surge/master/Source/non_ip/microsoft.conf",
-      "group": "Microsoft"
+      "app": "microsoft"
     },
     {
       "id": "v2fly/tencent",
       "format": "v2fly",
       "file": "tencent",
-      "group": "CN-Tencent",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "tencent"
     },
     {
       "id": "v2fly/tencent-games",
       "format": "v2fly",
       "file": "tencent-games",
-      "group": "CN-Tencent",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "tencent-games"
     },
     {
       "id": "v2fly/tencent-tme",
       "format": "v2fly",
       "file": "tencent-tme",
-      "group": "CN-Tencent",
-      "type": "DOMAIN-SUFFIX"
+      "type": "DOMAIN-SUFFIX",
+      "app": "tencent-music"
     },
     {
       "id": "acl4ssr/Wechat",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Wechat.yaml",
-      "group": "CN-Tencent"
+      "app": "wechat"
     },
     {
       "id": "acl4ssr/GoogleCN",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/GoogleCN.yaml",
-      "group": "CN-Other"
+      "app": "google-cn"
     },
     {
       "id": "acl4ssr/SteamCN",
       "format": "clash",
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/SteamCN.yaml",
-      "group": "CN-Other"
+      "app": "steam-cn"
     },
     {
       "id": "aethersailor/Steam_CDN",
       "format": "list",
       "url": "https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/Steam_CDN.list",
-      "group": "CN-Other"
+      "app": "steam-cdn"
+    },
+    {
+      "id": "v2fly/anthropic",
+      "format": "v2fly",
+      "file": "anthropic",
+      "app": "anthropic"
+    },
+    {
+      "id": "v2fly/bytedance-ai-!cn",
+      "format": "v2fly",
+      "file": "bytedance-ai-!cn",
+      "app": "bytedance-ai"
+    },
+    {
+      "id": "v2fly/cerebras",
+      "format": "v2fly",
+      "file": "cerebras",
+      "app": "cerebras"
+    },
+    {
+      "id": "v2fly/comfy",
+      "format": "v2fly",
+      "file": "comfy",
+      "app": "comfy"
+    },
+    {
+      "id": "v2fly/cursor",
+      "format": "v2fly",
+      "file": "cursor",
+      "app": "cursor"
+    },
+    {
+      "id": "v2fly/elevenlabs",
+      "format": "v2fly",
+      "file": "elevenlabs",
+      "app": "elevenlabs"
+    },
+    {
+      "id": "v2fly/envato",
+      "format": "v2fly",
+      "file": "envato",
+      "app": "ai"
+    },
+    {
+      "id": "v2fly/github-copilot",
+      "format": "v2fly",
+      "file": "github-copilot",
+      "app": "copilot"
+    },
+    {
+      "id": "v2fly/google-deepmind",
+      "format": "v2fly",
+      "file": "google-deepmind",
+      "app": "gemini"
+    },
+    {
+      "id": "v2fly/groq",
+      "format": "v2fly",
+      "file": "groq",
+      "app": "groq"
+    },
+    {
+      "id": "v2fly/huggingface",
+      "format": "v2fly",
+      "file": "huggingface",
+      "app": "huggingface"
+    },
+    {
+      "id": "v2fly/jetbrains-ai",
+      "format": "v2fly",
+      "file": "jetbrains-ai",
+      "app": "jetbrains-ai"
+    },
+    {
+      "id": "v2fly/liveperson",
+      "format": "v2fly",
+      "file": "liveperson",
+      "app": "ai"
+    },
+    {
+      "id": "v2fly/manus",
+      "format": "v2fly",
+      "file": "manus",
+      "app": "manus"
+    },
+    {
+      "id": "v2fly/meta-ai",
+      "format": "v2fly",
+      "file": "meta-ai",
+      "app": "meta-ai"
+    },
+    {
+      "id": "v2fly/openai",
+      "format": "v2fly",
+      "file": "openai",
+      "app": "openai"
+    },
+    {
+      "id": "v2fly/perplexity",
+      "format": "v2fly",
+      "file": "perplexity",
+      "app": "perplexity"
+    },
+    {
+      "id": "v2fly/poe",
+      "format": "v2fly",
+      "file": "poe",
+      "app": "poe"
+    },
+    {
+      "id": "v2fly/windsurf",
+      "format": "v2fly",
+      "file": "windsurf",
+      "app": "windsurf"
+    },
+    {
+      "id": "v2fly/xai",
+      "format": "v2fly",
+      "file": "xai",
+      "app": "xai"
+    },
+    {
+      "id": "v2fly/youmind",
+      "format": "v2fly",
+      "file": "youmind",
+      "app": "ai"
+    },
+    {
+      "id": "v2fly/askdiandian",
+      "format": "v2fly",
+      "file": "askdiandian",
+      "app": "cn-ai"
+    },
+    {
+      "id": "v2fly/deepseek",
+      "format": "v2fly",
+      "file": "deepseek",
+      "app": "deepseek"
+    },
+    {
+      "id": "v2fly/doubao",
+      "format": "v2fly",
+      "file": "doubao",
+      "app": "doubao"
+    },
+    {
+      "id": "v2fly/trae",
+      "format": "v2fly",
+      "file": "trae",
+      "app": "trae"
+    },
+    {
+      "id": "v2fly/xiaomi-ai",
+      "format": "v2fly",
+      "file": "xiaomi-ai",
+      "app": "xiaomi-ai"
+    },
+    {
+      "id": "v2fly/npmjs",
+      "format": "v2fly",
+      "file": "npmjs",
+      "app": "npm"
+    },
+    {
+      "id": "v2fly/golang",
+      "format": "v2fly",
+      "file": "golang",
+      "app": "golang"
+    },
+    {
+      "id": "v2fly/abc",
+      "format": "v2fly",
+      "file": "abc",
+      "app": "abc"
+    },
+    {
+      "id": "v2fly/bamtech",
+      "format": "v2fly",
+      "file": "bamtech",
+      "app": "bamtech"
+    },
+    {
+      "id": "v2fly/espn",
+      "format": "v2fly",
+      "file": "espn",
+      "app": "espn"
+    },
+    {
+      "id": "v2fly/hotstar",
+      "format": "v2fly",
+      "file": "hotstar",
+      "app": "hotstar"
+    },
+    {
+      "id": "v2fly/hulu",
+      "format": "v2fly",
+      "file": "hulu",
+      "app": "hulu"
+    },
+    {
+      "id": "v2fly/marvel",
+      "format": "v2fly",
+      "file": "marvel",
+      "app": "marvel"
+    },
+    {
+      "id": "v2fly/nationalgeographic",
+      "format": "v2fly",
+      "file": "nationalgeographic",
+      "app": "nationalgeographic"
+    },
+    {
+      "id": "v2fly/starplus",
+      "format": "v2fly",
+      "file": "starplus",
+      "app": "starplus"
+    },
+    {
+      "id": "v2fly/android",
+      "format": "v2fly",
+      "file": "android",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/blogspot",
+      "format": "v2fly",
+      "file": "blogspot",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/dart",
+      "format": "v2fly",
+      "file": "dart",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/fastlane",
+      "format": "v2fly",
+      "file": "fastlane",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/firebase",
+      "format": "v2fly",
+      "file": "firebase",
+      "app": "firebase"
+    },
+    {
+      "id": "v2fly/flutter",
+      "format": "v2fly",
+      "file": "flutter",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/google-registry",
+      "format": "v2fly",
+      "file": "google-registry",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/google-scholar",
+      "format": "v2fly",
+      "file": "google-scholar",
+      "app": "google-scholar"
+    },
+    {
+      "id": "v2fly/google-trust-services",
+      "format": "v2fly",
+      "file": "google-trust-services",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/kaggle",
+      "format": "v2fly",
+      "file": "kaggle",
+      "app": "kaggle"
+    },
+    {
+      "id": "v2fly/opensourceinsights",
+      "format": "v2fly",
+      "file": "opensourceinsights",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/polymer",
+      "format": "v2fly",
+      "file": "polymer",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/v8",
+      "format": "v2fly",
+      "file": "v8",
+      "app": "google"
+    },
+    {
+      "id": "v2fly/artstation",
+      "format": "v2fly",
+      "file": "artstation",
+      "app": "epicgames"
+    },
+    {
+      "id": "v2fly/bethesda",
+      "format": "v2fly",
+      "file": "bethesda",
+      "app": "bethesda"
+    },
+    {
+      "id": "v2fly/forza",
+      "format": "v2fly",
+      "file": "forza",
+      "app": "xbox"
+    },
+    {
+      "id": "v2fly/mojang",
+      "format": "v2fly",
+      "file": "mojang",
+      "app": "xbox"
+    },
+    {
+      "id": "v2fly/apple-dev",
+      "format": "v2fly",
+      "file": "apple-dev",
+      "app": "apple"
+    },
+    {
+      "id": "v2fly/beats",
+      "format": "v2fly",
+      "file": "beats",
+      "app": "beats"
+    },
+    {
+      "id": "v2fly/icloud",
+      "format": "v2fly",
+      "file": "icloud",
+      "app": "icloud"
+    },
+    {
+      "id": "v2fly/itunes",
+      "format": "v2fly",
+      "file": "itunes",
+      "app": "itunes"
+    },
+    {
+      "id": "v2fly/azure",
+      "format": "v2fly",
+      "file": "azure",
+      "app": "azure"
+    },
+    {
+      "id": "v2fly/bing",
+      "format": "v2fly",
+      "file": "bing",
+      "app": "microsoft"
+    },
+    {
+      "id": "v2fly/microsoft-dev",
+      "format": "v2fly",
+      "file": "microsoft-dev",
+      "app": "microsoft"
+    },
+    {
+      "id": "v2fly/msn",
+      "format": "v2fly",
+      "file": "msn",
+      "app": "microsoft"
+    },
+    {
+      "id": "v2fly/kugou",
+      "format": "v2fly",
+      "file": "kugou",
+      "app": "kugou"
+    },
+    {
+      "id": "v2fly/kuwo",
+      "format": "v2fly",
+      "file": "kuwo",
+      "app": "kuwo"
+    },
+    {
+      "id": "v2fly/qcloud",
+      "format": "v2fly",
+      "file": "qcloud",
+      "app": "qcloud"
+    },
+    {
+      "id": "v2fly/sogou",
+      "format": "v2fly",
+      "file": "sogou",
+      "app": "sogou"
+    },
+    {
+      "id": "v2fly/tencent-dev",
+      "format": "v2fly",
+      "file": "tencent-dev",
+      "app": "tencent"
+    },
+    {
+      "id": "v2fly/ximalaya",
+      "format": "v2fly",
+      "file": "ximalaya",
+      "app": "ximalaya"
+    },
+    {
+      "id": "v2fly/yuewen",
+      "format": "v2fly",
+      "file": "yuewen",
+      "app": "yuewen"
+    },
+    {
+      "id": "v2fly/swift",
+      "format": "v2fly",
+      "file": "swift",
+      "app": "swift"
+    },
+    {
+      "id": "v2fly/dola",
+      "format": "v2fly",
+      "file": "dola",
+      "app": "bytedance-ai"
+    },
+    {
+      "id": "v2fly/comfy-ui-launcher",
+      "format": "v2fly",
+      "file": "comfy-ui-launcher",
+      "app": "comfy"
+    },
+    {
+      "id": "v2fly/icloudprivaterelay",
+      "format": "v2fly",
+      "file": "icloudprivaterelay",
+      "app": "icloud"
+    },
+    {
+      "id": "v2fly/discuz",
+      "format": "v2fly",
+      "file": "discuz",
+      "app": "discuz"
+    },
+    {
+      "id": "v2fly/dnspod",
+      "format": "v2fly",
+      "file": "dnspod",
+      "app": "dnspod"
+    },
+    {
+      "id": "v2fly/cnb",
+      "format": "v2fly",
+      "file": "cnb",
+      "app": "tencent"
+    },
+    {
+      "id": "v2fly/coding",
+      "format": "v2fly",
+      "file": "coding",
+      "app": "tencent"
+    },
+    {
+      "id": "v2fly/webnovel",
+      "format": "v2fly",
+      "file": "webnovel",
+      "app": "yuewen"
     }
-  ]
+  ],
+  "v2fly_base": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data",
+  "v2fly_index": "https://api.github.com/repos/v2fly/domain-list-community/git/trees/master?recursive=1"
 }

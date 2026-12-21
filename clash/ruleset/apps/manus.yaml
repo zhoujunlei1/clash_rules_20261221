@@ -1,0 +1,7 @@
+# Manus
+# AI · manus.im 通用 AI 代理
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,manus.im'
+  - 'DOMAIN-SUFFIX,manuscdn.com'

@@ -1,0 +1,6 @@
+# 芒果 TV
+# 其他国内 · 芒果 TV，直连
+# 共 1 条
+
+payload:
+  - 'DOMAIN-SUFFIX,mgtv.com'

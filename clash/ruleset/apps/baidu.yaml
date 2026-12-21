@@ -1,0 +1,12 @@
+# 百度
+# 其他国内 · 百度，直连
+# 共 7 条
+
+payload:
+  - 'DOMAIN-SUFFIX,baidu.com'
+  - 'DOMAIN-SUFFIX,bdstatic.com'
+  - 'DOMAIN-SUFFIX,bdimg.com'
+  - 'DOMAIN-SUFFIX,baidupcs.com'
+  - 'DOMAIN-SUFFIX,bcebos.com'
+  - 'DOMAIN-SUFFIX,bdydns.com'
+  - 'DOMAIN-SUFFIX,bcelive.com'

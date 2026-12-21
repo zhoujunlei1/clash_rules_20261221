@@ -1,0 +1,13 @@
+# Google Play
+# Google · Play 商店与相关服务
+# 共 8 条
+
+payload:
+  - 'DOMAIN-SUFFIX,googleplay.com'
+  - 'DOMAIN-SUFFIX,play-fe.googleapis.com'
+  - 'DOMAIN-SUFFIX,play-games.googleusercontent.com'
+  - 'DOMAIN-SUFFIX,play-lh.googleusercontent.com'
+  - 'DOMAIN-SUFFIX,play.google.com'
+  - 'DOMAIN-SUFFIX,play.googleapis.com'
+  - 'DOMAIN-SUFFIX,xn--ngstr-lra8j.com'
+  - 'DOMAIN,redirector.c.play.google.com'

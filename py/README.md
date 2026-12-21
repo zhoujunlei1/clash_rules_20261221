@@ -4,16 +4,20 @@
 19 个 Clash 域名规则集（`clash/ruleset/*.yaml`）和 19 个 Surge 域名规则集（`surge/ruleset/*.list`），
 外加 8 个含 IP/CIDR 规则的分组各自再生成一份 IP 规则集（`*-ip.yaml` / `*-IP.list`）。
 
+源文件还有第二层：`# app:` 头标出每个应用，脚本会再渲染一层应用级规则文件
+（`clash/ruleset/apps/*.yaml`、`surge/ruleset/apps/*.list`），并生成两个引用模板
+`clash/app-providers.yaml`、`surge/app-rulesets.conf`。
+
 | 文件 | 作用 |
 |------|------|
 | `generate_rules.py` | 把 `source_rules.txt` 渲染成 Clash / Surge 规则文件，并更新 README 对照表 |
 | `sync_upstream.py` | 从上游仓库抓取规则，写入 `source_rules.txt` 的托管区块 |
-| `upstream_sources.json` | 上游清单：数据源地址、格式、目标分组、黑名单 |
+| `upstream_sources.json` | 上游清单：数据源地址、格式、目标应用、黑名单；顶层的 `apps` 是应用注册表（应用 → 所属分组 / 名称 / 说明） |
 
 ## 用法
 
 ```bash
-# 重新生成 54 个规则文件
+# 重新生成 376 个规则文件
 python py/generate_rules.py
 
 # 只校验不写文件（CI 用；不一致时退出码为 1）
@@ -82,15 +86,21 @@ python py/sync_upstream.py --adopt
 只有当该组确实含 IP/CIDR 规则时才额外生成 `clash_ip` / `surge_ip` 两个 IP 文件
 （避免留下 11 个空文件）。主配置里域名规则集必须排在 IP 规则集前面，`--check` 会强制这一点。
 
+应用级文件同理：每个应用生成 `clash/ruleset/apps/<key>.yaml` 与 `surge/ruleset/apps/<key>.list`，
+含 IP 的应用再生成 `<key>-ip.yaml` / `<key>-IP.list`。应用 key 来自 `upstream_sources.json` 的
+`apps` 注册表，文件名只允许小写字母、数字和连字符。
+
 ## `--check` 校验的内容
 
-1. 54 个规则文件与 `source_rules.txt` 渲染结果是否逐字节一致
-2. `clash/main-config.yaml` 与 `surge/main-config.conf` 里每个分组的 `RULE-SET` 策略
+1. 全部生成文件（分组级 + 应用级 + 两个模板）与 `source_rules.txt` 渲染结果是否逐字节一致
+2. 每个分组的规则是否恰好等于该组所有应用规则之和（组里多出一条没归应用的规则会报错）
+3. 应用是否只属于一个分组，且与 `upstream_sources.json` 的注册表一致
+4. `clash/main-config.yaml` 与 `surge/main-config.conf` 里每个分组的 `RULE-SET` 策略
    是否与 `GROUPS` 表一致，有无多余或缺失的引用
-3. 含 IP 规则的分组是否引用了对应的 IP 规则集、不含 IP 规则的分组是否多余引用
-4. 每组的域名规则集是否排在 IP 规则集之前（域名命中即短路，避免多余的 DNS 解析）
-5. 两个主配置里引用的每个策略名，是否都有对应的 proxy-group / proxy group
-6. 根目录 README 对照表里的条数是否与源文件一致
+5. 含 IP 规则的分组是否引用了对应的 IP 规则集、不含 IP 规则的分组是否多余引用
+6. 每组的域名规则集是否排在 IP 规则集之前（域名命中即短路，避免多余的 DNS 解析）
+7. 两个主配置里引用的每个策略名，是否都有对应的 proxy-group / proxy group
+8. 根目录 README 的分组对照表与应用对照表是否与源文件一致
 
 另外，脚本在生成前会拒绝这些输入：规则行不是 `TYPE,VALUE`、未知规则类型、
 非法 CIDR、同一分组内重复规则、出现未登记的分组名。

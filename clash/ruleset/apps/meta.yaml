@@ -1,0 +1,7 @@
+# Meta 平台
+# 社交平台 · meta.com 与 Messenger
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,meta.com'
+  - 'DOMAIN-SUFFIX,messenger.com'

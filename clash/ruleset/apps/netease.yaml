@@ -1,0 +1,8 @@
+# 网易
+# 其他国内 · 网易邮箱与 163，直连
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,163.com'
+  - 'DOMAIN-SUFFIX,126.net'
+  - 'DOMAIN-SUFFIX,netease.com'

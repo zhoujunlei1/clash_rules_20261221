@@ -1,0 +1,9 @@
+# 又拍云
+# 其他国内 · 又拍云 CDN，直连
+# 共 4 条
+
+payload:
+  - 'DOMAIN-SUFFIX,upyun.com'
+  - 'DOMAIN-SUFFIX,cdngslb.com'
+  - 'DOMAIN-SUFFIX,wscdns.com'
+  - 'DOMAIN-SUFFIX,wscloudcdn.com'

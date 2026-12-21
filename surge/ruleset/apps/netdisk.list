@@ -1,0 +1,6 @@
+# 网盘
+# 其他国内 · 115、蓝奏云、123pan 等网盘，直连
+# 共 3 条
+DOMAIN-SUFFIX,115.com
+DOMAIN-SUFFIX,lanzou.com
+DOMAIN-SUFFIX,123pan.com

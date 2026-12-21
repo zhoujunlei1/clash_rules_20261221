@@ -1,0 +1,8 @@
+# Hugging Face
+# AI · 模型库与推理 Endpoint
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,hf.co'
+  - 'DOMAIN-SUFFIX,hf.space'
+  - 'DOMAIN-SUFFIX,huggingface.co'

@@ -1,0 +1,8 @@
+# npm / npmjs
+# 开发 · npm registry 与相关服务
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,npm.community'
+  - 'DOMAIN-SUFFIX,npmjs.com'
+  - 'DOMAIN-SUFFIX,npmjs.org'

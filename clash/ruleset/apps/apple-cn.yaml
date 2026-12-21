@@ -1,0 +1,10 @@
+# Apple 中国
+# Apple · 国区 Apple 服务
+# 共 5 条
+
+payload:
+  - 'DOMAIN-SUFFIX,cn.apple.com'
+  - 'DOMAIN,api.smoot.apple.cn'
+  - 'DOMAIN-SUFFIX,cn.ls.apple.com'
+  - 'DOMAIN-SUFFIX,cn-ssl.ls.apple.com'
+  - 'DOMAIN,appleintelligencefeedback.care.apple.com'

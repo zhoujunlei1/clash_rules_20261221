@@ -1,0 +1,8 @@
+# Apple Podcasts
+# Apple · 播客客户端
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,applepodcasts.com'
+  - 'DOMAIN-SUFFIX,podcasts.apple.com'
+  - 'DOMAIN,amp-api.podcasts.apple.com'

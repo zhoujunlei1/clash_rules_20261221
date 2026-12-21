@@ -1,0 +1,7 @@
+# 七牛云
+# 其他国内 · 七牛云 CDN，直连
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,qiniucdn.com'
+  - 'DOMAIN-SUFFIX,qbox.me'

@@ -1,0 +1,7 @@
+# 爱奇艺
+# 其他国内 · 爱奇艺，直连
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,iqiyi.com'
+  - 'DOMAIN-SUFFIX,qiyipic.com'

@@ -1,0 +1,16 @@
+# 腾讯音乐
+# 腾讯系 · 腾讯音乐人平台
+# 共 11 条
+
+payload:
+  - 'DOMAIN-SUFFIX,qqmusic.com'
+  - 'DOMAIN-SUFFIX,tencentmusic.com'
+  - 'DOMAIN-SUFFIX,kg.qq.com'
+  - 'DOMAIN-SUFFIX,music.qq.com'
+  - 'DOMAIN-SUFFIX,y.qq.com'
+  - 'DOMAIN-SUFFIX,lrts.me'
+  - 'DOMAIN-SUFFIX,mting.info'
+  - 'DOMAIN-SUFFIX,wting.info'
+  - 'DOMAIN-SUFFIX,97ting.com'
+  - 'DOMAIN-SUFFIX,tingmall.com'
+  - 'DOMAIN-SUFFIX,ultimatemusic.cn'

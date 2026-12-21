@@ -1,0 +1,8 @@
+# BAMTECH
+# 流媒体 · Disney 流媒体技术底座
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,bamgrid.com'
+  - 'DOMAIN-SUFFIX,bamtech.net'
+  - 'DOMAIN-SUFFIX,dmed.technology'

@@ -1,0 +1,26 @@
+# 开发者平台
+# 开发 · GitLab、Codeberg、Vercel、Supabase 等开发平台
+# 共 21 条
+
+payload:
+  - 'DOMAIN-SUFFIX,apache.org'
+  - 'DOMAIN-SUFFIX,elastic.co'
+  - 'DOMAIN-SUFFIX,elastic.com'
+  - 'DOMAIN-SUFFIX,figma.com'
+  - 'DOMAIN-SUFFIX,gcr.io'
+  - 'DOMAIN-SUFFIX,gitlab.com'
+  - 'DOMAIN-SUFFIX,gitlab.io'
+  - 'DOMAIN-SUFFIX,jitpack.io'
+  - 'DOMAIN-SUFFIX,linear.app'
+  - 'DOMAIN-SUFFIX,maven.org'
+  - 'DOMAIN-SUFFIX,medium.com'
+  - 'DOMAIN-SUFFIX,mvnrepository.com'
+  - 'DOMAIN-SUFFIX,neon.com'
+  - 'DOMAIN-SUFFIX,quay.io'
+  - 'DOMAIN-SUFFIX,redhat.com'
+  - 'DOMAIN-SUFFIX,sonatype.org'
+  - 'DOMAIN-SUFFIX,sourcegraph.com'
+  - 'DOMAIN-SUFFIX,spring.io'
+  - 'DOMAIN-SUFFIX,spring.net'
+  - 'DOMAIN-SUFFIX,stackoverflow.com'
+  - 'DOMAIN-SUFFIX,vercel.com'

@@ -1,0 +1,11 @@
+# Bethesda
+# 游戏平台 · 贝塞斯达与 ZeniMax
+# 共 6 条
+
+payload:
+  - 'DOMAIN-SUFFIX,beth.games'
+  - 'DOMAIN-SUFFIX,bethesda.net'
+  - 'DOMAIN-SUFFIX,bethesdagamestudios.com'
+  - 'DOMAIN-SUFFIX,bethsoft.com'
+  - 'DOMAIN-SUFFIX,doom.com'
+  - 'DOMAIN-SUFFIX,elderscrolls.com'

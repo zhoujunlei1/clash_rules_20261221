@@ -10,7 +10,6 @@ IP-CIDR,127.0.0.0/8
 IP-CIDR,169.254.0.0/16
 IP-CIDR,224.0.0.0/4
 IP-CIDR,255.255.255.255/32
-
 # group: AdBlock
 DOMAIN-SUFFIX,doubleclick.net
 DOMAIN-SUFFIX,googlesyndication.com
@@ -92,7 +91,6 @@ DOMAIN-SUFFIX,adreq.vivo.com.cn
 DOMAIN-SUFFIX,adlog.vivo.com.cn
 DOMAIN-SUFFIX,adx-drcn.op.dbankcloud.cn
 DOMAIN-SUFFIX,events-drcn.op.dbankcloud.cn
-
 # group: CN-Finance
 DOMAIN-SUFFIX,icbc.com.cn
 DOMAIN-SUFFIX,abchina.com
@@ -155,7 +153,6 @@ DOMAIN-SUFFIX,cmschina.com
 DOMAIN-SUFFIX,csc108.com
 DOMAIN-SUFFIX,guosen.com.cn
 DOMAIN-SUFFIX,chinastock.com.cn
-
 # group: Finance
 DOMAIN-SUFFIX,wise.com
 DOMAIN-SUFFIX,tw-cdn.com
@@ -186,7 +183,6 @@ DOMAIN-SUFFIX,mercury.com
 DOMAIN-SUFFIX,veriff.com
 DOMAIN-SUFFIX,jumio.com
 DOMAIN-SUFFIX,withpersona.com
-
 # group: Crypto
 DOMAIN-SUFFIX,binance.com
 DOMAIN-SUFFIX,binance.me
@@ -232,180 +228,17 @@ DOMAIN-SUFFIX,solscan.io
 DOMAIN-SUFFIX,dexscreener.com
 DOMAIN-SUFFIX,defillama.com
 DOMAIN-SUFFIX,uniswap.org
-
 # group: AI
-DOMAIN-SUFFIX,codeassist.google.com
-DOMAIN-SUFFIX,runwayml.com
-DOMAIN-SUFFIX,notion.so
-DOMAIN-SUFFIX,notion.site
-DOMAIN-SUFFIX,apple-relay.apple.com
-DOMAIN-SUFFIX,apple-relay.cloudflare.com
-DOMAIN-SUFFIX,apple-relay.fastly-edge.com
-DOMAIN-KEYWORD,generativelanguage
+# app: ai
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
-DOMAIN-SUFFIX,ant.dev
-DOMAIN-SUFFIX,anthropic.com
-DOMAIN-SUFFIX,anthropic.team
-DOMAIN-SUFFIX,antspace.dev
-DOMAIN-SUFFIX,chatbotclaude.com
-DOMAIN-SUFFIX,clau.de
-DOMAIN-SUFFIX,claude.ai
-DOMAIN-SUFFIX,claude.app
-DOMAIN-SUFFIX,claude.com
-DOMAIN-SUFFIX,claude.dev
-DOMAIN-SUFFIX,claude.new
-DOMAIN-SUFFIX,claude.site
-DOMAIN-SUFFIX,claudeacademy.com
-DOMAIN-SUFFIX,claudemcpclient.com
-DOMAIN-SUFFIX,claudemcpcontent.com
-DOMAIN-SUFFIX,claudepages.dev
-DOMAIN-SUFFIX,claudestudio.com
-DOMAIN-SUFFIX,claudeusercontent.com
-DOMAIN,servd-anthropic-website.b-cdn.net
-DOMAIN-SUFFIX,cici.com
-DOMAIN-SUFFIX,ciciai.com
-DOMAIN-SUFFIX,ciciaicdn.com
-DOMAIN-SUFFIX,dola.com
-DOMAIN-SUFFIX,coze.com
-DOMAIN-SUFFIX,marscode.com
-DOMAIN-SUFFIX,trae.ai
-DOMAIN-SUFFIX,cerebras.ai
-DOMAIN-SUFFIX,comfy.org
-DOMAIN-SUFFIX,comfyci.org
-DOMAIN-SUFFIX,comfyregistry.org
-DOMAIN-SUFFIX,cursor-cdn.com
-DOMAIN-SUFFIX,cursor.com
-DOMAIN-SUFFIX,cursor.sh
-DOMAIN-SUFFIX,cursorapi.com
-DOMAIN-SUFFIX,cursorvm.com
-DOMAIN-SUFFIX,elevenlabs.com
-DOMAIN-SUFFIX,elevenlabs.io
-DOMAIN-SUFFIX,elevenlabsusercontent.com
 DOMAIN-SUFFIX,envato-static.com
 DOMAIN-SUFFIX,envato.com
 DOMAIN-SUFFIX,envatousercontent.com
 DOMAIN-SUFFIX,themeforest.net
-DOMAIN-SUFFIX,githubcopilot.com
-DOMAIN,copilot-proxy.githubusercontent.com
-DOMAIN,copilot-workspace.githubnext.com
-DOMAIN,production-copilot-host-westus.webpubsub.azure.com
-DOMAIN,copilotprodattachments.blob.core.windows.net
-DOMAIN-SUFFIX,deepmind.com
-DOMAIN-SUFFIX,deepmind.google
-DOMAIN-SUFFIX,geller-pa.googleapis.com
-DOMAIN-SUFFIX,generativelanguage.googleapis.com
-DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
-DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
-DOMAIN,ai.google.dev
-DOMAIN,alkalicore-pa.clients.google.com
-DOMAIN,alkalicore-pa.clients6.google.com
-DOMAIN,alkalimakersuite-pa.clients.google.com
-DOMAIN,alkalimakersuite-pa.clients6.google.com
-DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
-DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
-DOMAIN-SUFFIX,generativeai.google
-DOMAIN-SUFFIX,makersuite.google.com
-DOMAIN-SUFFIX,ai.studio
-DOMAIN-SUFFIX,aistudio.google.com
-DOMAIN-SUFFIX,bard.google.com
-DOMAIN-SUFFIX,gemini.google
-DOMAIN-SUFFIX,gemini.google.com
-DOMAIN-SUFFIX,gemini.gstatic.com
-DOMAIN,geminiweb-pa.clients.google.com
-DOMAIN,geminiweb-pa.clients6.google.com
-DOMAIN,appsgenaiserver-pa.clients.google.com
-DOMAIN,appsgenaiserver-pa.clients6.google.com
-DOMAIN,appsgenaiserver-pa.googleapis.com
-DOMAIN,cloudaicompanion.googleapis.com
-DOMAIN,cloudcode-pa.googleapis.com
-DOMAIN,daily-cloudcode-pa.googleapis.com
-DOMAIN,notebooklm-pa.googleapis.com
-DOMAIN,notebooklm.googleapis.com
-DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
-DOMAIN-SUFFIX,notebook.google
-DOMAIN-SUFFIX,notebook.google.com
-DOMAIN-SUFFIX,notebooklm.google
-DOMAIN-SUFFIX,notebooklm.google.com
-DOMAIN-SUFFIX,jules.google
-DOMAIN-SUFFIX,jules.google.com
-DOMAIN-SUFFIX,labs.google
-DOMAIN-SUFFIX,labs.google.com
-DOMAIN-SUFFIX,flow.google
-DOMAIN-SUFFIX,flow.google.com
-DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
-DOMAIN,aicode.clients.google.com
-DOMAIN,aicode.clients6.google.com
-DOMAIN-SUFFIX,aicode.googleapis.com
-DOMAIN-SUFFIX,aida.googleapis.com
-DOMAIN-SUFFIX,opal.google
-DOMAIN-SUFFIX,opal.google.com
-DOMAIN,antigravity-pa.googleapis.com
-DOMAIN,antigravity.googleapis.com
-DOMAIN,antigravity.static.usercontent.goog
-DOMAIN-SUFFIX,antigravity.google
-DOMAIN-SUFFIX,antigravity.google.com
-DOMAIN-SUFFIX,antigravity-unleash.goog
-DOMAIN-SUFFIX,stitch.withgoogle.com
-DOMAIN-SUFFIX,gemma.ai
-DOMAIN-SUFFIX,g.ai
-DOMAIN-SUFFIX,groq.com
-DOMAIN-SUFFIX,hf.co
-DOMAIN-SUFFIX,hf.space
-DOMAIN-SUFFIX,huggingface.co
-DOMAIN-SUFFIX,grazie.ai
-DOMAIN-SUFFIX,grazie.aws.intellij.net
-DOMAIN-SUFFIX,jetbrains.ai
 DOMAIN-SUFFIX,liveperson.net
 DOMAIN-SUFFIX,lpsnmedia.net
-DOMAIN-SUFFIX,manus.im
-DOMAIN-SUFFIX,manuscdn.com
-DOMAIN-SUFFIX,ai.meta.com
-DOMAIN-SUFFIX,aidemos.meta.com
-DOMAIN-SUFFIX,llama.com
-DOMAIN-SUFFIX,meta.ai
-DOMAIN-SUFFIX,metaaiusercontent.com
-DOMAIN-SUFFIX,metaaivm.com
-DOMAIN-SUFFIX,muse.ai
-DOMAIN-SUFFIX,vibes.ai
-DOMAIN-SUFFIX,chat.com
-DOMAIN-SUFFIX,chatgpt.com
-DOMAIN-SUFFIX,chatgpt.site
-DOMAIN-SUFFIX,oaistatic.com
-DOMAIN-SUFFIX,oaiusercontent.com
-DOMAIN-SUFFIX,openai.com
-DOMAIN-SUFFIX,openai.org
-DOMAIN-SUFFIX,openaifoundation.org
-DOMAIN-SUFFIX,openaimerge.com
-DOMAIN-SUFFIX,searchgpt.com
-DOMAIN-SUFFIX,sora.com
-DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
-DOMAIN,openaiapi-site.azureedge.net
-DOMAIN,openaiassets.blob.core.windows.net
-DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
-DOMAIN,openaicom.imgix.net
-DOMAIN,openaicomproductionae4b.blob.core.windows.net
-DOMAIN,production-openaicom-storage.azureedge.net
-DOMAIN-SUFFIX,chatgpt.livekit.cloud
-DOMAIN-SUFFIX,host.livekit.cloud
-DOMAIN-SUFFIX,turn.livekit.cloud
-DOMAIN-SUFFIX,perplexity.ai
-DOMAIN-SUFFIX,perplexity.com
-DOMAIN-SUFFIX,pplx.ai
-DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
-DOMAIN,pplx-res.cloudinary.com
-DOMAIN-SUFFIX,poe.com
-DOMAIN-SUFFIX,poecdn.net
-DOMAIN-SUFFIX,codeium.com
-DOMAIN-SUFFIX,codeiumdata.com
-DOMAIN-SUFFIX,windsurf.build
-DOMAIN-SUFFIX,windsurf.com
-DOMAIN-SUFFIX,grok.com
-DOMAIN-SUFFIX,grok.x.com
-DOMAIN-SUFFIX,grokbot.com
-DOMAIN-SUFFIX,grokipedia.com
-DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,youmind.ai
 DOMAIN-SUFFIX,youmind.com
 DOMAIN-SUFFIX,youmind.site
@@ -502,44 +335,292 @@ DOMAIN,sydney.bing.com
 DOMAIN-SUFFIX,ai.azure.com
 # <<< upstream <<<
 
+# app: openai
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,chat.com
+DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,chatgpt.site
+DOMAIN-SUFFIX,oaistatic.com
+DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,openai.com
+DOMAIN-SUFFIX,openai.org
+DOMAIN-SUFFIX,openaifoundation.org
+DOMAIN-SUFFIX,openaimerge.com
+DOMAIN-SUFFIX,searchgpt.com
+DOMAIN-SUFFIX,sora.com
+DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+DOMAIN,openaiapi-site.azureedge.net
+DOMAIN,openaiassets.blob.core.windows.net
+DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
+DOMAIN,openaicom.imgix.net
+DOMAIN,openaicomproductionae4b.blob.core.windows.net
+DOMAIN,production-openaicom-storage.azureedge.net
+DOMAIN-SUFFIX,chatgpt.livekit.cloud
+DOMAIN-SUFFIX,host.livekit.cloud
+DOMAIN-SUFFIX,turn.livekit.cloud
+# <<< upstream <<<
+
+# app: anthropic
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,anthropic.team
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN-SUFFIX,chatbotclaude.com
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudeacademy.com
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,claudestudio.com
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN,servd-anthropic-website.b-cdn.net
+# <<< upstream <<<
+
+# app: gemini
+DOMAIN-KEYWORD,generativelanguage
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,deepmind.com
+DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,geller-pa.googleapis.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
+DOMAIN,ai.google.dev
+DOMAIN,alkalicore-pa.clients.google.com
+DOMAIN,alkalicore-pa.clients6.google.com
+DOMAIN,alkalimakersuite-pa.clients.google.com
+DOMAIN,alkalimakersuite-pa.clients6.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,generativeai.google
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,ai.studio
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,gemini.gstatic.com
+DOMAIN,geminiweb-pa.clients.google.com
+DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN,appsgenaiserver-pa.clients.google.com
+DOMAIN,appsgenaiserver-pa.clients6.google.com
+DOMAIN,appsgenaiserver-pa.googleapis.com
+DOMAIN,cloudaicompanion.googleapis.com
+DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN,notebooklm-pa.googleapis.com
+DOMAIN,notebooklm.googleapis.com
+DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
+DOMAIN-SUFFIX,notebook.google
+DOMAIN-SUFFIX,notebook.google.com
+DOMAIN-SUFFIX,notebooklm.google
+DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,jules.google
+DOMAIN-SUFFIX,jules.google.com
+DOMAIN-SUFFIX,labs.google
+DOMAIN-SUFFIX,labs.google.com
+DOMAIN-SUFFIX,flow.google
+DOMAIN-SUFFIX,flow.google.com
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
+DOMAIN,aicode.clients.google.com
+DOMAIN,aicode.clients6.google.com
+DOMAIN-SUFFIX,aicode.googleapis.com
+DOMAIN-SUFFIX,aida.googleapis.com
+DOMAIN-SUFFIX,opal.google
+DOMAIN-SUFFIX,opal.google.com
+DOMAIN,antigravity-pa.googleapis.com
+DOMAIN,antigravity.googleapis.com
+DOMAIN,antigravity.static.usercontent.goog
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN-SUFFIX,antigravity-unleash.goog
+DOMAIN-SUFFIX,stitch.withgoogle.com
+DOMAIN-SUFFIX,gemma.ai
+DOMAIN-SUFFIX,g.ai
+# <<< upstream <<<
+
+# app: code-assist
+DOMAIN-SUFFIX,codeassist.google.com
+
+# app: cursor
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,cursorvm.com
+# <<< upstream <<<
+
+# app: copilot
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN,copilot-proxy.githubusercontent.com
+DOMAIN,copilot-workspace.githubnext.com
+DOMAIN,production-copilot-host-westus.webpubsub.azure.com
+DOMAIN,copilotprodattachments.blob.core.windows.net
+# <<< upstream <<<
+
+# app: perplexity
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,perplexity.ai
+DOMAIN-SUFFIX,perplexity.com
+DOMAIN-SUFFIX,pplx.ai
+DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
+DOMAIN,pplx-res.cloudinary.com
+# <<< upstream <<<
+
+# app: poe
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,poe.com
+DOMAIN-SUFFIX,poecdn.net
+# <<< upstream <<<
+
+# app: groq
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,groq.com
+# <<< upstream <<<
+
+# app: xai
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,grok.x.com
+DOMAIN-SUFFIX,grokbot.com
+DOMAIN-SUFFIX,grokipedia.com
+DOMAIN-SUFFIX,x.ai
+# <<< upstream <<<
+
+# app: huggingface
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,hf.co
+DOMAIN-SUFFIX,hf.space
+DOMAIN-SUFFIX,huggingface.co
+# <<< upstream <<<
+
+# app: jetbrains-ai
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,grazie.ai
+DOMAIN-SUFFIX,grazie.aws.intellij.net
+DOMAIN-SUFFIX,jetbrains.ai
+# <<< upstream <<<
+
+# app: windsurf
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,codeiumdata.com
+DOMAIN-SUFFIX,windsurf.build
+DOMAIN-SUFFIX,windsurf.com
+# <<< upstream <<<
+
+# app: manus
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manuscdn.com
+# <<< upstream <<<
+
+# app: elevenlabs
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,elevenlabs.com
+DOMAIN-SUFFIX,elevenlabs.io
+DOMAIN-SUFFIX,elevenlabsusercontent.com
+# <<< upstream <<<
+
+# app: cerebras
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,cerebras.ai
+# <<< upstream <<<
+
+# app: meta-ai
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,ai.meta.com
+DOMAIN-SUFFIX,aidemos.meta.com
+DOMAIN-SUFFIX,llama.com
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,vibes.ai
+# <<< upstream <<<
+
+# app: comfy
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,comfy.org
+DOMAIN-SUFFIX,comfyci.org
+DOMAIN-SUFFIX,comfyregistry.org
+# <<< upstream <<<
+
+# app: bytedance-ai
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,cici.com
+DOMAIN-SUFFIX,ciciai.com
+DOMAIN-SUFFIX,ciciaicdn.com
+DOMAIN-SUFFIX,dola.com
+DOMAIN-SUFFIX,coze.com
+DOMAIN-SUFFIX,marscode.com
+DOMAIN-SUFFIX,trae.ai
+# <<< upstream <<<
+
+# app: runway
+DOMAIN-SUFFIX,runwayml.com
+
+# app: notion
+DOMAIN-SUFFIX,notion.so
+DOMAIN-SUFFIX,notion.site
+
+# app: apple-relay
+DOMAIN-SUFFIX,apple-relay.apple.com
+DOMAIN-SUFFIX,apple-relay.cloudflare.com
+DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+
 # group: CN-AI
+# app: cn-ai
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,askdiandian.com
 DOMAIN-SUFFIX,diandianlife.top
-DOMAIN-SUFFIX,deepseek.com
-DOMAIN-SUFFIX,deepseeksvc.com
-DOMAIN-SUFFIX,butterfly-static.cn
-DOMAIN-SUFFIX,butterflyai.cn
-DOMAIN-SUFFIX,coze.cn
-DOMAIN-SUFFIX,coze.email
-DOMAIN-SUFFIX,coze.site
-DOMAIN-SUFFIX,cozeapp.net
-DOMAIN-SUFFIX,cozebaas.cn
-DOMAIN-SUFFIX,cozebuild.com
-DOMAIN-SUFFIX,cozecdn.com
-DOMAIN-SUFFIX,cozedeploy.com
-DOMAIN-SUFFIX,cozefn.cn
-DOMAIN-SUFFIX,cozeide.cn
-DOMAIN-SUFFIX,cozesdk.com
-DOMAIN-SUFFIX,doubao-dev.com
-DOMAIN-SUFFIX,doubao.com
-DOMAIN-SUFFIX,doubaoapps.com
-DOMAIN-SUFFIX,doubaocdn.com
-DOMAIN-SUFFIX,hi-butterfly.cn
-DOMAIN-SUFFIX,doudou.com
-DOMAIN-SUFFIX,marscode.cn
-DOMAIN-SUFFIX,marscode.com.cn
-DOMAIN-SUFFIX,mcbaas.work
-DOMAIN-SUFFIX,trae.cn
-DOMAIN-SUFFIX,trae.com.cn
-DOMAIN-SUFFIX,yoma.cn
-DOMAIN-SUFFIX,miaibox.com
-DOMAIN-SUFFIX,mimo.mi.com
-DOMAIN-SUFFIX,mimo.xiaomi.com
-DOMAIN-SUFFIX,xiaoaiassist.com
-DOMAIN-SUFFIX,xiaomimimo.com
 DOMAIN-SUFFIX,liblib.art
 DOMAIN-SUFFIX,liblib.cloud
 DOMAIN-SUFFIX,liblib.tv
@@ -628,23 +709,67 @@ DOMAIN-SUFFIX,unisound.com
 DOMAIN-SUFFIX,yunzhisheng.cn
 # <<< upstream <<<
 
-# group: Dev
-DOMAIN-SUFFIX,golang.org
-DOMAIN-SUFFIX,pkg.go.dev
-DOMAIN-SUFFIX,pypi.org
-DOMAIN-SUFFIX,cloudflare.com
-DOMAIN-SUFFIX,workers.dev
-DOMAIN-SUFFIX,pages.dev
-DOMAIN-SUFFIX,vercel.app
-DOMAIN-SUFFIX,supabase.com
-DOMAIN-SUFFIX,supabase.co
-DOMAIN-SUFFIX,brew.sh
+# app: deepseek
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
-DOMAIN-SUFFIX,npm.community
-DOMAIN-SUFFIX,npmjs.com
-DOMAIN-SUFFIX,npmjs.org
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,deepseeksvc.com
+# <<< upstream <<<
+
+# app: doubao
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,butterfly-static.cn
+DOMAIN-SUFFIX,butterflyai.cn
+DOMAIN-SUFFIX,coze.cn
+DOMAIN-SUFFIX,coze.email
+DOMAIN-SUFFIX,coze.site
+DOMAIN-SUFFIX,cozeapp.net
+DOMAIN-SUFFIX,cozebaas.cn
+DOMAIN-SUFFIX,cozebuild.com
+DOMAIN-SUFFIX,cozecdn.com
+DOMAIN-SUFFIX,cozedeploy.com
+DOMAIN-SUFFIX,cozefn.cn
+DOMAIN-SUFFIX,cozeide.cn
+DOMAIN-SUFFIX,cozesdk.com
+DOMAIN-SUFFIX,doubao-dev.com
+DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,doubaoapps.com
+DOMAIN-SUFFIX,doubaocdn.com
+DOMAIN-SUFFIX,hi-butterfly.cn
+# <<< upstream <<<
+
+# app: xiaomi-ai
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,miaibox.com
+DOMAIN-SUFFIX,mimo.mi.com
+DOMAIN-SUFFIX,mimo.xiaomi.com
+DOMAIN-SUFFIX,xiaoaiassist.com
+DOMAIN-SUFFIX,xiaomimimo.com
+# <<< upstream <<<
+
+# app: trae
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,doudou.com
+DOMAIN-SUFFIX,marscode.cn
+DOMAIN-SUFFIX,marscode.com.cn
+DOMAIN-SUFFIX,mcbaas.work
+DOMAIN-SUFFIX,trae.cn
+DOMAIN-SUFFIX,trae.com.cn
+DOMAIN-SUFFIX,yoma.cn
+# <<< upstream <<<
+
+# group: Dev
+# app: github
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,atom.io
 DOMAIN-SUFFIX,dependabot.com
 DOMAIN-SUFFIX,gh.io
@@ -699,17 +824,38 @@ DOMAIN,productionresultssa16.blob.core.windows.net
 DOMAIN,productionresultssa17.blob.core.windows.net
 DOMAIN,productionresultssa18.blob.core.windows.net
 DOMAIN,productionresultssa19.blob.core.windows.net
+DOMAIN-KEYWORD,github
+# <<< upstream <<<
+
+# app: npm
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,npm.community
+DOMAIN-SUFFIX,npmjs.com
+DOMAIN-SUFFIX,npmjs.org
+# <<< upstream <<<
+
+# app: docker
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,compose-spec.io
 DOMAIN-SUFFIX,docker.com
 DOMAIN-SUFFIX,docker.io
 DOMAIN-SUFFIX,dockerstatic.com
 DOMAIN,docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com
 DOMAIN,docker-pinata-support.s3.amazonaws.com
-DOMAIN-KEYWORD,github
 DOMAIN,d1q6f0aelx0por.cloudfront.net
 DOMAIN,d2wy8f7a9ursnm.cloudfront.net
 DOMAIN,d36jcksde1wxzq.cloudfront.net
 DOMAIN-SUFFIX,dockerhub.com
+# <<< upstream <<<
+
+# app: developer
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,apache.org
 DOMAIN-SUFFIX,elastic.co
 DOMAIN-SUFFIX,elastic.com
@@ -733,7 +879,51 @@ DOMAIN-SUFFIX,stackoverflow.com
 DOMAIN-SUFFIX,vercel.com
 # <<< upstream <<<
 
+# app: golang
+DOMAIN-SUFFIX,golang.org
+DOMAIN-SUFFIX,pkg.go.dev
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,go-lang.com
+DOMAIN-SUFFIX,go-lang.net
+DOMAIN-SUFFIX,go-lang.org
+DOMAIN-SUFFIX,go.dev
+DOMAIN-SUFFIX,godoc.org
+DOMAIN-SUFFIX,golang.com
+DOMAIN-SUFFIX,golang.net
+# <<< upstream <<<
+
+# app: pypi
+DOMAIN-SUFFIX,pypi.org
+
+# app: cloudflare
+DOMAIN-SUFFIX,cloudflare.com
+DOMAIN-SUFFIX,workers.dev
+DOMAIN-SUFFIX,pages.dev
+
+# app: vercel
+DOMAIN-SUFFIX,vercel.app
+
+# app: supabase
+DOMAIN-SUFFIX,supabase.com
+DOMAIN-SUFFIX,supabase.co
+
+# app: homebrew
+DOMAIN-SUFFIX,brew.sh
+
+# app: swift
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,appleswift.com
+DOMAIN-SUFFIX,swift.org
+DOMAIN-SUFFIX,swiftui.cn
+DOMAIN-SUFFIX,swiftui.com.cn
+# <<< upstream <<<
+
 # group: Streaming
+# app: youtube
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
@@ -915,6 +1105,21 @@ DOMAIN-SUFFIX,youtubemobilesupport.com
 DOMAIN-SUFFIX,yt.be
 DOMAIN-SUFFIX,ytimg.com
 DOMAIN,yt3.googleusercontent.com
+DOMAIN,yt3.ggpht.com
+DOMAIN-SUFFIX,gvt2.com
+# <<< upstream <<<
+
+# app: youtube-music
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN,music.youtube.com
+# <<< upstream <<<
+
+# app: netflix
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,fast.com
 DOMAIN-SUFFIX,netflix.ca
 DOMAIN-SUFFIX,netflix.com
@@ -939,97 +1144,33 @@ DOMAIN-SUFFIX,netflixdnstest8.com
 DOMAIN-SUFFIX,netflixdnstest9.com
 DOMAIN-SUFFIX,netflixdnstest10.com
 DOMAIN-SUFFIX,netflix.com.edgesuite.net
-DOMAIN-SUFFIX,abc-studios.com
-DOMAIN-SUFFIX,abc.com
-DOMAIN-SUFFIX,abcnews.com
-DOMAIN-SUFFIX,edgedatg.com
-DOMAIN-SUFFIX,bamgrid.com
-DOMAIN-SUFFIX,bamtech.net
-DOMAIN-SUFFIX,dmed.technology
-DOMAIN-SUFFIX,dtci.co
-DOMAIN-SUFFIX,dtci.technology
-DOMAIN-SUFFIX,espn.co.uk
-DOMAIN-SUFFIX,espn.com
-DOMAIN-SUFFIX,espn.net
-DOMAIN-SUFFIX,espncdn.com
-DOMAIN-SUFFIX,espnqa.com
-DOMAIN-SUFFIX,watchespn.com
-DOMAIN,espn.api.edge.bamgrid.com
-DOMAIN,espn.hb.omtrdc.net
-DOMAIN,espndotcom.tt.omtrdc.net
-DOMAIN-SUFFIX,hotstar.com
-DOMAIN-SUFFIX,hotstar-cdn.net
-DOMAIN-SUFFIX,hotstar-labs.com
-DOMAIN-SUFFIX,hotstarext.com
-DOMAIN-SUFFIX,hsprepack.akamaized.net
-DOMAIN-SUFFIX,112263.com
-DOMAIN-SUFFIX,callhulu.com
-DOMAIN-SUFFIX,findyourlimits.com
-DOMAIN-SUFFIX,freehulu.com
-DOMAIN-SUFFIX,hooloo.tv
-DOMAIN-SUFFIX,hoolu.com
-DOMAIN-SUFFIX,hoolu.tv
-DOMAIN-SUFFIX,hu1u.com
-DOMAIN-SUFFIX,huloo.cc
-DOMAIN-SUFFIX,huloo.tv
-DOMAIN-SUFFIX,hulu.com
-DOMAIN-SUFFIX,hulu.jp
-DOMAIN-SUFFIX,hulu.tv
-DOMAIN-SUFFIX,hulu.us
-DOMAIN-SUFFIX,huluaction.com
-DOMAIN-SUFFIX,huluad.com
-DOMAIN-SUFFIX,huluapp.com
-DOMAIN-SUFFIX,huluasks.com
-DOMAIN-SUFFIX,hulucall.com
-DOMAIN-SUFFIX,hulufree.com
-DOMAIN-SUFFIX,hulugans.com
-DOMAIN-SUFFIX,hulugermany.com
-DOMAIN-SUFFIX,hulugo.com
-DOMAIN-SUFFIX,huluim.com
-DOMAIN-SUFFIX,huluinstantmessenger.com
-DOMAIN-SUFFIX,huluitaly.com
-DOMAIN-SUFFIX,hulunet.com
-DOMAIN-SUFFIX,hulunetwork.com
-DOMAIN-SUFFIX,huluplus.com
-DOMAIN-SUFFIX,hulupremium.com
-DOMAIN-SUFFIX,hulupurchase.com
-DOMAIN-SUFFIX,huluqa.com
-DOMAIN-SUFFIX,hulurussia.com
-DOMAIN-SUFFIX,huluspain.com
-DOMAIN-SUFFIX,hulusports.com
-DOMAIN-SUFFIX,hulustream.com
-DOMAIN-SUFFIX,huluteam.com
-DOMAIN-SUFFIX,hulutv.com
-DOMAIN-SUFFIX,huluusa.com
-DOMAIN-SUFFIX,joinmaidez.com
-DOMAIN-SUFFIX,mushymush.tv
-DOMAIN-SUFFIX,myhulu.com
-DOMAIN-SUFFIX,originalhulu.com
-DOMAIN-SUFFIX,payhulu.com
-DOMAIN-SUFFIX,registerhulu.com
-DOMAIN-SUFFIX,thehulubraintrust.com
-DOMAIN-SUFFIX,wwwhuluplus.com
-DOMAIN,hulu.playback.edge.bamgrid.com
-DOMAIN-SUFFIX,marvel.com
-DOMAIN-SUFFIX,marvel10thanniversary.com
-DOMAIN-SUFFIX,marveldimensionofheroes.com
-DOMAIN-SUFFIX,marvelparty.net
-DOMAIN-SUFFIX,marvelpinball.com
-DOMAIN-SUFFIX,marvelsdoubleagent.com
-DOMAIN-SUFFIX,marvelspotlightplays.com
-DOMAIN-SUFFIX,marvelsuperheroseptember.com
-DOMAIN-SUFFIX,marvelsuperwar.com
-DOMAIN-SUFFIX,themarvelexperiencetour.com
-DOMAIN-SUFFIX,natgeomaps.com
-DOMAIN-SUFFIX,nationalgeographic.com
-DOMAIN-SUFFIX,nationalgeographicpartners.com
-DOMAIN-SUFFIX,ngeo.com
-DOMAIN-SUFFIX,starott.com
-DOMAIN-SUFFIX,starplus.com
-DOMAIN-SUFFIX,star.api.edge.bamgrid.com
-DOMAIN-SUFFIX,star.connections.edge.bamgrid.com
-DOMAIN-SUFFIX,star.content.edge.bamgrid.com
-DOMAIN-SUFFIX,star.playback.edge.bamgrid.com
+DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
+DOMAIN-KEYWORD,dualstack.apiproxy-
+DOMAIN-KEYWORD,netflixdnstest
+IP-CIDR,8.41.4.0/24
+IP-CIDR,23.246.0.0/18
+IP-CIDR,37.77.184.0/21
+IP-CIDR,38.72.126.0/24
+IP-CIDR,45.57.0.0/17
+IP-CIDR,64.120.128.0/17
+IP-CIDR,66.197.128.0/17
+IP-CIDR,69.53.224.0/19
+IP-CIDR,103.87.204.0/22
+IP-CIDR,108.175.32.0/20
+IP-CIDR,185.2.220.0/22
+IP-CIDR,185.9.188.0/22
+IP-CIDR,192.173.64.0/18
+IP-CIDR,198.38.96.0/19
+IP-CIDR,198.45.48.0/20
+IP-CIDR,203.75.84.0/24
+IP-CIDR,207.45.72.0/22
+IP-CIDR,208.75.76.0/22
+# <<< upstream <<<
+
+# app: disney
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,disney.asia
 DOMAIN-SUFFIX,disney.be
 DOMAIN-SUFFIX,disney.bg
@@ -1166,6 +1307,162 @@ DOMAIN-SUFFIX,thestationbymaker.com
 DOMAIN-SUFFIX,thisispolaris.com
 DOMAIN-SUFFIX,watchdisneyfe.com
 DOMAIN,disneyplus.com.ssl.sc.omtrdc.net
+DOMAIN,cdn.registerdisney.go.com
+DOMAIN-SUFFIX,adobedtm.com
+DOMAIN-SUFFIX,bam.nr-data.net
+DOMAIN-SUFFIX,braze.com
+DOMAIN-SUFFIX,cdn.optimizely.com
+DOMAIN-SUFFIX,cws.conviva.com
+DOMAIN-SUFFIX,d9.flashtalking.com
+DOMAIN-SUFFIX,disney.demdex.net
+DOMAIN-SUFFIX,disney.my.sentry.io
+DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com
+DOMAIN-SUFFIX,js-agent.newrelic.com
+# <<< upstream <<<
+
+# app: abc
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,abc-studios.com
+DOMAIN-SUFFIX,abc.com
+DOMAIN-SUFFIX,abcnews.com
+DOMAIN-SUFFIX,edgedatg.com
+# <<< upstream <<<
+
+# app: bamtech
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,bamgrid.com
+DOMAIN-SUFFIX,bamtech.net
+DOMAIN-SUFFIX,dmed.technology
+# <<< upstream <<<
+
+# app: espn
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,dtci.co
+DOMAIN-SUFFIX,dtci.technology
+DOMAIN-SUFFIX,espn.co.uk
+DOMAIN-SUFFIX,espn.com
+DOMAIN-SUFFIX,espn.net
+DOMAIN-SUFFIX,espncdn.com
+DOMAIN-SUFFIX,espnqa.com
+DOMAIN-SUFFIX,watchespn.com
+DOMAIN,espn.api.edge.bamgrid.com
+DOMAIN,espn.hb.omtrdc.net
+DOMAIN,espndotcom.tt.omtrdc.net
+# <<< upstream <<<
+
+# app: hotstar
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,hotstar.com
+DOMAIN-SUFFIX,hotstar-cdn.net
+DOMAIN-SUFFIX,hotstar-labs.com
+DOMAIN-SUFFIX,hotstarext.com
+DOMAIN-SUFFIX,hsprepack.akamaized.net
+# <<< upstream <<<
+
+# app: hulu
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,112263.com
+DOMAIN-SUFFIX,callhulu.com
+DOMAIN-SUFFIX,findyourlimits.com
+DOMAIN-SUFFIX,freehulu.com
+DOMAIN-SUFFIX,hooloo.tv
+DOMAIN-SUFFIX,hoolu.com
+DOMAIN-SUFFIX,hoolu.tv
+DOMAIN-SUFFIX,hu1u.com
+DOMAIN-SUFFIX,huloo.cc
+DOMAIN-SUFFIX,huloo.tv
+DOMAIN-SUFFIX,hulu.com
+DOMAIN-SUFFIX,hulu.jp
+DOMAIN-SUFFIX,hulu.tv
+DOMAIN-SUFFIX,hulu.us
+DOMAIN-SUFFIX,huluaction.com
+DOMAIN-SUFFIX,huluad.com
+DOMAIN-SUFFIX,huluapp.com
+DOMAIN-SUFFIX,huluasks.com
+DOMAIN-SUFFIX,hulucall.com
+DOMAIN-SUFFIX,hulufree.com
+DOMAIN-SUFFIX,hulugans.com
+DOMAIN-SUFFIX,hulugermany.com
+DOMAIN-SUFFIX,hulugo.com
+DOMAIN-SUFFIX,huluim.com
+DOMAIN-SUFFIX,huluinstantmessenger.com
+DOMAIN-SUFFIX,huluitaly.com
+DOMAIN-SUFFIX,hulunet.com
+DOMAIN-SUFFIX,hulunetwork.com
+DOMAIN-SUFFIX,huluplus.com
+DOMAIN-SUFFIX,hulupremium.com
+DOMAIN-SUFFIX,hulupurchase.com
+DOMAIN-SUFFIX,huluqa.com
+DOMAIN-SUFFIX,hulurussia.com
+DOMAIN-SUFFIX,huluspain.com
+DOMAIN-SUFFIX,hulusports.com
+DOMAIN-SUFFIX,hulustream.com
+DOMAIN-SUFFIX,huluteam.com
+DOMAIN-SUFFIX,hulutv.com
+DOMAIN-SUFFIX,huluusa.com
+DOMAIN-SUFFIX,joinmaidez.com
+DOMAIN-SUFFIX,mushymush.tv
+DOMAIN-SUFFIX,myhulu.com
+DOMAIN-SUFFIX,originalhulu.com
+DOMAIN-SUFFIX,payhulu.com
+DOMAIN-SUFFIX,registerhulu.com
+DOMAIN-SUFFIX,thehulubraintrust.com
+DOMAIN-SUFFIX,wwwhuluplus.com
+DOMAIN,hulu.playback.edge.bamgrid.com
+# <<< upstream <<<
+
+# app: marvel
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,marvel.com
+DOMAIN-SUFFIX,marvel10thanniversary.com
+DOMAIN-SUFFIX,marveldimensionofheroes.com
+DOMAIN-SUFFIX,marvelparty.net
+DOMAIN-SUFFIX,marvelpinball.com
+DOMAIN-SUFFIX,marvelsdoubleagent.com
+DOMAIN-SUFFIX,marvelspotlightplays.com
+DOMAIN-SUFFIX,marvelsuperheroseptember.com
+DOMAIN-SUFFIX,marvelsuperwar.com
+DOMAIN-SUFFIX,themarvelexperiencetour.com
+# <<< upstream <<<
+
+# app: nationalgeographic
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,natgeomaps.com
+DOMAIN-SUFFIX,nationalgeographic.com
+DOMAIN-SUFFIX,nationalgeographicpartners.com
+DOMAIN-SUFFIX,ngeo.com
+# <<< upstream <<<
+
+# app: starplus
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,starott.com
+DOMAIN-SUFFIX,starplus.com
+DOMAIN-SUFFIX,star.api.edge.bamgrid.com
+DOMAIN-SUFFIX,star.connections.edge.bamgrid.com
+DOMAIN-SUFFIX,star.content.edge.bamgrid.com
+DOMAIN-SUFFIX,star.playback.edge.bamgrid.com
+# <<< upstream <<<
+
+# app: spotify
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,byspotify.com
 DOMAIN-SUFFIX,lifeatspotify.com
 DOMAIN-SUFFIX,pscdn.co
@@ -1191,42 +1488,13 @@ DOMAIN,heads4-ak-spotify-com.akamaized.net
 DOMAIN,spotify.map.fastly.net
 DOMAIN,spotify.map.fastlylb.net
 DOMAIN-SUFFIX,spotify.com.edgesuite.net
-DOMAIN,yt3.ggpht.com
-DOMAIN-SUFFIX,gvt2.com
-DOMAIN,music.youtube.com
-DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
-DOMAIN-KEYWORD,dualstack.apiproxy-
-DOMAIN-KEYWORD,netflixdnstest
-IP-CIDR,8.41.4.0/24
-IP-CIDR,23.246.0.0/18
-IP-CIDR,37.77.184.0/21
-IP-CIDR,38.72.126.0/24
-IP-CIDR,45.57.0.0/17
-IP-CIDR,64.120.128.0/17
-IP-CIDR,66.197.128.0/17
-IP-CIDR,69.53.224.0/19
-IP-CIDR,103.87.204.0/22
-IP-CIDR,108.175.32.0/20
-IP-CIDR,185.2.220.0/22
-IP-CIDR,185.9.188.0/22
-IP-CIDR,192.173.64.0/18
-IP-CIDR,198.38.96.0/19
-IP-CIDR,198.45.48.0/20
-IP-CIDR,203.75.84.0/24
-IP-CIDR,207.45.72.0/22
-IP-CIDR,208.75.76.0/22
-DOMAIN,cdn.registerdisney.go.com
-DOMAIN-SUFFIX,adobedtm.com
-DOMAIN-SUFFIX,bam.nr-data.net
-DOMAIN-SUFFIX,braze.com
-DOMAIN-SUFFIX,cdn.optimizely.com
-DOMAIN-SUFFIX,cws.conviva.com
-DOMAIN-SUFFIX,d9.flashtalking.com
-DOMAIN-SUFFIX,disney.demdex.net
-DOMAIN-SUFFIX,disney.my.sentry.io
-DOMAIN-SUFFIX,execute-api.us-east-1.amazonaws.com
-DOMAIN-SUFFIX,js-agent.newrelic.com
 DOMAIN-KEYWORD,-spotify-
+# <<< upstream <<<
+
+# app: twitch
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-KEYWORD,ttvnw
 DOMAIN-SUFFIX,ext-twitch.tv
 DOMAIN-SUFFIX,jtvnw.net
@@ -1234,6 +1502,12 @@ DOMAIN-SUFFIX,ttvnw.net
 DOMAIN-SUFFIX,twitch-ext.rootonline.de
 DOMAIN-SUFFIX,twitch.tv
 DOMAIN-SUFFIX,twitchcdn.net
+# <<< upstream <<<
+
+# app: tiktok
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-KEYWORD,tiktokcdn
 DOMAIN-SUFFIX,byteoversea.com
 DOMAIN-SUFFIX,ipstatp.com
@@ -1246,6 +1520,7 @@ DOMAIN-SUFFIX,tiktokv.com
 # <<< upstream <<<
 
 # group: Google
+# app: google
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
@@ -1334,42 +1609,9 @@ DOMAIN-SUFFIX,dartlang.org
 DOMAIN-SUFFIX,dartpad.dev
 DOMAIN-SUFFIX,fastlane.ci
 DOMAIN-SUFFIX,fastlane.tools
-DOMAIN-SUFFIX,crashlytics.com
-DOMAIN-SUFFIX,firebase.com
-DOMAIN-SUFFIX,firebase.dev
-DOMAIN-SUFFIX,firebase.io
-DOMAIN-SUFFIX,firebaseapp.com
-DOMAIN-SUFFIX,firebaseio.com
-DOMAIN-SUFFIX,firebase.google.com
-DOMAIN,firebase.googleapis.com
-DOMAIN,firebaseappcheck.googleapis.com
-DOMAIN,firebaseappdistribution.googleapis.com
-DOMAIN,firebaseapptesters.googleapis.com
-DOMAIN,firebasedynamiclinks-ipv4.googleapis.com
-DOMAIN,firebasedynamiclinks-ipv6.googleapis.com
-DOMAIN,firebasedynamiclinks.googleapis.com
-DOMAIN,firebaseinappmessaging.googleapis.com
-DOMAIN,firebaseinstallations.googleapis.com
-DOMAIN,firebaseperusertopics-pa.googleapis.com
-DOMAIN,firebaseremoteconfig.googleapis.com
 DOMAIN-SUFFIX,flutter.dev
 DOMAIN-SUFFIX,flutterapp.com
 DOMAIN-SUFFIX,pub.dev
-DOMAIN-SUFFIX,go-lang.com
-DOMAIN-SUFFIX,go-lang.net
-DOMAIN-SUFFIX,go-lang.org
-DOMAIN-SUFFIX,go.dev
-DOMAIN-SUFFIX,godoc.org
-DOMAIN-SUFFIX,golang.com
-DOMAIN-SUFFIX,golang.net
-DOMAIN-SUFFIX,googleplay.com
-DOMAIN-SUFFIX,play-fe.googleapis.com
-DOMAIN-SUFFIX,play-games.googleusercontent.com
-DOMAIN-SUFFIX,play-lh.googleusercontent.com
-DOMAIN-SUFFIX,play.google.com
-DOMAIN-SUFFIX,play.googleapis.com
-DOMAIN-SUFFIX,xn--ngstr-lra8j.com
-DOMAIN,redirector.c.play.google.com
 DOMAIN-SUFFIX,charlestonroadregistry.com
 DOMAIN-SUFFIX,crr.com
 DOMAIN-SUFFIX,registry.google
@@ -1383,82 +1625,6 @@ DOMAIN-SUFFIX,hey.boo
 DOMAIN-SUFFIX,iam.soy
 DOMAIN-SUFFIX,new.day
 DOMAIN-SUFFIX,xn--p8j9a0d9c9a.xn--q9jyb4c
-DOMAIN,scholar.google.ae
-DOMAIN,scholar.google.at
-DOMAIN,scholar.google.be
-DOMAIN,scholar.google.bg
-DOMAIN,scholar.google.ca
-DOMAIN,scholar.google.cat
-DOMAIN,scholar.google.ch
-DOMAIN,scholar.google.cl
-DOMAIN,scholar.google.cn
-DOMAIN,scholar.google.co.cr
-DOMAIN,scholar.google.co.id
-DOMAIN,scholar.google.co.il
-DOMAIN,scholar.google.co.in
-DOMAIN,scholar.google.co.jp
-DOMAIN,scholar.google.co.kr
-DOMAIN,scholar.google.co.nz
-DOMAIN,scholar.google.co.th
-DOMAIN,scholar.google.co.uk
-DOMAIN,scholar.google.co.ve
-DOMAIN,scholar.google.co.za
-DOMAIN,scholar.google.com
-DOMAIN,scholar.google.com.ar
-DOMAIN,scholar.google.com.au
-DOMAIN,scholar.google.com.bo
-DOMAIN,scholar.google.com.br
-DOMAIN,scholar.google.com.co
-DOMAIN,scholar.google.com.cu
-DOMAIN,scholar.google.com.do
-DOMAIN,scholar.google.com.ec
-DOMAIN,scholar.google.com.eg
-DOMAIN,scholar.google.com.gt
-DOMAIN,scholar.google.com.hk
-DOMAIN,scholar.google.com.ly
-DOMAIN,scholar.google.com.mx
-DOMAIN,scholar.google.com.my
-DOMAIN,scholar.google.com.ni
-DOMAIN,scholar.google.com.pa
-DOMAIN,scholar.google.com.pe
-DOMAIN,scholar.google.com.ph
-DOMAIN,scholar.google.com.pk
-DOMAIN,scholar.google.com.pr
-DOMAIN,scholar.google.com.py
-DOMAIN,scholar.google.com.sg
-DOMAIN,scholar.google.com.sv
-DOMAIN,scholar.google.com.tr
-DOMAIN,scholar.google.com.tw
-DOMAIN,scholar.google.com.ua
-DOMAIN,scholar.google.com.uy
-DOMAIN,scholar.google.com.vn
-DOMAIN,scholar.google.cz
-DOMAIN,scholar.google.de
-DOMAIN,scholar.google.dk
-DOMAIN,scholar.google.es
-DOMAIN,scholar.google.fi
-DOMAIN,scholar.google.fr
-DOMAIN,scholar.google.gr
-DOMAIN,scholar.google.hn
-DOMAIN,scholar.google.hr
-DOMAIN,scholar.google.hu
-DOMAIN,scholar.google.is
-DOMAIN,scholar.google.it
-DOMAIN,scholar.google.li
-DOMAIN,scholar.google.lt
-DOMAIN,scholar.google.lu
-DOMAIN,scholar.google.lv
-DOMAIN,scholar.google.nl
-DOMAIN,scholar.google.no
-DOMAIN,scholar.google.pl
-DOMAIN,scholar.google.pt
-DOMAIN,scholar.google.ro
-DOMAIN,scholar.google.ru
-DOMAIN,scholar.google.se
-DOMAIN,scholar.google.si
-DOMAIN,scholar.google.sk
-DOMAIN,scholar.googleusercontent.com
-DOMAIN,scholar.l.google.com
 DOMAIN-SUFFIX,pki.goog
 DOMAIN,pki-goog.l.google.com
 DOMAIN,c.pki.goog
@@ -1471,22 +1637,6 @@ DOMAIN,pki.google.com
 DOMAIN,crl.pki.goog
 DOMAIN,crls.pki.goog
 DOMAIN,ocsp.pki.goog
-DOMAIN,alt1-mtalk.google.com
-DOMAIN,alt2-mtalk.google.com
-DOMAIN,alt3-mtalk.google.com
-DOMAIN,alt4-mtalk.google.com
-DOMAIN,alt5-mtalk.google.com
-DOMAIN,alt6-mtalk.google.com
-DOMAIN,alt7-mtalk.google.com
-DOMAIN,alt8-mtalk.google.com
-DOMAIN,mtalk-dev.google.com
-DOMAIN,mtalk-staging.google.com
-DOMAIN,mtalk.google.com
-DOMAIN,mtalk4.google.com
-DOMAIN-SUFFIX,kaggle.com
-DOMAIN-SUFFIX,kaggle.io
-DOMAIN-SUFFIX,kaggle.net
-DOMAIN-SUFFIX,kaggleusercontent.com
 DOMAIN-SUFFIX,deps.dev
 DOMAIN-SUFFIX,deps.info
 DOMAIN-SUFFIX,opensourceinsight.dev
@@ -2084,6 +2234,24 @@ DOMAIN-SUFFIX,app-measurement.net
 DOMAIN-SUFFIX,c.gle
 IP-CIDR,74.125.0.0/16
 IP-CIDR,173.194.0.0/16
+# <<< upstream <<<
+
+# app: google-fcm
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN,alt1-mtalk.google.com
+DOMAIN,alt2-mtalk.google.com
+DOMAIN,alt3-mtalk.google.com
+DOMAIN,alt4-mtalk.google.com
+DOMAIN,alt5-mtalk.google.com
+DOMAIN,alt6-mtalk.google.com
+DOMAIN,alt7-mtalk.google.com
+DOMAIN,alt8-mtalk.google.com
+DOMAIN,mtalk-dev.google.com
+DOMAIN,mtalk-staging.google.com
+DOMAIN,mtalk.google.com
+DOMAIN,mtalk4.google.com
 DOMAIN,alt1.mobile-gtalk.l.google.com
 DOMAIN,alt2.mobile-gtalk.l.google.com
 DOMAIN,alt3.mobile-gtalk.l.google.com
@@ -2121,7 +2289,138 @@ IP-CIDR,173.194.218.188/32
 IP-CIDR,209.85.233.188/32
 # <<< upstream <<<
 
+# app: google-play
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,googleplay.com
+DOMAIN-SUFFIX,play-fe.googleapis.com
+DOMAIN-SUFFIX,play-games.googleusercontent.com
+DOMAIN-SUFFIX,play-lh.googleusercontent.com
+DOMAIN-SUFFIX,play.google.com
+DOMAIN-SUFFIX,play.googleapis.com
+DOMAIN-SUFFIX,xn--ngstr-lra8j.com
+DOMAIN,redirector.c.play.google.com
+# <<< upstream <<<
+
+# app: google-scholar
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN,scholar.google.ae
+DOMAIN,scholar.google.at
+DOMAIN,scholar.google.be
+DOMAIN,scholar.google.bg
+DOMAIN,scholar.google.ca
+DOMAIN,scholar.google.cat
+DOMAIN,scholar.google.ch
+DOMAIN,scholar.google.cl
+DOMAIN,scholar.google.cn
+DOMAIN,scholar.google.co.cr
+DOMAIN,scholar.google.co.id
+DOMAIN,scholar.google.co.il
+DOMAIN,scholar.google.co.in
+DOMAIN,scholar.google.co.jp
+DOMAIN,scholar.google.co.kr
+DOMAIN,scholar.google.co.nz
+DOMAIN,scholar.google.co.th
+DOMAIN,scholar.google.co.uk
+DOMAIN,scholar.google.co.ve
+DOMAIN,scholar.google.co.za
+DOMAIN,scholar.google.com
+DOMAIN,scholar.google.com.ar
+DOMAIN,scholar.google.com.au
+DOMAIN,scholar.google.com.bo
+DOMAIN,scholar.google.com.br
+DOMAIN,scholar.google.com.co
+DOMAIN,scholar.google.com.cu
+DOMAIN,scholar.google.com.do
+DOMAIN,scholar.google.com.ec
+DOMAIN,scholar.google.com.eg
+DOMAIN,scholar.google.com.gt
+DOMAIN,scholar.google.com.hk
+DOMAIN,scholar.google.com.ly
+DOMAIN,scholar.google.com.mx
+DOMAIN,scholar.google.com.my
+DOMAIN,scholar.google.com.ni
+DOMAIN,scholar.google.com.pa
+DOMAIN,scholar.google.com.pe
+DOMAIN,scholar.google.com.ph
+DOMAIN,scholar.google.com.pk
+DOMAIN,scholar.google.com.pr
+DOMAIN,scholar.google.com.py
+DOMAIN,scholar.google.com.sg
+DOMAIN,scholar.google.com.sv
+DOMAIN,scholar.google.com.tr
+DOMAIN,scholar.google.com.tw
+DOMAIN,scholar.google.com.ua
+DOMAIN,scholar.google.com.uy
+DOMAIN,scholar.google.com.vn
+DOMAIN,scholar.google.cz
+DOMAIN,scholar.google.de
+DOMAIN,scholar.google.dk
+DOMAIN,scholar.google.es
+DOMAIN,scholar.google.fi
+DOMAIN,scholar.google.fr
+DOMAIN,scholar.google.gr
+DOMAIN,scholar.google.hn
+DOMAIN,scholar.google.hr
+DOMAIN,scholar.google.hu
+DOMAIN,scholar.google.is
+DOMAIN,scholar.google.it
+DOMAIN,scholar.google.li
+DOMAIN,scholar.google.lt
+DOMAIN,scholar.google.lu
+DOMAIN,scholar.google.lv
+DOMAIN,scholar.google.nl
+DOMAIN,scholar.google.no
+DOMAIN,scholar.google.pl
+DOMAIN,scholar.google.pt
+DOMAIN,scholar.google.ro
+DOMAIN,scholar.google.ru
+DOMAIN,scholar.google.se
+DOMAIN,scholar.google.si
+DOMAIN,scholar.google.sk
+DOMAIN,scholar.googleusercontent.com
+DOMAIN,scholar.l.google.com
+# <<< upstream <<<
+
+# app: firebase
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,crashlytics.com
+DOMAIN-SUFFIX,firebase.com
+DOMAIN-SUFFIX,firebase.dev
+DOMAIN-SUFFIX,firebase.io
+DOMAIN-SUFFIX,firebaseapp.com
+DOMAIN-SUFFIX,firebaseio.com
+DOMAIN-SUFFIX,firebase.google.com
+DOMAIN,firebase.googleapis.com
+DOMAIN,firebaseappcheck.googleapis.com
+DOMAIN,firebaseappdistribution.googleapis.com
+DOMAIN,firebaseapptesters.googleapis.com
+DOMAIN,firebasedynamiclinks-ipv4.googleapis.com
+DOMAIN,firebasedynamiclinks-ipv6.googleapis.com
+DOMAIN,firebasedynamiclinks.googleapis.com
+DOMAIN,firebaseinappmessaging.googleapis.com
+DOMAIN,firebaseinstallations.googleapis.com
+DOMAIN,firebaseperusertopics-pa.googleapis.com
+DOMAIN,firebaseremoteconfig.googleapis.com
+# <<< upstream <<<
+
+# app: kaggle
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,kaggle.com
+DOMAIN-SUFFIX,kaggle.io
+DOMAIN-SUFFIX,kaggle.net
+DOMAIN-SUFFIX,kaggleusercontent.com
+# <<< upstream <<<
+
 # group: Gaming
+# app: steam
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
@@ -2186,6 +2485,32 @@ DOMAIN-SUFFIX,gstore.val.manlaxy.com
 DOMAIN-SUFFIX,sih-db.com
 DOMAIN-SUFFIX,sih.app
 DOMAIN-SUFFIX,steaminventoryhelper.com
+DOMAIN-SUFFIX,fanatical.com
+DOMAIN-SUFFIX,humblebundle.com
+DOMAIN-SUFFIX,steamstat.us
+DOMAIN,ext1-hkg1.steamserver.net
+DOMAIN,ext2-hkg1.steamserver.net
+DOMAIN,ext3-hkg1.steamserver.net
+DOMAIN,ext4-hkg1.steamserver.net
+DOMAIN,ext5-hkg1.steamserver.net
+DOMAIN,ext6-hkg1.steamserver.net
+DOMAIN,ext7-hkg1.steamserver.net
+DOMAIN,ext1-tyo3.steamserver.net
+DOMAIN,ext2-tyo3.steamserver.net
+DOMAIN,ext3-tyo3.steamserver.net
+DOMAIN,ext4-tyo3.steamserver.net
+DOMAIN,ext1-sgp1.steamserver.net
+DOMAIN,ext2-sgp1.steamserver.net
+DOMAIN,ext3-sgp1.steamserver.net
+DOMAIN,ext4-sgp1.steamserver.net
+DOMAIN,ext1-lax1.steamserver.net
+DOMAIN,ext2-lax1.steamserver.net
+# <<< upstream <<<
+
+# app: epicgames
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,artstation.com
 DOMAIN-SUFFIX,artstationmedia.com
 DOMAIN-SUFFIX,3lateral.com
@@ -2216,13 +2541,21 @@ DOMAIN-SUFFIX,unrealengine.com
 DOMAIN-SUFFIX,unrealtournament.com
 DOMAIN-SUFFIX,egdownload.fastly-edge.com
 DOMAIN-SUFFIX,fortnite-vod.akamaized.net
+DOMAIN-SUFFIX,helpshift.com
+DOMAIN-SUFFIX,ol.epicgames.com
+# <<< upstream <<<
+
+# app: epic-browser
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,epicbrowser.com
-DOMAIN-SUFFIX,beth.games
-DOMAIN-SUFFIX,bethesda.net
-DOMAIN-SUFFIX,bethesdagamestudios.com
-DOMAIN-SUFFIX,bethsoft.com
-DOMAIN-SUFFIX,doom.com
-DOMAIN-SUFFIX,elderscrolls.com
+# <<< upstream <<<
+
+# app: xbox
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,forza.net
 DOMAIN-SUFFIX,forzamotorsport.net
 DOMAIN-SUFFIX,forzaracingchampionship.com
@@ -2259,11 +2592,38 @@ DOMAIN-SUFFIX,xboxplayanywhere.com
 DOMAIN-SUFFIX,xboxservices.com
 DOMAIN-SUFFIX,xboxstudios.com
 DOMAIN-SUFFIX,xbx.lv
+DOMAIN-SUFFIX,xboxab.net
+DOMAIN-SUFFIX,xboxservice.com
+# <<< upstream <<<
+
+# app: bethesda
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,beth.games
+DOMAIN-SUFFIX,bethesda.net
+DOMAIN-SUFFIX,bethesdagamestudios.com
+DOMAIN-SUFFIX,bethsoft.com
+DOMAIN-SUFFIX,doom.com
+DOMAIN-SUFFIX,elderscrolls.com
+# <<< upstream <<<
+
+# app: playstation
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,playstation
 DOMAIN-SUFFIX,playstation.com
 DOMAIN-SUFFIX,playstation.net
 DOMAIN-SUFFIX,playstationnetwork.com
 DOMAIN-SUFFIX,sonyentertainmentnetwork.com
+DOMAIN-SUFFIX,sony.com
+# <<< upstream <<<
+
+# app: nintendo
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,100classicbooks.com
 DOMAIN-SUFFIX,amiibo.com
 DOMAIN-SUFFIX,ayudanintendo.com
@@ -2388,6 +2748,15 @@ DOMAIN-SUFFIX,wiisportsresort.com
 DOMAIN-SUFFIX,wiiugamepad.com
 DOMAIN-SUFFIX,wiivc.net
 DOMAIN-SUFFIX,xenoblade.com
+DOMAIN-SUFFIX,nintendo.com.au
+DOMAIN-SUFFIX,nintendo.jp
+DOMAIN-SUFFIX,nintendowifi.net
+# <<< upstream <<<
+
+# app: riot
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,emea-competitiveops.com
 DOMAIN-SUFFIX,historyofdota.com
 DOMAIN-SUFFIX,historyofdota.net
@@ -2464,6 +2833,12 @@ DOMAIN-SUFFIX,riotforgegames.com
 DOMAIN-SUFFIX,ruinedking.com
 DOMAIN-SUFFIX,songofnunu.com
 DOMAIN-SUFFIX,themageseeker.com
+# <<< upstream <<<
+
+# app: blizzard
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,blizzard.com
 DOMAIN-SUFFIX,blizzardgearstore.com
 DOMAIN-SUFFIX,blz-contentstack.com
@@ -2489,6 +2864,13 @@ DOMAIN-SUFFIX,worldofwarcraft.com
 DOMAIN,blizzcon-a.akamaihd.net
 DOMAIN,blzmedia-a.akamaihd.net
 DOMAIN,blznav.akamaized.net
+DOMAIN-SUFFIX,battlenet.com
+# <<< upstream <<<
+
+# app: ubisoft
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,ubi.com
 DOMAIN-SUFFIX,ubisoft.com
 DOMAIN-SUFFIX,ubisoftconnect.com
@@ -2520,6 +2902,12 @@ DOMAIN,ubistatic22-a.akamaihd.net
 DOMAIN,ubistatic23-a.akamaihd.net
 DOMAIN,ubistatic24-a.akamaihd.net
 DOMAIN,ubisoft.siteintercept.qualtrics.com
+# <<< upstream <<<
+
+# app: gog
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,gog.com
 DOMAIN-SUFFIX,gog-services.com
 DOMAIN-SUFFIX,gog-statics.com
@@ -2527,8 +2915,20 @@ DOMAIN-SUFFIX,gogalaxy.com
 DOMAIN,gog.qtlglb.com
 DOMAIN,gog-cdn-lumen.secure2.footprint.net
 DOMAIN,gog-cdn.akamaized.net
+# <<< upstream <<<
+
+# app: itchio
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,itch.io
 DOMAIN-SUFFIX,itch.zone
+# <<< upstream <<<
+
+# app: origin
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,dawngate.com
 DOMAIN-SUFFIX,eastore.com
 DOMAIN-SUFFIX,lordofultima.com
@@ -2538,49 +2938,13 @@ DOMAIN,cloudsync-prod.s3.amazonaws.com
 DOMAIN,origin-a.akamaihd.net
 DOMAIN,rtm.tnt-ea.com
 DOMAIN,ssl-lvlt.cdn.ea.com
-DOMAIN-SUFFIX,fanatical.com
-DOMAIN-SUFFIX,humblebundle.com
-DOMAIN-SUFFIX,steamstat.us
-DOMAIN,ext1-hkg1.steamserver.net
-DOMAIN,ext2-hkg1.steamserver.net
-DOMAIN,ext3-hkg1.steamserver.net
-DOMAIN,ext4-hkg1.steamserver.net
-DOMAIN,ext5-hkg1.steamserver.net
-DOMAIN,ext6-hkg1.steamserver.net
-DOMAIN,ext7-hkg1.steamserver.net
-DOMAIN,ext1-tyo3.steamserver.net
-DOMAIN,ext2-tyo3.steamserver.net
-DOMAIN,ext3-tyo3.steamserver.net
-DOMAIN,ext4-tyo3.steamserver.net
-DOMAIN,ext1-sgp1.steamserver.net
-DOMAIN,ext2-sgp1.steamserver.net
-DOMAIN,ext3-sgp1.steamserver.net
-DOMAIN,ext4-sgp1.steamserver.net
-DOMAIN,ext1-lax1.steamserver.net
-DOMAIN,ext2-lax1.steamserver.net
-DOMAIN-SUFFIX,helpshift.com
-DOMAIN-SUFFIX,ol.epicgames.com
-DOMAIN-SUFFIX,xboxab.net
-DOMAIN-SUFFIX,xboxservice.com
-DOMAIN-SUFFIX,nintendo.com.au
-DOMAIN-SUFFIX,nintendo.jp
-DOMAIN-SUFFIX,nintendowifi.net
-DOMAIN-SUFFIX,battlenet.com
 DOMAIN,eaasserts-a.akamaihd.net
 DOMAIN,originasserts.akamaized.net
 DOMAIN-SUFFIX,ea.com
-DOMAIN-SUFFIX,sony.com
 # <<< upstream <<<
 
 # group: X-Telegram
-IP-CIDR,91.108.4.0/22
-IP-CIDR,91.108.8.0/22
-IP-CIDR,91.108.12.0/22
-IP-CIDR,91.108.16.0/22
-IP-CIDR,91.108.20.0/22
-IP-CIDR,91.108.56.0/22
-IP-CIDR,91.105.192.0/23
-IP-CIDR,185.76.151.0/24
+# app: twitter
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
@@ -2607,6 +2971,23 @@ DOMAIN-SUFFIX,twttr.net
 DOMAIN-SUFFIX,twvid.com
 DOMAIN-SUFFIX,vine.co
 DOMAIN-SUFFIX,x.com
+DOMAIN-KEYWORD,twitter
+DOMAIN-SUFFIX,twimg.co
+DOMAIN-SUFFIX,twimg.org
+# <<< upstream <<<
+
+# app: telegram
+IP-CIDR,91.108.4.0/22
+IP-CIDR,91.108.8.0/22
+IP-CIDR,91.108.12.0/22
+IP-CIDR,91.108.16.0/22
+IP-CIDR,91.108.20.0/22
+IP-CIDR,91.108.56.0/22
+IP-CIDR,91.105.192.0/23
+IP-CIDR,185.76.151.0/24
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,cdn-telegram.org
 DOMAIN-SUFFIX,comments.app
 DOMAIN-SUFFIX,contest.com
@@ -2628,9 +3009,6 @@ DOMAIN-SUFFIX,ton.org
 DOMAIN-SUFFIX,toncenter.com
 DOMAIN-SUFFIX,tx.me
 DOMAIN-SUFFIX,usercontent.dev
-DOMAIN-KEYWORD,twitter
-DOMAIN-SUFFIX,twimg.co
-DOMAIN-SUFFIX,twimg.org
 DOMAIN-KEYWORD,telegram
 IP-CIDR,91.108.0.0/16
 IP-CIDR,95.161.64.0/20
@@ -2643,55 +3021,10 @@ DOMAIN-SUFFIX,legra.ph
 # <<< upstream <<<
 
 # group: Social
-DOMAIN-SUFFIX,meta.com
-DOMAIN-SUFFIX,messenger.com
-DOMAIN-SUFFIX,threads.net
-DOMAIN-SUFFIX,threads.com
-DOMAIN-SUFFIX,whatsapp.com
-DOMAIN-SUFFIX,whatsapp.net
+# app: facebook
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
-DOMAIN-SUFFIX,dis.gd
-DOMAIN-SUFFIX,discord.co
-DOMAIN-SUFFIX,discord.com
-DOMAIN-SUFFIX,discord.design
-DOMAIN-SUFFIX,discord.dev
-DOMAIN-SUFFIX,discord.gg
-DOMAIN-SUFFIX,discord.gift
-DOMAIN-SUFFIX,discord.gifts
-DOMAIN-SUFFIX,discord.media
-DOMAIN-SUFFIX,discord.new
-DOMAIN-SUFFIX,discord.store
-DOMAIN-SUFFIX,discord.tools
-DOMAIN-SUFFIX,discord-activities.com
-DOMAIN-SUFFIX,discordactivities.com
-DOMAIN-SUFFIX,discordapp.com
-DOMAIN-SUFFIX,discordapp.net
-DOMAIN-SUFFIX,discordmerch.com
-DOMAIN-SUFFIX,discordpartygames.com
-DOMAIN-SUFFIX,discordsays.com
-DOMAIN-SUFFIX,discordstatus.com
-DOMAIN-SUFFIX,airhorn.solutions
-DOMAIN-SUFFIX,airhornbot.com
-DOMAIN-SUFFIX,bigbeans.solutions
-DOMAIN-SUFFIX,watchanimeattheoffice.com
-DOMAIN-SUFFIX,discordapp.io
-DOMAIN-SUFFIX,discordcdn.com
-DOMAIN,discord-attachments-uploads-prd.storage.googleapis.com
-DOMAIN,hammerandchisel.ssl.zendesk.com
-DOMAIN-SUFFIX,redd.it
-DOMAIN-SUFFIX,reddit.app.link
-DOMAIN-SUFFIX,reddit.com
-DOMAIN-SUFFIX,redditblog.com
-DOMAIN-SUFFIX,reddithelp.com
-DOMAIN-SUFFIX,redditinc.com
-DOMAIN-SUFFIX,redditmail.com
-DOMAIN-SUFFIX,redditmedia.com
-DOMAIN-SUFFIX,redditspace.com
-DOMAIN-SUFFIX,redditstatic.com
-DOMAIN-SUFFIX,redditstatus.com
-DOMAIN-SUFFIX,reddit.map.fastly.net
 DOMAIN-SUFFIX,aboutfacebook.com
 DOMAIN-SUFFIX,accessfacebookfromschool.com
 DOMAIN-SUFFIX,acebooik.com
@@ -3086,6 +3419,32 @@ DOMAIN-SUFFIX,redkix.com
 DOMAIN-SUFFIX,workplace.com
 DOMAIN-SUFFIX,workplaceusecases.com
 DOMAIN,fbcdn-a.akamaihd.net
+DOMAIN-KEYWORD,facebook
+DOMAIN-KEYWORD,fbcdn
+IP-CIDR,31.13.24.0/21
+IP-CIDR,31.13.64.0/18
+IP-CIDR,45.64.40.0/22
+IP-CIDR,66.220.144.0/20
+IP-CIDR,69.63.176.0/20
+IP-CIDR,69.171.224.0/19
+IP-CIDR,74.119.76.0/22
+IP-CIDR,103.4.96.0/22
+IP-CIDR,129.134.0.0/17
+IP-CIDR,157.240.0.0/17
+IP-CIDR,173.252.64.0/18
+IP-CIDR,179.60.192.0/22
+IP-CIDR,185.60.216.0/22
+IP-CIDR,204.15.20.0/22
+# <<< upstream <<<
+
+# app: meta
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,messenger.com
+
+# app: instagram
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,achat-followers-instagram.com
 DOMAIN-SUFFIX,acheter-followers-instagram.com
 DOMAIN-SUFFIX,acheterdesfollowersinstagram.com
@@ -3158,37 +3517,76 @@ DOMAIN-SUFFIX,online-instagram.com
 DOMAIN-SUFFIX,onlineinstagram.com
 DOMAIN-SUFFIX,web-instagram.net
 DOMAIN-SUFFIX,wwwinstagram.com
-DOMAIN-KEYWORD,facebook
-DOMAIN-KEYWORD,fbcdn
-IP-CIDR,31.13.24.0/21
-IP-CIDR,31.13.64.0/18
-IP-CIDR,45.64.40.0/22
-IP-CIDR,66.220.144.0/20
-IP-CIDR,69.63.176.0/20
-IP-CIDR,69.171.224.0/19
-IP-CIDR,74.119.76.0/22
-IP-CIDR,103.4.96.0/22
-IP-CIDR,129.134.0.0/17
-IP-CIDR,157.240.0.0/17
-IP-CIDR,173.252.64.0/18
-IP-CIDR,179.60.192.0/22
-IP-CIDR,185.60.216.0/22
-IP-CIDR,204.15.20.0/22
 DOMAIN-KEYWORD,instagram
 DOMAIN-SUFFIX,instagr.am
 # <<< upstream <<<
 
+# app: threads
+DOMAIN-SUFFIX,threads.net
+DOMAIN-SUFFIX,threads.com
+
+# app: whatsapp
+DOMAIN-SUFFIX,whatsapp.com
+DOMAIN-SUFFIX,whatsapp.net
+
+# app: discord
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,dis.gd
+DOMAIN-SUFFIX,discord.co
+DOMAIN-SUFFIX,discord.com
+DOMAIN-SUFFIX,discord.design
+DOMAIN-SUFFIX,discord.dev
+DOMAIN-SUFFIX,discord.gg
+DOMAIN-SUFFIX,discord.gift
+DOMAIN-SUFFIX,discord.gifts
+DOMAIN-SUFFIX,discord.media
+DOMAIN-SUFFIX,discord.new
+DOMAIN-SUFFIX,discord.store
+DOMAIN-SUFFIX,discord.tools
+DOMAIN-SUFFIX,discord-activities.com
+DOMAIN-SUFFIX,discordactivities.com
+DOMAIN-SUFFIX,discordapp.com
+DOMAIN-SUFFIX,discordapp.net
+DOMAIN-SUFFIX,discordmerch.com
+DOMAIN-SUFFIX,discordpartygames.com
+DOMAIN-SUFFIX,discordsays.com
+DOMAIN-SUFFIX,discordstatus.com
+DOMAIN-SUFFIX,airhorn.solutions
+DOMAIN-SUFFIX,airhornbot.com
+DOMAIN-SUFFIX,bigbeans.solutions
+DOMAIN-SUFFIX,watchanimeattheoffice.com
+DOMAIN-SUFFIX,discordapp.io
+DOMAIN-SUFFIX,discordcdn.com
+DOMAIN,discord-attachments-uploads-prd.storage.googleapis.com
+DOMAIN,hammerandchisel.ssl.zendesk.com
+# <<< upstream <<<
+
+# app: reddit
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,redd.it
+DOMAIN-SUFFIX,reddit.app.link
+DOMAIN-SUFFIX,reddit.com
+DOMAIN-SUFFIX,redditblog.com
+DOMAIN-SUFFIX,reddithelp.com
+DOMAIN-SUFFIX,redditinc.com
+DOMAIN-SUFFIX,redditmail.com
+DOMAIN-SUFFIX,redditmedia.com
+DOMAIN-SUFFIX,redditspace.com
+DOMAIN-SUFFIX,redditstatic.com
+DOMAIN-SUFFIX,redditstatus.com
+DOMAIN-SUFFIX,reddit.map.fastly.net
+# <<< upstream <<<
+
 # group: Apple
-DOMAIN-SUFFIX,news.apple.com
-DOMAIN-SUFFIX,news-edge.apple.com
+# app: apple
 DOMAIN-SUFFIX,mzstatic.com.edgekey.net
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
-DOMAIN-SUFFIX,appleswift.com
-DOMAIN-SUFFIX,swift.org
-DOMAIN-SUFFIX,swiftui.cn
-DOMAIN-SUFFIX,swiftui.com.cn
 DOMAIN-SUFFIX,calendarserver.org
 DOMAIN-SUFFIX,apple-cloudkit.com
 DOMAIN-SUFFIX,cups.org
@@ -3232,24 +3630,6 @@ DOMAIN-SUFFIX,webobjects.com
 DOMAIN,appleworldwidedeveloper.hb-api.omtrdc.net
 DOMAIN,appleworldwidedeveloper.sc.omtrdc.net
 DOMAIN,p-events-delivery.akamaized.net
-DOMAIN-SUFFIX,applemusic.berlin
-DOMAIN-SUFFIX,applemusic.co
-DOMAIN-SUFFIX,applemusic.com
-DOMAIN-SUFFIX,applemusic.com.au
-DOMAIN-SUFFIX,applemusic.hamburg
-DOMAIN-SUFFIX,applemusic.wang
-DOMAIN-SUFFIX,applemusicconnect.com
-DOMAIN-SUFFIX,applemusicfestival.com
-DOMAIN-SUFFIX,musickit.net
-DOMAIN-SUFFIX,wwwapplemusic.com
-DOMAIN-SUFFIX,music.apple.com
-DOMAIN,amp-api-edge.media.apple.com
-DOMAIN,amp-api-edge.music.apple.com
-DOMAIN,amp-api.music.apple.com
-DOMAIN,js-cdn.music.apple.com
-DOMAIN,musicstatus.music.apple.com
-DOMAIN,play.music.apple.com
-DOMAIN,speedysub.music.apple.com
 DOMAIN,certs-lb.apple.com.akadns.net
 DOMAIN,certs.apple.com
 DOMAIN,crl-lb.apple.com.akadns.net
@@ -3258,780 +3638,6 @@ DOMAIN,ocsp.apple.com
 DOMAIN,ocsp2.apple.com
 DOMAIN,valid.apple.com
 DOMAIN,valid.origin-apple.com.akadns.net
-DOMAIN-SUFFIX,applepodcasts.com
-DOMAIN-SUFFIX,podcasts.apple.com
-DOMAIN,amp-api.podcasts.apple.com
-DOMAIN,apple-tv-plus-press.apple.com
-DOMAIN,hls-amt.itunes.apple.com
-DOMAIN,hls.itunes.apple.com
-DOMAIN,np-edge.itunes.apple.com
-DOMAIN,play-edge.itunes.apple.com
-DOMAIN,tv.applemusic.com
-DOMAIN,uts-api.itunes.apple.com
-DOMAIN-SUFFIX,tv.apple.com
-DOMAIN-SUFFIX,appldnld.apple.com
-DOMAIN-SUFFIX,configuration.apple.com
-DOMAIN-SUFFIX,fcs-keys-pub-prod.cdn-apple.com
-DOMAIN-SUFFIX,gdmf-ados.apple.com
-DOMAIN-SUFFIX,gdmf.apple.com
-DOMAIN-SUFFIX,gg.apple.com
-DOMAIN-SUFFIX,gs.apple.com
-DOMAIN-SUFFIX,gsra.apple.com
-DOMAIN-SUFFIX,ig.apple.com
-DOMAIN-SUFFIX,mesu.apple.com
-DOMAIN-SUFFIX,oscdn.apple.com
-DOMAIN-SUFFIX,osrecovery.apple.com
-DOMAIN-SUFFIX,skl.apple.com
-DOMAIN-SUFFIX,swcdn.apple.com
-DOMAIN-SUFFIX,swdist.apple.com
-DOMAIN-SUFFIX,swdownload.apple.com
-DOMAIN-SUFFIX,swscan.apple.com
-DOMAIN-SUFFIX,updates-http.cdn-apple.com
-DOMAIN-SUFFIX,updates.cdn-apple.com
-DOMAIN-SUFFIX,wkms-public.apple.com
-DOMAIN-SUFFIX,xp.apple.com
-DOMAIN-SUFFIX,100beatscheap.com
-DOMAIN-SUFFIX,1monsterbeatsbydreus.com
-DOMAIN-SUFFIX,2013beatsbydrdreonline.com
-DOMAIN-SUFFIX,2013beatsbydrdreshop.com
-DOMAIN-SUFFIX,2013beatsbydreshop.com
-DOMAIN-SUFFIX,2013beatshdcybermonday.com
-DOMAIN-SUFFIX,2013cheapestbeats.com
-DOMAIN-SUFFIX,2013newbeatsworld.com
-DOMAIN-SUFFIX,2013pascherbeatsbydre.com
-DOMAIN-SUFFIX,2014cheapbeatsbydre.com
-DOMAIN-SUFFIX,2beatsdre.com
-DOMAIN-SUFFIX,2buybeatsbydre.com
-DOMAIN-SUFFIX,2drdrebeats.com
-DOMAIN-SUFFIX,4beatsbydre.com
-DOMAIN-SUFFIX,5beatsbydre.com
-DOMAIN-SUFFIX,aaagradeheadphones.com
-DOMAIN-SUFFIX,abcheadphones.com
-DOMAIN-SUFFIX,abeatsbydrdre.com
-DOMAIN-SUFFIX,albeats.com
-DOMAIN-SUFFIX,aucheapbeats.com
-DOMAIN-SUFFIX,audiobeatsau.com
-DOMAIN-SUFFIX,audiobeatsbydre.com
-DOMAIN-SUFFIX,audiomonsterbeatsonline.com
-DOMAIN-SUFFIX,auricularemonsterbeats.com
-DOMAIN-SUFFIX,auricularesbeatsbaratosshop.com
-DOMAIN-SUFFIX,auricularesbeatsmarkt.com
-DOMAIN-SUFFIX,ausbeatsbydrdre.com
-DOMAIN-SUFFIX,beatbd.com
-DOMAIN-SUFFIX,beatbydre2013.com
-DOMAIN-SUFFIX,beatbydremonster.com
-DOMAIN-SUFFIX,beatbydreheadphonesonsale.com
-DOMAIN-SUFFIX,beatbydrekopen.com
-DOMAIN-SUFFIX,beatbydreuk2014.com
-DOMAIN-SUFFIX,beatdrdres.com
-DOMAIN-SUFFIX,beatfactoryoutlets.com
-DOMAIN-SUFFIX,beatmonstersaustralia.net
-DOMAIN-SUFFIX,beats-by-dre-australia.com
-DOMAIN-SUFFIX,beats-bydrdre.net
-DOMAIN-SUFFIX,beats-bydre-mall.com
-DOMAIN-SUFFIX,beats-bydrecheapsale.com
-DOMAIN-SUFFIX,beats-bydreoutletonline.com
-DOMAIN-SUFFIX,beats-bydreoutletsale.com
-DOMAIN-SUFFIX,beats-bydreoutletsale.net
-DOMAIN-SUFFIX,beats-bydreoutletssale.net
-DOMAIN-SUFFIX,beats-bydrestore.com
-DOMAIN-SUFFIX,beats-bydreuk.com
-DOMAIN-SUFFIX,beats-deal.com
-DOMAIN-SUFFIX,beats-dre-us.com
-DOMAIN-SUFFIX,beats-headphones-buy-cheap.com
-DOMAIN-SUFFIX,beats-headphones.us
-DOMAIN-SUFFIX,beats-sale.com
-DOMAIN-SUFFIX,beats-seller.com
-DOMAIN-SUFFIX,beats-soaho.com
-DOMAIN-SUFFIX,beats1.cc
-DOMAIN-SUFFIX,beats1.cn
-DOMAIN-SUFFIX,beats1.tv
-DOMAIN-SUFFIX,beats1.com.cn
-DOMAIN-SUFFIX,beats123.com
-DOMAIN-SUFFIX,beats2.com.cn
-DOMAIN-SUFFIX,beats4.cn
-DOMAIN-SUFFIX,beats4.net
-DOMAIN-SUFFIX,beats4outlets.com
-DOMAIN-SUFFIX,beats4salecheap.com
-DOMAIN-SUFFIX,beatsallsale.com
-DOMAIN-SUFFIX,beatsaudifonos.com
-DOMAIN-SUFFIX,beatsaudiobydre.com
-DOMAIN-SUFFIX,beatsaudiobydre.net
-DOMAIN-SUFFIX,beatsaudios.net
-DOMAIN-SUFFIX,beatsbeatsmonster.com
-DOMAIN-SUFFIX,beatsbestdeals.com
-DOMAIN-SUFFIX,beatsblackfridaydeals.net
-DOMAIN-SUFFIX,beatsblackfridayretails.com
-DOMAIN-SUFFIX,beatsboxingdayuksale.com
-DOMAIN-SUFFIX,beatsbydrdre-headphones.com
-DOMAIN-SUFFIX,beatsbydrdre-officials5.com
-DOMAIN-SUFFIX,beatsbydrdre-online.com
-DOMAIN-SUFFIX,beatsbydrdre-onsale.com
-DOMAIN-SUFFIX,beatsbydrdre-store.com
-DOMAIN-SUFFIX,beatsbydrdre-store.us
-DOMAIN-SUFFIX,beatsbydrdre4sale.com
-DOMAIN-SUFFIX,beatsbydrdrebiz.com
-DOMAIN-SUFFIX,beatsbydrdrecustom.com
-DOMAIN-SUFFIX,beatsbydrdredanmark.com
-DOMAIN-SUFFIX,beatsbydrdremall.com
-DOMAIN-SUFFIX,beatsbydrdreoutlet.com
-DOMAIN-SUFFIX,beatsbydrdres.com
-DOMAIN-SUFFIX,beatsbydrdresale.net
-DOMAIN-SUFFIX,beatsbydrdrestore.com
-DOMAIN-SUFFIX,beatsbydrdreus.com
-DOMAIN-SUFFIX,beatsbydre-beatsheadphone.com
-DOMAIN-SUFFIX,beatsbydre-chen.com
-DOMAIN-SUFFIX,beatsbydre-club.com
-DOMAIN-SUFFIX,beatsbydre-headphones.com
-DOMAIN-SUFFIX,beatsbydre-headphonesshop.com
-DOMAIN-SUFFIX,beatsbydre-mall.com
-DOMAIN-SUFFIX,beatsbydre-outlet.com
-DOMAIN-SUFFIX,beatsbydre-outletsale.net
-DOMAIN-SUFFIX,beatsbydre-outletstore.com
-DOMAIN-SUFFIX,beatsbydre-sell.com
-DOMAIN-SUFFIX,beatsbydre-store.com
-DOMAIN-SUFFIX,beatsbydre-studio.com
-DOMAIN-SUFFIX,beatsbydre-us.com
-DOMAIN-SUFFIX,beatsbydre.com
-DOMAIN-SUFFIX,beatsbydre.com.cn
-DOMAIN-SUFFIX,beatsbydre.jp
-DOMAIN-SUFFIX,beatsbydre2081.com
-DOMAIN-SUFFIX,beatsbydre411.com
-DOMAIN-SUFFIX,beatsbydre4usales.com
-DOMAIN-SUFFIX,beatsbydreauofficial.com
-DOMAIN-SUFFIX,beatsbydreausale.net
-DOMAIN-SUFFIX,beatsbydreaustralia-sale.com
-DOMAIN-SUFFIX,beatsbydreaustraliaonline.com
-DOMAIN-SUFFIX,beatsbydreaustraliaonlines.com
-DOMAIN-SUFFIX,beatsbydreaustraliasales.com
-DOMAIN-SUFFIX,beatsbydrebeatsby.com
-DOMAIN-SUFFIX,beatsbydreblackfriday2013.com
-DOMAIN-SUFFIX,beatsbydreblackfridaypro.com
-DOMAIN-SUFFIX,beatsbydreboxingdayca.com
-DOMAIN-SUFFIX,beatsbydrecasquesfr.com
-DOMAIN-SUFFIX,beatsbydrecheap-outletstore.com
-DOMAIN-SUFFIX,beatsbydrecheaper.com
-DOMAIN-SUFFIX,beatsbydrecheaponlinesales.com
-DOMAIN-SUFFIX,beatsbydrecolors.com
-DOMAIN-SUFFIX,beatsbydrecustomwireless.com
-DOMAIN-SUFFIX,beatsbydrecybermondaydeals2013.com
-DOMAIN-SUFFIX,beatsbydrecybermondaydeals2013.net
-DOMAIN-SUFFIX,beatsbydredanmarks.com
-DOMAIN-SUFFIX,beatsbydredealsblackfriday.com
-DOMAIN-SUFFIX,beatsbydredealscybermonday.com
-DOMAIN-SUFFIX,beatsbydrediscount.com
-DOMAIN-SUFFIX,beatsbydrediscountonline.net
-DOMAIN-SUFFIX,beatsbydredr.com
-DOMAIN-SUFFIX,beatsbydreexecutivesale.com
-DOMAIN-SUFFIX,beatsbydreformall2013-nl.com
-DOMAIN-SUFFIX,beatsbydreforsalesonline.com
-DOMAIN-SUFFIX,beatsbydreforshop2013-nl.com
-DOMAIN-SUFFIX,beatsbydreforstore.com
-DOMAIN-SUFFIX,beatsbydreforyououtlet.com
-DOMAIN-SUFFIX,beatsbydrefr.com
-DOMAIN-SUFFIX,beatsbydrefrcasquepascher.com
-DOMAIN-SUFFIX,beatsbydrefriday.com
-DOMAIN-SUFFIX,beatsbydregot.com
-DOMAIN-SUFFIX,beatsbydrehd.com
-DOMAIN-SUFFIX,beatsbydrehd.net
-DOMAIN-SUFFIX,beatsbydreheadphones-nz.com
-DOMAIN-SUFFIX,beatsbydreheadphonesolo.com
-DOMAIN-SUFFIX,beatsbydrehut.com
-DOMAIN-SUFFIX,beatsbydreinexpensive.com
-DOMAIN-SUFFIX,beatsbydreireland-sales.com
-DOMAIN-SUFFIX,beatsbydreirelandonlines.com
-DOMAIN-SUFFIX,beatsbydreirelandsale.com
-DOMAIN-SUFFIX,beatsbydreirelandsonline.com
-DOMAIN-SUFFIX,beatsbydremall2013.com
-DOMAIN-SUFFIX,beatsbydremonsteraustralia.com
-DOMAIN-SUFFIX,beatsbydrenls.com
-DOMAIN-SUFFIX,beatsbydrenorge1.net
-DOMAIN-SUFFIX,beatsbydreofficialdanmark.com
-DOMAIN-SUFFIX,beatsbydreoksale.com
-DOMAIN-SUFFIX,beatsbydreol.com
-DOMAIN-SUFFIX,beatsbydreonlie2013-nl.com
-DOMAIN-SUFFIX,beatsbydreonlines-ireland.com
-DOMAIN-SUFFIX,beatsbydreonlines-uk.com
-DOMAIN-SUFFIX,beatsbydreonlinesale-nz.com
-DOMAIN-SUFFIX,beatsbydreoordopjes.com
-DOMAIN-SUFFIX,beatsbydreoslo.com
-DOMAIN-SUFFIX,beatsbydreoutletsale.com
-DOMAIN-SUFFIX,beatsbydreoutletscheap.com
-DOMAIN-SUFFIX,beatsbydrerealstore.com
-DOMAIN-SUFFIX,beatsbydres-shop.com
-DOMAIN-SUFFIX,beatsbydresale-uk.com
-DOMAIN-SUFFIX,beatsbydresalemall2013.com
-DOMAIN-SUFFIX,beatsbydresales.us
-DOMAIN-SUFFIX,beatsbydresalesonline-australia.com
-DOMAIN-SUFFIX,beatsbydresaleonlines-nz.com
-DOMAIN-SUFFIX,beatsbydresdanmark.net
-DOMAIN-SUFFIX,beatsbydreshop-uk.com
-DOMAIN-SUFFIX,beatsbydreshops.net
-DOMAIN-SUFFIX,beatsbydresingapores.com
-DOMAIN-SUFFIX,beatsbydresingaporesale.com
-DOMAIN-SUFFIX,beatsbydrespeakers.com
-DOMAIN-SUFFIX,beatsbydresold.com
-DOMAIN-SUFFIX,beatsbydresolohdonline-canada.com
-DOMAIN-SUFFIX,beatsbydresonline-nz.com
-DOMAIN-SUFFIX,beatsbydrestorevip.com
-DOMAIN-SUFFIX,beatsbydressale.com
-DOMAIN-SUFFIX,beatsbydressolo.com
-DOMAIN-SUFFIX,beatsbydresstudio.com
-DOMAIN-SUFFIX,beatsbydrestudio-australia.com
-DOMAIN-SUFFIX,beatsbydrestudio.com
-DOMAIN-SUFFIX,beatsbydretoutlet.com
-DOMAIN-SUFFIX,beatsbydreuk.com
-DOMAIN-SUFFIX,beatsbydreuk.net
-DOMAIN-SUFFIX,beatsbydreus.com
-DOMAIN-SUFFIX,beatsbydrevipde.com
-DOMAIN-SUFFIX,beatsbydrew.com
-DOMAIN-SUFFIX,beatsbydrsmonsterinusa.com
-DOMAIN-SUFFIX,beatsbymusic.net
-DOMAIN-SUFFIX,beatsbysdrbre.com
-DOMAIN-SUFFIX,beatsbysdrdres.com
-DOMAIN-SUFFIX,beatscasque-france.com
-DOMAIN-SUFFIX,beatscheap-nz.com
-DOMAIN-SUFFIX,beatscheap-uk.com
-DOMAIN-SUFFIX,beatscheapforsale.com
-DOMAIN-SUFFIX,beatscollection2014.com
-DOMAIN-SUFFIX,beatscustomblackfriday.com
-DOMAIN-SUFFIX,beatsdanmark2013.com
-DOMAIN-SUFFIX,beatsdrdre-headphones.com
-DOMAIN-SUFFIX,beatsdrdre-it.com
-DOMAIN-SUFFIX,beatsdrdre-solo.com
-DOMAIN-SUFFIX,beatsdrdre2014.com
-DOMAIN-SUFFIX,beatsdrdrecuffie.net
-DOMAIN-SUFFIX,beatsdrdrekaufenschweiz.net
-DOMAIN-SUFFIX,beatsdrdreneon.com
-DOMAIN-SUFFIX,beatsdre-monster.com
-DOMAIN-SUFFIX,beatsdre.net
-DOMAIN-SUFFIX,beatsdre4cheap.com
-DOMAIN-SUFFIX,beatsdrecheap.com
-DOMAIN-SUFFIX,beatsdredreheadphones.com
-DOMAIN-SUFFIX,beatsdreforsale.com
-DOMAIN-SUFFIX,beatsdreinau.com
-DOMAIN-SUFFIX,beatsdremonster-uk.com
-DOMAIN-SUFFIX,beatsdrenewcolorful4usale.com
-DOMAIN-SUFFIX,beatsdreoutletsale.com
-DOMAIN-SUFFIX,beatsdresale2013.com
-DOMAIN-SUFFIX,beatsdresalestore.com
-DOMAIN-SUFFIX,beatsdresolo2013.com
-DOMAIN-SUFFIX,beatsdreus.com
-DOMAIN-SUFFIX,beatsearbudsheadphoness.com
-DOMAIN-SUFFIX,beatsfacstore.com
-DOMAIN-SUFFIX,beatsfactoroutlets.com
-DOMAIN-SUFFIX,beatsfactorycollection.com
-DOMAIN-SUFFIX,beatsfactoryoutles.com
-DOMAIN-SUFFIX,beatsforcheap-usa.com
-DOMAIN-SUFFIX,beatsforme.com
-DOMAIN-SUFFIX,beatsfranceofficiel.com
-DOMAIN-SUFFIX,beatselectronic.net
-DOMAIN-SUFFIX,beatselectronics.com
-DOMAIN-SUFFIX,beatsep.cn
-DOMAIN-SUFFIX,beatsep.com
-DOMAIN-SUFFIX,beatsep.net
-DOMAIN-SUFFIX,beatsheadphones-discount.com
-DOMAIN-SUFFIX,beatsheadphones1.com
-DOMAIN-SUFFIX,beatsheadphones2u.com
-DOMAIN-SUFFIX,beatsheadphonesale.com
-DOMAIN-SUFFIX,beatsheadphonesdealer.com
-DOMAIN-SUFFIX,beatsheadphonesforcheap.net
-DOMAIN-SUFFIX,beatsheadphonesonline.com
-DOMAIN-SUFFIX,beatsheadphoness.com
-DOMAIN-SUFFIX,beatsheadphonestudio.com
-DOMAIN-SUFFIX,beatsheadphonesusamall.com
-DOMAIN-SUFFIX,bestshoesale2014.net
-DOMAIN-SUFFIX,beatshopuk.com
-DOMAIN-SUFFIX,beatsincanada.com
-DOMAIN-SUFFIX,beatsinsingapore.com
-DOMAIN-SUFFIX,beatsireland.net
-DOMAIN-SUFFIX,beatsjoy.com
-DOMAIN-SUFFIX,beatsmonstersales.com
-DOMAIN-SUFFIX,beatsmusic.com
-DOMAIN-SUFFIX,beatsmusic.wang
-DOMAIN-SUFFIX,beatsneon.com
-DOMAIN-SUFFIX,beatsnzsale.com
-DOMAIN-SUFFIX,beatsodre.com
-DOMAIN-SUFFIX,beatsofdre-usa.com
-DOMAIN-SUFFIX,beatsonblackfriday2013.com
-DOMAIN-SUFFIX,beatsone.net
-DOMAIN-SUFFIX,beatsoutlet.net
-DOMAIN-SUFFIX,beatsoutletanytime.com
-DOMAIN-SUFFIX,beatsoutletonlines.com
-DOMAIN-SUFFIX,beatspascher-bydre.com
-DOMAIN-SUFFIX,beatspascher-fr.net
-DOMAIN-SUFFIX,beatspascher.net
-DOMAIN-SUFFIX,beatspaschers.net
-DOMAIN-SUFFIX,beatspillnewcolor.com
-DOMAIN-SUFFIX,beatspills.com
-DOMAIN-SUFFIX,beatspromonsterjp.com
-DOMAIN-SUFFIX,beatspromotions.com
-DOMAIN-SUFFIX,beatssales.com
-DOMAIN-SUFFIX,beatssaleus.com
-DOMAIN-SUFFIX,beatssaustraliabuy.com
-DOMAIN-SUFFIX,beatssbyaustralia.com
-DOMAIN-SUFFIX,beatssbydredanmark.com
-DOMAIN-SUFFIX,beatsshop-uk.com
-DOMAIN-SUFFIX,beatsshop-usa.com
-DOMAIN-SUFFIX,beatsshopstore.com
-DOMAIN-SUFFIX,beatssingapores.com
-DOMAIN-SUFFIX,beatssingaporeshop.com
-DOMAIN-SUFFIX,beatsstudiohodetelefoner.com
-DOMAIN-SUFFIX,beatsstudiosite.com
-DOMAIN-SUFFIX,beatstoreusa.com
-DOMAIN-SUFFIX,beatsua.com
-DOMAIN-SUFFIX,beatswholesale.us
-DOMAIN-SUFFIX,beatswirelesscheap.com
-DOMAIN-SUFFIX,beatswirelesscuffie.com
-DOMAIN-SUFFIX,bestbeats4u.com
-DOMAIN-SUFFIX,blackfridaydrebeatsnew.com
-DOMAIN-SUFFIX,blackfridaydrebeatsshop.com
-DOMAIN-SUFFIX,buybeatsbydre-uk.com
-DOMAIN-SUFFIX,buybeatsheadphonesbydre.com
-DOMAIN-SUFFIX,buycheapbeatsbus.com
-DOMAIN-SUFFIX,buycheapbeatsbydre.com
-DOMAIN-SUFFIX,buycheapbeatsbydreshop.com
-DOMAIN-SUFFIX,buycheapbeatsdreuk.com
-DOMAIN-SUFFIX,buydrdrebeatbox.com
-DOMAIN-SUFFIX,buyminibeatbox.com
-DOMAIN-SUFFIX,buyonlineheadphones.com
-DOMAIN-SUFFIX,bybeatsdre.com
-DOMAIN-SUFFIX,bydrebeats.com
-DOMAIN-SUFFIX,canada-beatsbydre.com
-DOMAIN-SUFFIX,casque-fr.com
-DOMAIN-SUFFIX,casquebeatsbydrdresolohd.com
-DOMAIN-SUFFIX,casquebeatsdocteurdre.com
-DOMAIN-SUFFIX,casquebeatsdre2013.com
-DOMAIN-SUFFIX,casquebeatsenligne.com
-DOMAIN-SUFFIX,casquebeatsfracheter.com
-DOMAIN-SUFFIX,casquebeatsmer.net
-DOMAIN-SUFFIX,casquebeatsofficiel-fr.com
-DOMAIN-SUFFIX,casquebeatspascher2013.com
-DOMAIN-SUFFIX,casquebeatssolo.net
-DOMAIN-SUFFIX,casquedrdrebeatssfr.com
-DOMAIN-SUFFIX,casquemonsterbeats.com
-DOMAIN-SUFFIX,casquemonsterbeatsbydre2013.com
-DOMAIN-SUFFIX,casquesbeatsaudio.com
-DOMAIN-SUFFIX,cheap-beats-by-dre.net
-DOMAIN-SUFFIX,cheap-beatsbydre.com
-DOMAIN-SUFFIX,cheapbagshoes.com
-DOMAIN-SUFFIX,cheapbeats.us
-DOMAIN-SUFFIX,cheapbeats365.com
-DOMAIN-SUFFIX,cheapbeats4sale.net
-DOMAIN-SUFFIX,cheapbeatsaustraliasale.com
-DOMAIN-SUFFIX,cheapbeatsbus.com
-DOMAIN-SUFFIX,cheapbeatsbydr.com
-DOMAIN-SUFFIX,cheapbeatsbydrdrepro.com
-DOMAIN-SUFFIX,cheapbeatsbydre-au.com
-DOMAIN-SUFFIX,cheapbeatsbydre99.com
-DOMAIN-SUFFIX,cheapbeatsbydrefau.com
-DOMAIN-SUFFIX,cheapbeatsbydremall.com
-DOMAIN-SUFFIX,cheapbeatsbydremonster.com
-DOMAIN-SUFFIX,cheapbeatsbydrenz.net
-DOMAIN-SUFFIX,cheapbeatsbydreonsale.com
-DOMAIN-SUFFIX,cheapbeatsbydreoutlet-nz.com
-DOMAIN-SUFFIX,cheapbeatsbydreoutlet.com
-DOMAIN-SUFFIX,cheapbeatsbydreoutlets2013.com
-DOMAIN-SUFFIX,cheapbeatsbydresale.com
-DOMAIN-SUFFIX,cheapbeatsbydreshop.com
-DOMAIN-SUFFIX,cheapbeatsdrdresolo.com
-DOMAIN-SUFFIX,cheapbeatsbydrestudioedition.com
-DOMAIN-SUFFIX,cheapbeatsbydrestudioutlet.com
-DOMAIN-SUFFIX,cheapbeatsdrestudios.com
-DOMAIN-SUFFIX,cheapbeatsheadphone2014.com
-DOMAIN-SUFFIX,cheapbeatsheadphones.us
-DOMAIN-SUFFIX,cheapbeatsie.com
-DOMAIN-SUFFIX,cheapbeatsla.com
-DOMAIN-SUFFIX,cheapbeatssale4u.com
-DOMAIN-SUFFIX,cheapbeatsshopbydre.com
-DOMAIN-SUFFIX,cheapcustombeatsbydre.com
-DOMAIN-SUFFIX,cheapdrdrebeats8.com
-DOMAIN-SUFFIX,cheapdrdrebeatsca.com
-DOMAIN-SUFFIX,cheapdrebeats8.net
-DOMAIN-SUFFIX,cheaperbeatsbydresale.com
-DOMAIN-SUFFIX,cheapestbeatsdrdre.com
-DOMAIN-SUFFIX,cheapheadphonesland.com
-DOMAIN-SUFFIX,cheapheadphonessale.com
-DOMAIN-SUFFIX,cheapmonsterbeatsbydrdre.com
-DOMAIN-SUFFIX,cheapmonsterbeatsheadsets.com
-DOMAIN-SUFFIX,cheapmonstersbeatsonsale.com
-DOMAIN-SUFFIX,cheapmonsterbeatssale.com
-DOMAIN-SUFFIX,cheapmonsterbeatsusa.us
-DOMAIN-SUFFIX,cheapnewbeatsbydre.com
-DOMAIN-SUFFIX,cheapsalemonster.com
-DOMAIN-SUFFIX,cheapwirelessbeats.com
-DOMAIN-SUFFIX,coolmonster.net
-DOMAIN-SUFFIX,cozydrdrebeats.com
-DOMAIN-SUFFIX,custombeatsbydrebuy.com
-DOMAIN-SUFFIX,custombeatsdeals.com
-DOMAIN-SUFFIX,custombeatsforcheap.com
-DOMAIN-SUFFIX,custombeatsny.com
-DOMAIN-SUFFIX,custombeatssbydreus.com
-DOMAIN-SUFFIX,customdrdrebeats.com
-DOMAIN-SUFFIX,customizedbeatbydre.com
-DOMAIN-SUFFIX,customizedbeatsbydre.com
-DOMAIN-SUFFIX,customizedbeatsdre.com
-DOMAIN-SUFFIX,cybermondaybeats4sale.com
-DOMAIN-SUFFIX,danmarkbeatsbydrdre.com
-DOMAIN-SUFFIX,dctbeatsbydre.com
-DOMAIN-SUFFIX,dealsbeatsblackfriday.com
-DOMAIN-SUFFIX,discountbeatsbydre-us.com
-DOMAIN-SUFFIX,discountbeatsstore.com
-DOMAIN-SUFFIX,dkbeatsbydre.com
-DOMAIN-SUFFIX,drbeatsukmart.com
-DOMAIN-SUFFIX,drdre-beats.com
-DOMAIN-SUFFIX,drdrebeats-chen.com
-DOMAIN-SUFFIX,drdrebeats-headphone.com
-DOMAIN-SUFFIX,drdrebeats-usa.com
-DOMAIN-SUFFIX,drdrebeatsale.com
-DOMAIN-SUFFIX,drdrebeatsbillig.com
-DOMAIN-SUFFIX,drdrebeatsdesale.com
-DOMAIN-SUFFIX,drdrebeatsdiscount.com
-DOMAIN-SUFFIX,drdrebeatsforu.com
-DOMAIN-SUFFIX,drdrebeatsretail2013.com
-DOMAIN-SUFFIX,drdrebeatssale7.com
-DOMAIN-SUFFIX,drdrebeatsuk.com
-DOMAIN-SUFFIX,drdreheadphonebeats.com
-DOMAIN-SUFFIX,drdreheadphonekey.com
-DOMAIN-SUFFIX,drdreheadphonesusstore.com
-DOMAIN-SUFFIX,drdremonster-beats.com
-DOMAIN-SUFFIX,drdremonsterdre.com
-DOMAIN-SUFFIX,drdreprobeatssale.com
-DOMAIN-SUFFIX,drdrefnac.com
-DOMAIN-SUFFIX,drebeats-australia.com
-DOMAIN-SUFFIX,drebeats-france.com
-DOMAIN-SUFFIX,drebeats-monster.com
-DOMAIN-SUFFIX,drebeats-monsteraustralia.com
-DOMAIN-SUFFIX,drebeats-monsterusa.com
-DOMAIN-SUFFIX,drebeats-singapore.com
-DOMAIN-SUFFIX,drebeats-singapore.net
-DOMAIN-SUFFIX,drebeats-singaporecheap.com
-DOMAIN-SUFFIX,drebeats-singaporecheap.net
-DOMAIN-SUFFIX,drebeats-solo.com
-DOMAIN-SUFFIX,drebeats-studio.com
-DOMAIN-SUFFIX,drebeatsaustralia-cheap.com
-DOMAIN-SUFFIX,drebeatsaustralia-cheap.net
-DOMAIN-SUFFIX,drebeatsbuy.com
-DOMAIN-SUFFIX,drebeatsbydreoutlet.com
-DOMAIN-SUFFIX,drebeatscanada.com
-DOMAIN-SUFFIX,drebeatsdeutschland.net
-DOMAIN-SUFFIX,drebeatsforsaleus.com
-DOMAIN-SUFFIX,drebeatsheadphones-nz.com
-DOMAIN-SUFFIX,drebeatshome.com
-DOMAIN-SUFFIX,drebeatsoutletstore.com
-DOMAIN-SUFFIX,drebeatsoldes.com
-DOMAIN-SUFFIX,drebeatspill.com
-DOMAIN-SUFFIX,drebeatssite.com
-DOMAIN-SUFFIX,drebeatssolocybermondaysale.com
-DOMAIN-SUFFIX,drebeatsstudio2013.com
-DOMAIN-SUFFIX,drebeatstudio.com
-DOMAIN-SUFFIX,drebyby.com
-DOMAIN-SUFFIX,dremonsterbeatsoutlets.com
-DOMAIN-SUFFIX,dreprobeats.com
-DOMAIN-SUFFIX,dreprofy.com
-DOMAIN-SUFFIX,esbeatsbydrebuy.com
-DOMAIN-SUFFIX,findmybeats.com
-DOMAIN-SUFFIX,fr-beatsbydrestore.com
-DOMAIN-SUFFIX,francecasquebeatssolde.com
-DOMAIN-SUFFIX,frcasquesbeats.com
-DOMAIN-SUFFIX,gamebeforethegame.com
-DOMAIN-SUFFIX,getdrebeatssale.com
-DOMAIN-SUFFIX,gobeatsye.com
-DOMAIN-SUFFIX,gobuyonlinestore.net
-DOMAIN-SUFFIX,headphones-dre.com
-DOMAIN-SUFFIX,headphones-outlet-online.com
-DOMAIN-SUFFIX,headphonesbeatsaudio.com
-DOMAIN-SUFFIX,headphonesbeatsbydre.com
-DOMAIN-SUFFIX,headphoneses.com
-DOMAIN-SUFFIX,headphonesretailer.com
-DOMAIN-SUFFIX,hellokittybeats.com
-DOMAIN-SUFFIX,highbolt.net
-DOMAIN-SUFFIX,highdefinitionbeatsbydre.com
-DOMAIN-SUFFIX,hotbeatsonsale.com
-DOMAIN-SUFFIX,hotmonsterbeats.com
-DOMAIN-SUFFIX,ibeats-uk.com
-DOMAIN-SUFFIX,ibeatsbydre.cc
-DOMAIN-SUFFIX,ibeatsbydre.com
-DOMAIN-SUFFIX,imonsterbeats.com
-DOMAIN-SUFFIX,ioffergift.com
-DOMAIN-SUFFIX,italiabeatsbydrdre.com
-DOMAIN-SUFFIX,jkbeats.com
-DOMAIN-SUFFIX,kobbeatssbydredk.com
-DOMAIN-SUFFIX,lovebeatsdr.com
-DOMAIN-SUFFIX,lovemarca.com
-DOMAIN-SUFFIX,mairbeats.com
-DOMAIN-SUFFIX,mbeats-tech.com
-DOMAIN-SUFFIX,mmonsterheadphones.net
-DOMAIN-SUFFIX,monbeats2013.com
-DOMAIN-SUFFIX,monster-beats-by-dr-dre.com
-DOMAIN-SUFFIX,monster-beats-headphones.com
-DOMAIN-SUFFIX,monsterbeats-cheap.com
-DOMAIN-SUFFIX,monsterbeats-headphone.com
-DOMAIN-SUFFIX,monsterbeats-onsale.com
-DOMAIN-SUFFIX,monsterbeats-solo.com
-DOMAIN-SUFFIX,monsterbeats-solo.net
-DOMAIN-SUFFIX,monsterbeats365buy.com
-DOMAIN-SUFFIX,monsterbeats8beatsbydre.com
-DOMAIN-SUFFIX,monsterbeatsale.com
-DOMAIN-SUFFIX,monsterbeatsalestore.com
-DOMAIN-SUFFIX,monsterbeatssalg.com
-DOMAIN-SUFFIX,monsterbeatsau.com
-DOMAIN-SUFFIX,monsterbeatsbydrdre-nz.com
-DOMAIN-SUFFIX,monsterbeatsbydrdre-usa.com
-DOMAIN-SUFFIX,monsterbeatsbydrdrecanada.com
-DOMAIN-SUFFIX,monsterbeatsbydrdrestudio.com
-DOMAIN-SUFFIX,monsterbeatsbydre-nz.com
-DOMAIN-SUFFIX,monsterbeatsbydre-usa.com
-DOMAIN-SUFFIX,monsterbeatsbydre2015.com
-DOMAIN-SUFFIX,monsterbeatsbydreaustraliacheap.com
-DOMAIN-SUFFIX,monsterbeatsbydrebilligde.com
-DOMAIN-SUFFIX,monsterbeatsbydrefactory.com
-DOMAIN-SUFFIX,monsterbeatsbydrenew.com
-DOMAIN-SUFFIX,monsterbeatsbydres.com
-DOMAIN-SUFFIX,monsterbeatsbydreshop.com
-DOMAIN-SUFFIX,monsterbeatscasques.com
-DOMAIN-SUFFIX,monsterbeatscommunity.com
-DOMAIN-SUFFIX,monsterbeatsdrdrecheap.com
-DOMAIN-SUFFIX,monsterbeatsfactory.net
-DOMAIN-SUFFIX,monsterbeatsfinland.com
-DOMAIN-SUFFIX,monsterbeatsforsale.com
-DOMAIN-SUFFIX,monsterbeatsheadphone.com
-DOMAIN-SUFFIX,monsterbeatsheadphones.net
-DOMAIN-SUFFIX,monsterbeatshere.com
-DOMAIN-SUFFIX,monsterbeatsitaly.com
-DOMAIN-SUFFIX,monsterbeatsmall.com
-DOMAIN-SUFFIX,monsterbeatsnegozi.net
-DOMAIN-SUFFIX,monsterbeatsok.com
-DOMAIN-SUFFIX,monsterbeatsonlinestoreuk.com
-DOMAIN-SUFFIX,monsterbeatsoutlet.us
-DOMAIN-SUFFIX,monsterbeatspascher.net
-DOMAIN-SUFFIX,monsterbeatsru.com
-DOMAIN-SUFFIX,monsterbeatssales.com
-DOMAIN-SUFFIX,monsterbeatsshops.net
-DOMAIN-SUFFIX,monsterbeatsstore.com
-DOMAIN-SUFFIX,monsterbeatssydneyaustralia.com
-DOMAIN-SUFFIX,monsterbeatstang.com
-DOMAIN-SUFFIX,monsterbeatstienda.com
-DOMAIN-SUFFIX,monsterbeatstudio.com
-DOMAIN-SUFFIX,monsterbydrebeat.com
-DOMAIN-SUFFIX,monstercasquebeatspascher.net
-DOMAIN-SUFFIX,monstercheapbeatss.com
-DOMAIN-SUFFIX,monsterdrebeats-canada.net
-DOMAIN-SUFFIX,monsterdrebeats-usa.com
-DOMAIN-SUFFIX,monsterdrebeats-usa.net
-DOMAIN-SUFFIX,monsterheadphone.net
-DOMAIN-SUFFIX,monstersbeatbydres.com
-DOMAIN-SUFFIX,monstersdebea.com
-DOMAIN-SUFFIX,monstershopcheapbeats.net
-DOMAIN-SUFFIX,ms4dre.com
-DOMAIN-SUFFIX,mybeatsbydrestudio.com
-DOMAIN-SUFFIX,mybeatsbydreuk.com
-DOMAIN-SUFFIX,mybeatscheapbydre.com
-DOMAIN-SUFFIX,myferrariheadphones.com
-DOMAIN-SUFFIX,namemybeats.com
-DOMAIN-SUFFIX,negozimonsterbeats.com
-DOMAIN-SUFFIX,negoziomonsterbeats.com
-DOMAIN-SUFFIX,newbeatsblackfriday.com
-DOMAIN-SUFFIX,newdrediscount.com
-DOMAIN-SUFFIX,newestbeatsbydre.com
-DOMAIN-SUFFIX,newmonst1erbeatsto1re.com
-DOMAIN-SUFFIX,newmonsterbeatsheadphones.com
-DOMAIN-SUFFIX,officialbeatsbydreshop.com
-DOMAIN-SUFFIX,officialbeatsbydrestore.com
-DOMAIN-SUFFIX,officialdrdre.com
-DOMAIN-SUFFIX,officialheadphone.com
-DOMAIN-SUFFIX,onbeatsbydresale.com
-DOMAIN-SUFFIX,onlinemonsterbeatsonsale.com
-DOMAIN-SUFFIX,onsalekey.com
-DOMAIN-SUFFIX,outletbeatsshop.com
-DOMAIN-SUFFIX,pascherbeatsmonster.com
-DOMAIN-SUFFIX,pillbeatsblackfridaysale.com
-DOMAIN-SUFFIX,powerbeats2wireless.com
-DOMAIN-SUFFIX,powerbeatsbydrdre.com
-DOMAIN-SUFFIX,powerbeatsbydre.com
-DOMAIN-SUFFIX,promonsterbeatsbydre.com
-DOMAIN-SUFFIX,prostudiobeatscybersale.com
-DOMAIN-SUFFIX,salebeatslasteststyle4you.com
-DOMAIN-SUFFIX,saleblackfridaydrebeats.com
-DOMAIN-SUFFIX,shop-headphones.net
-DOMAIN-SUFFIX,shopbeatsdre.com
-DOMAIN-SUFFIX,shopbydre.com
-DOMAIN-SUFFIX,shopcustomizedbeats.com
-DOMAIN-SUFFIX,shopdrebeats.com
-DOMAIN-SUFFIX,shopmonsterbeats.com
-DOMAIN-SUFFIX,solostudioksale.com
-DOMAIN-SUFFIX,straightouttasomewhere.com
-DOMAIN-SUFFIX,studiobeatsbydrdre.com
-DOMAIN-SUFFIX,sustainthesound.com
-DOMAIN-SUFFIX,sverigebeatsbydrdre.com
-DOMAIN-SUFFIX,szcheapmonsterheadphones.com
-DOMAIN-SUFFIX,the-monster-beats.com
-DOMAIN-SUFFIX,thebeatsbydre.com
-DOMAIN-SUFFIX,thebeatsbydre.net
-DOMAIN-SUFFIX,thebeatsheadphonesale.com
-DOMAIN-SUFFIX,topbeatsbydrdreoutlet.com
-DOMAIN-SUFFIX,topbeatsdealer.com
-DOMAIN-SUFFIX,topbeatsforsale.com
-DOMAIN-SUFFIX,ubnw.net
-DOMAIN-SUFFIX,usa-beatsbydreheadphonesonsale.net
-DOMAIN-SUFFIX,vip-beats.com
-DOMAIN-SUFFIX,vipbeatsbydre.com
-DOMAIN-SUFFIX,yourmonsterbeats.com
-DOMAIN,beatselectronicsllc.tt.omtrdc.net
-DOMAIN-SUFFIX,mask-api.icloud.com
-DOMAIN-SUFFIX,mask-h2.icloud.com
-DOMAIN-SUFFIX,mask.icloud.com
-DOMAIN-SUFFIX,apple-icloud.cn
-DOMAIN-SUFFIX,appleicloud.cn
-DOMAIN-SUFFIX,applemx-icloud.com
-DOMAIN-SUFFIX,icloud-apple.cn
-DOMAIN-SUFFIX,icloud-content.com
-DOMAIN-SUFFIX,icloud-content.com.cn
-DOMAIN-SUFFIX,icloud-isupport.com
-DOMAIN-SUFFIX,icloud-sandbox.com
-DOMAIN-SUFFIX,icloud.ch
-DOMAIN-SUFFIX,icloud.com
-DOMAIN-SUFFIX,icloud.com.cn
-DOMAIN-SUFFIX,icloud.de
-DOMAIN-SUFFIX,icloud.ee
-DOMAIN-SUFFIX,icloud.fi
-DOMAIN-SUFFIX,icloud.fr
-DOMAIN-SUFFIX,icloud.hu
-DOMAIN-SUFFIX,icloud.ie
-DOMAIN-SUFFIX,icloud.is
-DOMAIN-SUFFIX,icloud.jp
-DOMAIN-SUFFIX,icloud.lv
-DOMAIN-SUFFIX,icloud.net.cn
-DOMAIN-SUFFIX,icloud.om
-DOMAIN-SUFFIX,icloud.org
-DOMAIN-SUFFIX,icloud.pt
-DOMAIN-SUFFIX,icloud.ro
-DOMAIN-SUFFIX,icloud.se
-DOMAIN-SUFFIX,icloud.si
-DOMAIN-SUFFIX,icloud.sk
-DOMAIN-SUFFIX,icloud.vn
-DOMAIN-SUFFIX,icloudads.net
-DOMAIN-SUFFIX,icloudapple.cn
-DOMAIN-SUFFIX,icloudbox.net
-DOMAIN-SUFFIX,icloudbrowser.net
-DOMAIN-SUFFIX,icloude.com
-DOMAIN-SUFFIX,icloudhome.com
-DOMAIN-SUFFIX,icloudmail.net
-DOMAIN-SUFFIX,icloudmusic.net
-DOMAIN-SUFFIX,icloudnet.net
-DOMAIN-SUFFIX,icloudpay.net
-DOMAIN-SUFFIX,icloudo.com
-DOMAIN-SUFFIX,icloudo.de
-DOMAIN-SUFFIX,icloudo.net
-DOMAIN-SUFFIX,icloudos.de
-DOMAIN-SUFFIX,icloudos.net
-DOMAIN-SUFFIX,icloudsecure.net
-DOMAIN-SUFFIX,icloudsetup.com
-DOMAIN-SUFFIX,ios-icloud.com
-DOMAIN-SUFFIX,me.com
-DOMAIN-SUFFIX,myicloud.net
-DOMAIN-SUFFIX,mylcloud.net
-DOMAIN-SUFFIX,wwwicloud.com
-DOMAIN-SUFFIX,icloud.com.akadns.net
-DOMAIN-SUFFIX,icloud.com.edgekey.net
-DOMAIN-SUFFIX,12diasdepresentesdeitunes.com
-DOMAIN-SUFFIX,12diasderegalosdeitunes.cl
-DOMAIN-SUFFIX,12diasderegalosdeitunes.co
-DOMAIN-SUFFIX,12diasderegalosdeitunes.co.cr
-DOMAIN-SUFFIX,12diasderegalosdeitunes.co.ni
-DOMAIN-SUFFIX,12diasderegalosdeitunes.co.ve
-DOMAIN-SUFFIX,12diasderegalosdeitunes.com
-DOMAIN-SUFFIX,12diasderegalosdeitunes.com.co
-DOMAIN-SUFFIX,12diasderegalosdeitunes.com.hn
-DOMAIN-SUFFIX,12diasderegalosdeitunes.com.ni
-DOMAIN-SUFFIX,12diasderegalosdeitunes.com.ve
-DOMAIN-SUFFIX,12diasderegalosdeitunes.cr
-DOMAIN-SUFFIX,12diasderegalosdeitunes.gt
-DOMAIN-SUFFIX,12diasderegalosdeitunes.hn
-DOMAIN-SUFFIX,12diasderegalosdeitunes.pe
-DOMAIN-SUFFIX,12joursdecadeauxdeitunes.com
-DOMAIN-SUFFIX,apple-itunes.cn
-DOMAIN-SUFFIX,itun.es
-DOMAIN-SUFFIX,itunbes.com
-DOMAIN-SUFFIX,ituneas.com
-DOMAIN-SUFFIX,itunes-apple.cn
-DOMAIN-SUFFIX,itunes-radio.net
-DOMAIN-SUFFIX,itunes.ca
-DOMAIN-SUFFIX,itunes.co
-DOMAIN-SUFFIX,itunes.co.th
-DOMAIN-SUFFIX,itunes.com
-DOMAIN-SUFFIX,itunes.hk
-DOMAIN-SUFFIX,itunes.mx
-DOMAIN-SUFFIX,itunes.org
-DOMAIN-SUFFIX,itunes.rio
-DOMAIN-SUFFIX,itunes.us
-DOMAIN-SUFFIX,itunes12days.com
-DOMAIN-SUFFIX,itunesapple.cn
-DOMAIN-SUFFIX,itunesessentials.com
-DOMAIN-SUFFIX,itunesfestivals.com
-DOMAIN-SUFFIX,itunesiradio.com
-DOMAIN-SUFFIX,ituneslatino.com
-DOMAIN-SUFFIX,ituneslogin.net
-DOMAIN-SUFFIX,itunesmatch.com
-DOMAIN-SUFFIX,itunesparty.com
-DOMAIN-SUFFIX,itunesradio.cn
-DOMAIN-SUFFIX,itunesradio.com
-DOMAIN-SUFFIX,itunesradio.com.cn
-DOMAIN-SUFFIX,itunesradio.rio
-DOMAIN-SUFFIX,itunesradio.tv
-DOMAIN-SUFFIX,itunesradio.tw
-DOMAIN-SUFFIX,itunesstore.co
-DOMAIN-SUFFIX,itunesu.com
-DOMAIN-SUFFIX,itunesu.net
-DOMAIN-SUFFIX,iutunes.com
-DOMAIN-SUFFIX,wwwitunes.com
-DOMAIN-SUFFIX,itunes-apple.com.akadns.net
-DOMAIN-SUFFIX,itunes.apple.com
-DOMAIN,amp-api-edge-lb-cn.itunes-apple.com.akadns.net
-DOMAIN,amp-api-edge-lb.itunes-apple.com.akadns.net
-DOMAIN,aod-ssl.itunes.apple.com
-DOMAIN,aod.itunes.apple.com
-DOMAIN,apptrailers.itunes.apple.com
-DOMAIN,bag.itunes.apple.com
-DOMAIN,bookkeeper.itunes.apple.com
-DOMAIN,client-api.itunes.apple.com
-DOMAIN,cma.itunes.apple.com
-DOMAIN,downloaddispatch.itunes.apple.com
-DOMAIN,entitlements-edge.itunes.apple.com
-DOMAIN,fpinit.itunes.apple.com
-DOMAIN,inappcheck-cn.itunes-apple.com.akadns.net
-DOMAIN,inappcheck-lb.itunes-apple.com.akadns.net
-DOMAIN,inappcheck.itunes.apple.com
-DOMAIN,init.itunes.apple.com
-DOMAIN,iosapps.itunes.apple.com
-DOMAIN,misc-assets.itunes.apple.com
-DOMAIN,musicstatus.itunes.apple.com
-DOMAIN,mvod.itunes.apple.com
-DOMAIN,myapp.itunes.apple.com
-DOMAIN,mzstorekit.itunes.apple.com
-DOMAIN,osxapps.itunes.apple.com
-DOMAIN,pd-nk.itunes.apple.com
-DOMAIN,pd.itunes.apple.com
-DOMAIN,play.itunes.apple.com
-DOMAIN,podcasts.itunes.apple.com
-DOMAIN,radio.itunes.apple.com
-DOMAIN,sandbox.itunes.apple.com
-DOMAIN,se-edge.itunes.apple.com
-DOMAIN,se2.itunes.apple.com
-DOMAIN,search.itunes.apple.com
-DOMAIN,sf-api-token-service.itunes.apple.com
-DOMAIN,sp.itunes.apple.com
-DOMAIN,streamingaudio.itunes.apple.com
-DOMAIN,su.itunes.apple.com
-DOMAIN,sync.itunes.apple.com
-DOMAIN,tf-feedback.itunes.apple.com
-DOMAIN,universal-activity-service.itunes.apple.com
-DOMAIN,upp.itunes.apple.com
-DOMAIN,bag-cdn.itunes-apple.com.akadns.net
-DOMAIN,iosapps.itunes.g.aaplimg.com
-DOMAIN,is-ssl.mzstatic.com-cn-lb.itunes-apple.com.akadns.net
-DOMAIN,itunesconnect.apple.com
-DOMAIN,osxapps.itunes.g.aaplimg.com
 DOMAIN-SUFFIX,apple
 DOMAIN-SUFFIX,apple.ae
 DOMAIN-SUFFIX,apple.at
@@ -4885,6 +4491,850 @@ IP-CIDR,192.35.50.0/24
 IP-CIDR,198.183.17.0/24
 IP-CIDR,205.180.175.0/24
 DOMAIN-SUFFIX,organicfruitapps.com
+# <<< upstream <<<
+
+# app: icloud
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,mask-api.icloud.com
+DOMAIN-SUFFIX,mask-h2.icloud.com
+DOMAIN-SUFFIX,mask.icloud.com
+DOMAIN-SUFFIX,apple-icloud.cn
+DOMAIN-SUFFIX,appleicloud.cn
+DOMAIN-SUFFIX,applemx-icloud.com
+DOMAIN-SUFFIX,icloud-apple.cn
+DOMAIN-SUFFIX,icloud-content.com
+DOMAIN-SUFFIX,icloud-content.com.cn
+DOMAIN-SUFFIX,icloud-isupport.com
+DOMAIN-SUFFIX,icloud-sandbox.com
+DOMAIN-SUFFIX,icloud.ch
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,icloud.de
+DOMAIN-SUFFIX,icloud.ee
+DOMAIN-SUFFIX,icloud.fi
+DOMAIN-SUFFIX,icloud.fr
+DOMAIN-SUFFIX,icloud.hu
+DOMAIN-SUFFIX,icloud.ie
+DOMAIN-SUFFIX,icloud.is
+DOMAIN-SUFFIX,icloud.jp
+DOMAIN-SUFFIX,icloud.lv
+DOMAIN-SUFFIX,icloud.net.cn
+DOMAIN-SUFFIX,icloud.om
+DOMAIN-SUFFIX,icloud.org
+DOMAIN-SUFFIX,icloud.pt
+DOMAIN-SUFFIX,icloud.ro
+DOMAIN-SUFFIX,icloud.se
+DOMAIN-SUFFIX,icloud.si
+DOMAIN-SUFFIX,icloud.sk
+DOMAIN-SUFFIX,icloud.vn
+DOMAIN-SUFFIX,icloudads.net
+DOMAIN-SUFFIX,icloudapple.cn
+DOMAIN-SUFFIX,icloudbox.net
+DOMAIN-SUFFIX,icloudbrowser.net
+DOMAIN-SUFFIX,icloude.com
+DOMAIN-SUFFIX,icloudhome.com
+DOMAIN-SUFFIX,icloudmail.net
+DOMAIN-SUFFIX,icloudmusic.net
+DOMAIN-SUFFIX,icloudnet.net
+DOMAIN-SUFFIX,icloudpay.net
+DOMAIN-SUFFIX,icloudo.com
+DOMAIN-SUFFIX,icloudo.de
+DOMAIN-SUFFIX,icloudo.net
+DOMAIN-SUFFIX,icloudos.de
+DOMAIN-SUFFIX,icloudos.net
+DOMAIN-SUFFIX,icloudsecure.net
+DOMAIN-SUFFIX,icloudsetup.com
+DOMAIN-SUFFIX,ios-icloud.com
+DOMAIN-SUFFIX,me.com
+DOMAIN-SUFFIX,myicloud.net
+DOMAIN-SUFFIX,mylcloud.net
+DOMAIN-SUFFIX,wwwicloud.com
+DOMAIN-SUFFIX,icloud.com.akadns.net
+DOMAIN-SUFFIX,icloud.com.edgekey.net
+# <<< upstream <<<
+
+# app: itunes
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,12diasdepresentesdeitunes.com
+DOMAIN-SUFFIX,12diasderegalosdeitunes.cl
+DOMAIN-SUFFIX,12diasderegalosdeitunes.co
+DOMAIN-SUFFIX,12diasderegalosdeitunes.co.cr
+DOMAIN-SUFFIX,12diasderegalosdeitunes.co.ni
+DOMAIN-SUFFIX,12diasderegalosdeitunes.co.ve
+DOMAIN-SUFFIX,12diasderegalosdeitunes.com
+DOMAIN-SUFFIX,12diasderegalosdeitunes.com.co
+DOMAIN-SUFFIX,12diasderegalosdeitunes.com.hn
+DOMAIN-SUFFIX,12diasderegalosdeitunes.com.ni
+DOMAIN-SUFFIX,12diasderegalosdeitunes.com.ve
+DOMAIN-SUFFIX,12diasderegalosdeitunes.cr
+DOMAIN-SUFFIX,12diasderegalosdeitunes.gt
+DOMAIN-SUFFIX,12diasderegalosdeitunes.hn
+DOMAIN-SUFFIX,12diasderegalosdeitunes.pe
+DOMAIN-SUFFIX,12joursdecadeauxdeitunes.com
+DOMAIN-SUFFIX,apple-itunes.cn
+DOMAIN-SUFFIX,itun.es
+DOMAIN-SUFFIX,itunbes.com
+DOMAIN-SUFFIX,ituneas.com
+DOMAIN-SUFFIX,itunes-apple.cn
+DOMAIN-SUFFIX,itunes-radio.net
+DOMAIN-SUFFIX,itunes.ca
+DOMAIN-SUFFIX,itunes.co
+DOMAIN-SUFFIX,itunes.co.th
+DOMAIN-SUFFIX,itunes.com
+DOMAIN-SUFFIX,itunes.hk
+DOMAIN-SUFFIX,itunes.mx
+DOMAIN-SUFFIX,itunes.org
+DOMAIN-SUFFIX,itunes.rio
+DOMAIN-SUFFIX,itunes.us
+DOMAIN-SUFFIX,itunes12days.com
+DOMAIN-SUFFIX,itunesapple.cn
+DOMAIN-SUFFIX,itunesessentials.com
+DOMAIN-SUFFIX,itunesfestivals.com
+DOMAIN-SUFFIX,itunesiradio.com
+DOMAIN-SUFFIX,ituneslatino.com
+DOMAIN-SUFFIX,ituneslogin.net
+DOMAIN-SUFFIX,itunesmatch.com
+DOMAIN-SUFFIX,itunesparty.com
+DOMAIN-SUFFIX,itunesradio.cn
+DOMAIN-SUFFIX,itunesradio.com
+DOMAIN-SUFFIX,itunesradio.com.cn
+DOMAIN-SUFFIX,itunesradio.rio
+DOMAIN-SUFFIX,itunesradio.tv
+DOMAIN-SUFFIX,itunesradio.tw
+DOMAIN-SUFFIX,itunesstore.co
+DOMAIN-SUFFIX,itunesu.com
+DOMAIN-SUFFIX,itunesu.net
+DOMAIN-SUFFIX,iutunes.com
+DOMAIN-SUFFIX,wwwitunes.com
+DOMAIN-SUFFIX,itunes-apple.com.akadns.net
+DOMAIN-SUFFIX,itunes.apple.com
+DOMAIN,amp-api-edge-lb-cn.itunes-apple.com.akadns.net
+DOMAIN,amp-api-edge-lb.itunes-apple.com.akadns.net
+DOMAIN,aod-ssl.itunes.apple.com
+DOMAIN,aod.itunes.apple.com
+DOMAIN,apptrailers.itunes.apple.com
+DOMAIN,bag.itunes.apple.com
+DOMAIN,bookkeeper.itunes.apple.com
+DOMAIN,client-api.itunes.apple.com
+DOMAIN,cma.itunes.apple.com
+DOMAIN,downloaddispatch.itunes.apple.com
+DOMAIN,entitlements-edge.itunes.apple.com
+DOMAIN,fpinit.itunes.apple.com
+DOMAIN,inappcheck-cn.itunes-apple.com.akadns.net
+DOMAIN,inappcheck-lb.itunes-apple.com.akadns.net
+DOMAIN,inappcheck.itunes.apple.com
+DOMAIN,init.itunes.apple.com
+DOMAIN,iosapps.itunes.apple.com
+DOMAIN,misc-assets.itunes.apple.com
+DOMAIN,musicstatus.itunes.apple.com
+DOMAIN,mvod.itunes.apple.com
+DOMAIN,myapp.itunes.apple.com
+DOMAIN,mzstorekit.itunes.apple.com
+DOMAIN,osxapps.itunes.apple.com
+DOMAIN,pd-nk.itunes.apple.com
+DOMAIN,pd.itunes.apple.com
+DOMAIN,play.itunes.apple.com
+DOMAIN,podcasts.itunes.apple.com
+DOMAIN,radio.itunes.apple.com
+DOMAIN,sandbox.itunes.apple.com
+DOMAIN,se-edge.itunes.apple.com
+DOMAIN,se2.itunes.apple.com
+DOMAIN,search.itunes.apple.com
+DOMAIN,sf-api-token-service.itunes.apple.com
+DOMAIN,sp.itunes.apple.com
+DOMAIN,streamingaudio.itunes.apple.com
+DOMAIN,su.itunes.apple.com
+DOMAIN,sync.itunes.apple.com
+DOMAIN,tf-feedback.itunes.apple.com
+DOMAIN,universal-activity-service.itunes.apple.com
+DOMAIN,upp.itunes.apple.com
+DOMAIN,bag-cdn.itunes-apple.com.akadns.net
+DOMAIN,iosapps.itunes.g.aaplimg.com
+DOMAIN,is-ssl.mzstatic.com-cn-lb.itunes-apple.com.akadns.net
+DOMAIN,itunesconnect.apple.com
+DOMAIN,osxapps.itunes.g.aaplimg.com
+# <<< upstream <<<
+
+# app: apple-music
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,applemusic.berlin
+DOMAIN-SUFFIX,applemusic.co
+DOMAIN-SUFFIX,applemusic.com
+DOMAIN-SUFFIX,applemusic.com.au
+DOMAIN-SUFFIX,applemusic.hamburg
+DOMAIN-SUFFIX,applemusic.wang
+DOMAIN-SUFFIX,applemusicconnect.com
+DOMAIN-SUFFIX,applemusicfestival.com
+DOMAIN-SUFFIX,musickit.net
+DOMAIN-SUFFIX,wwwapplemusic.com
+DOMAIN-SUFFIX,music.apple.com
+DOMAIN,amp-api-edge.media.apple.com
+DOMAIN,amp-api-edge.music.apple.com
+DOMAIN,amp-api.music.apple.com
+DOMAIN,js-cdn.music.apple.com
+DOMAIN,musicstatus.music.apple.com
+DOMAIN,play.music.apple.com
+DOMAIN,speedysub.music.apple.com
+# <<< upstream <<<
+
+# app: apple-tvplus
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN,apple-tv-plus-press.apple.com
+DOMAIN,hls-amt.itunes.apple.com
+DOMAIN,hls.itunes.apple.com
+DOMAIN,np-edge.itunes.apple.com
+DOMAIN,play-edge.itunes.apple.com
+DOMAIN,tv.applemusic.com
+DOMAIN,uts-api.itunes.apple.com
+DOMAIN-SUFFIX,tv.apple.com
+# <<< upstream <<<
+
+# app: apple-podcasts
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,applepodcasts.com
+DOMAIN-SUFFIX,podcasts.apple.com
+DOMAIN,amp-api.podcasts.apple.com
+# <<< upstream <<<
+
+# app: apple-update
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,appldnld.apple.com
+DOMAIN-SUFFIX,configuration.apple.com
+DOMAIN-SUFFIX,fcs-keys-pub-prod.cdn-apple.com
+DOMAIN-SUFFIX,gdmf-ados.apple.com
+DOMAIN-SUFFIX,gdmf.apple.com
+DOMAIN-SUFFIX,gg.apple.com
+DOMAIN-SUFFIX,gs.apple.com
+DOMAIN-SUFFIX,gsra.apple.com
+DOMAIN-SUFFIX,ig.apple.com
+DOMAIN-SUFFIX,mesu.apple.com
+DOMAIN-SUFFIX,oscdn.apple.com
+DOMAIN-SUFFIX,osrecovery.apple.com
+DOMAIN-SUFFIX,skl.apple.com
+DOMAIN-SUFFIX,swcdn.apple.com
+DOMAIN-SUFFIX,swdist.apple.com
+DOMAIN-SUFFIX,swdownload.apple.com
+DOMAIN-SUFFIX,swscan.apple.com
+DOMAIN-SUFFIX,updates-http.cdn-apple.com
+DOMAIN-SUFFIX,updates.cdn-apple.com
+DOMAIN-SUFFIX,wkms-public.apple.com
+DOMAIN-SUFFIX,xp.apple.com
+# <<< upstream <<<
+
+# app: apple-news
+DOMAIN-SUFFIX,news.apple.com
+DOMAIN-SUFFIX,news-edge.apple.com
+
+# app: beats
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,100beatscheap.com
+DOMAIN-SUFFIX,1monsterbeatsbydreus.com
+DOMAIN-SUFFIX,2013beatsbydrdreonline.com
+DOMAIN-SUFFIX,2013beatsbydrdreshop.com
+DOMAIN-SUFFIX,2013beatsbydreshop.com
+DOMAIN-SUFFIX,2013beatshdcybermonday.com
+DOMAIN-SUFFIX,2013cheapestbeats.com
+DOMAIN-SUFFIX,2013newbeatsworld.com
+DOMAIN-SUFFIX,2013pascherbeatsbydre.com
+DOMAIN-SUFFIX,2014cheapbeatsbydre.com
+DOMAIN-SUFFIX,2beatsdre.com
+DOMAIN-SUFFIX,2buybeatsbydre.com
+DOMAIN-SUFFIX,2drdrebeats.com
+DOMAIN-SUFFIX,4beatsbydre.com
+DOMAIN-SUFFIX,5beatsbydre.com
+DOMAIN-SUFFIX,aaagradeheadphones.com
+DOMAIN-SUFFIX,abcheadphones.com
+DOMAIN-SUFFIX,abeatsbydrdre.com
+DOMAIN-SUFFIX,albeats.com
+DOMAIN-SUFFIX,aucheapbeats.com
+DOMAIN-SUFFIX,audiobeatsau.com
+DOMAIN-SUFFIX,audiobeatsbydre.com
+DOMAIN-SUFFIX,audiomonsterbeatsonline.com
+DOMAIN-SUFFIX,auricularemonsterbeats.com
+DOMAIN-SUFFIX,auricularesbeatsbaratosshop.com
+DOMAIN-SUFFIX,auricularesbeatsmarkt.com
+DOMAIN-SUFFIX,ausbeatsbydrdre.com
+DOMAIN-SUFFIX,beatbd.com
+DOMAIN-SUFFIX,beatbydre2013.com
+DOMAIN-SUFFIX,beatbydremonster.com
+DOMAIN-SUFFIX,beatbydreheadphonesonsale.com
+DOMAIN-SUFFIX,beatbydrekopen.com
+DOMAIN-SUFFIX,beatbydreuk2014.com
+DOMAIN-SUFFIX,beatdrdres.com
+DOMAIN-SUFFIX,beatfactoryoutlets.com
+DOMAIN-SUFFIX,beatmonstersaustralia.net
+DOMAIN-SUFFIX,beats-by-dre-australia.com
+DOMAIN-SUFFIX,beats-bydrdre.net
+DOMAIN-SUFFIX,beats-bydre-mall.com
+DOMAIN-SUFFIX,beats-bydrecheapsale.com
+DOMAIN-SUFFIX,beats-bydreoutletonline.com
+DOMAIN-SUFFIX,beats-bydreoutletsale.com
+DOMAIN-SUFFIX,beats-bydreoutletsale.net
+DOMAIN-SUFFIX,beats-bydreoutletssale.net
+DOMAIN-SUFFIX,beats-bydrestore.com
+DOMAIN-SUFFIX,beats-bydreuk.com
+DOMAIN-SUFFIX,beats-deal.com
+DOMAIN-SUFFIX,beats-dre-us.com
+DOMAIN-SUFFIX,beats-headphones-buy-cheap.com
+DOMAIN-SUFFIX,beats-headphones.us
+DOMAIN-SUFFIX,beats-sale.com
+DOMAIN-SUFFIX,beats-seller.com
+DOMAIN-SUFFIX,beats-soaho.com
+DOMAIN-SUFFIX,beats1.cc
+DOMAIN-SUFFIX,beats1.cn
+DOMAIN-SUFFIX,beats1.tv
+DOMAIN-SUFFIX,beats1.com.cn
+DOMAIN-SUFFIX,beats123.com
+DOMAIN-SUFFIX,beats2.com.cn
+DOMAIN-SUFFIX,beats4.cn
+DOMAIN-SUFFIX,beats4.net
+DOMAIN-SUFFIX,beats4outlets.com
+DOMAIN-SUFFIX,beats4salecheap.com
+DOMAIN-SUFFIX,beatsallsale.com
+DOMAIN-SUFFIX,beatsaudifonos.com
+DOMAIN-SUFFIX,beatsaudiobydre.com
+DOMAIN-SUFFIX,beatsaudiobydre.net
+DOMAIN-SUFFIX,beatsaudios.net
+DOMAIN-SUFFIX,beatsbeatsmonster.com
+DOMAIN-SUFFIX,beatsbestdeals.com
+DOMAIN-SUFFIX,beatsblackfridaydeals.net
+DOMAIN-SUFFIX,beatsblackfridayretails.com
+DOMAIN-SUFFIX,beatsboxingdayuksale.com
+DOMAIN-SUFFIX,beatsbydrdre-headphones.com
+DOMAIN-SUFFIX,beatsbydrdre-officials5.com
+DOMAIN-SUFFIX,beatsbydrdre-online.com
+DOMAIN-SUFFIX,beatsbydrdre-onsale.com
+DOMAIN-SUFFIX,beatsbydrdre-store.com
+DOMAIN-SUFFIX,beatsbydrdre-store.us
+DOMAIN-SUFFIX,beatsbydrdre4sale.com
+DOMAIN-SUFFIX,beatsbydrdrebiz.com
+DOMAIN-SUFFIX,beatsbydrdrecustom.com
+DOMAIN-SUFFIX,beatsbydrdredanmark.com
+DOMAIN-SUFFIX,beatsbydrdremall.com
+DOMAIN-SUFFIX,beatsbydrdreoutlet.com
+DOMAIN-SUFFIX,beatsbydrdres.com
+DOMAIN-SUFFIX,beatsbydrdresale.net
+DOMAIN-SUFFIX,beatsbydrdrestore.com
+DOMAIN-SUFFIX,beatsbydrdreus.com
+DOMAIN-SUFFIX,beatsbydre-beatsheadphone.com
+DOMAIN-SUFFIX,beatsbydre-chen.com
+DOMAIN-SUFFIX,beatsbydre-club.com
+DOMAIN-SUFFIX,beatsbydre-headphones.com
+DOMAIN-SUFFIX,beatsbydre-headphonesshop.com
+DOMAIN-SUFFIX,beatsbydre-mall.com
+DOMAIN-SUFFIX,beatsbydre-outlet.com
+DOMAIN-SUFFIX,beatsbydre-outletsale.net
+DOMAIN-SUFFIX,beatsbydre-outletstore.com
+DOMAIN-SUFFIX,beatsbydre-sell.com
+DOMAIN-SUFFIX,beatsbydre-store.com
+DOMAIN-SUFFIX,beatsbydre-studio.com
+DOMAIN-SUFFIX,beatsbydre-us.com
+DOMAIN-SUFFIX,beatsbydre.com
+DOMAIN-SUFFIX,beatsbydre.com.cn
+DOMAIN-SUFFIX,beatsbydre.jp
+DOMAIN-SUFFIX,beatsbydre2081.com
+DOMAIN-SUFFIX,beatsbydre411.com
+DOMAIN-SUFFIX,beatsbydre4usales.com
+DOMAIN-SUFFIX,beatsbydreauofficial.com
+DOMAIN-SUFFIX,beatsbydreausale.net
+DOMAIN-SUFFIX,beatsbydreaustralia-sale.com
+DOMAIN-SUFFIX,beatsbydreaustraliaonline.com
+DOMAIN-SUFFIX,beatsbydreaustraliaonlines.com
+DOMAIN-SUFFIX,beatsbydreaustraliasales.com
+DOMAIN-SUFFIX,beatsbydrebeatsby.com
+DOMAIN-SUFFIX,beatsbydreblackfriday2013.com
+DOMAIN-SUFFIX,beatsbydreblackfridaypro.com
+DOMAIN-SUFFIX,beatsbydreboxingdayca.com
+DOMAIN-SUFFIX,beatsbydrecasquesfr.com
+DOMAIN-SUFFIX,beatsbydrecheap-outletstore.com
+DOMAIN-SUFFIX,beatsbydrecheaper.com
+DOMAIN-SUFFIX,beatsbydrecheaponlinesales.com
+DOMAIN-SUFFIX,beatsbydrecolors.com
+DOMAIN-SUFFIX,beatsbydrecustomwireless.com
+DOMAIN-SUFFIX,beatsbydrecybermondaydeals2013.com
+DOMAIN-SUFFIX,beatsbydrecybermondaydeals2013.net
+DOMAIN-SUFFIX,beatsbydredanmarks.com
+DOMAIN-SUFFIX,beatsbydredealsblackfriday.com
+DOMAIN-SUFFIX,beatsbydredealscybermonday.com
+DOMAIN-SUFFIX,beatsbydrediscount.com
+DOMAIN-SUFFIX,beatsbydrediscountonline.net
+DOMAIN-SUFFIX,beatsbydredr.com
+DOMAIN-SUFFIX,beatsbydreexecutivesale.com
+DOMAIN-SUFFIX,beatsbydreformall2013-nl.com
+DOMAIN-SUFFIX,beatsbydreforsalesonline.com
+DOMAIN-SUFFIX,beatsbydreforshop2013-nl.com
+DOMAIN-SUFFIX,beatsbydreforstore.com
+DOMAIN-SUFFIX,beatsbydreforyououtlet.com
+DOMAIN-SUFFIX,beatsbydrefr.com
+DOMAIN-SUFFIX,beatsbydrefrcasquepascher.com
+DOMAIN-SUFFIX,beatsbydrefriday.com
+DOMAIN-SUFFIX,beatsbydregot.com
+DOMAIN-SUFFIX,beatsbydrehd.com
+DOMAIN-SUFFIX,beatsbydrehd.net
+DOMAIN-SUFFIX,beatsbydreheadphones-nz.com
+DOMAIN-SUFFIX,beatsbydreheadphonesolo.com
+DOMAIN-SUFFIX,beatsbydrehut.com
+DOMAIN-SUFFIX,beatsbydreinexpensive.com
+DOMAIN-SUFFIX,beatsbydreireland-sales.com
+DOMAIN-SUFFIX,beatsbydreirelandonlines.com
+DOMAIN-SUFFIX,beatsbydreirelandsale.com
+DOMAIN-SUFFIX,beatsbydreirelandsonline.com
+DOMAIN-SUFFIX,beatsbydremall2013.com
+DOMAIN-SUFFIX,beatsbydremonsteraustralia.com
+DOMAIN-SUFFIX,beatsbydrenls.com
+DOMAIN-SUFFIX,beatsbydrenorge1.net
+DOMAIN-SUFFIX,beatsbydreofficialdanmark.com
+DOMAIN-SUFFIX,beatsbydreoksale.com
+DOMAIN-SUFFIX,beatsbydreol.com
+DOMAIN-SUFFIX,beatsbydreonlie2013-nl.com
+DOMAIN-SUFFIX,beatsbydreonlines-ireland.com
+DOMAIN-SUFFIX,beatsbydreonlines-uk.com
+DOMAIN-SUFFIX,beatsbydreonlinesale-nz.com
+DOMAIN-SUFFIX,beatsbydreoordopjes.com
+DOMAIN-SUFFIX,beatsbydreoslo.com
+DOMAIN-SUFFIX,beatsbydreoutletsale.com
+DOMAIN-SUFFIX,beatsbydreoutletscheap.com
+DOMAIN-SUFFIX,beatsbydrerealstore.com
+DOMAIN-SUFFIX,beatsbydres-shop.com
+DOMAIN-SUFFIX,beatsbydresale-uk.com
+DOMAIN-SUFFIX,beatsbydresalemall2013.com
+DOMAIN-SUFFIX,beatsbydresales.us
+DOMAIN-SUFFIX,beatsbydresalesonline-australia.com
+DOMAIN-SUFFIX,beatsbydresaleonlines-nz.com
+DOMAIN-SUFFIX,beatsbydresdanmark.net
+DOMAIN-SUFFIX,beatsbydreshop-uk.com
+DOMAIN-SUFFIX,beatsbydreshops.net
+DOMAIN-SUFFIX,beatsbydresingapores.com
+DOMAIN-SUFFIX,beatsbydresingaporesale.com
+DOMAIN-SUFFIX,beatsbydrespeakers.com
+DOMAIN-SUFFIX,beatsbydresold.com
+DOMAIN-SUFFIX,beatsbydresolohdonline-canada.com
+DOMAIN-SUFFIX,beatsbydresonline-nz.com
+DOMAIN-SUFFIX,beatsbydrestorevip.com
+DOMAIN-SUFFIX,beatsbydressale.com
+DOMAIN-SUFFIX,beatsbydressolo.com
+DOMAIN-SUFFIX,beatsbydresstudio.com
+DOMAIN-SUFFIX,beatsbydrestudio-australia.com
+DOMAIN-SUFFIX,beatsbydrestudio.com
+DOMAIN-SUFFIX,beatsbydretoutlet.com
+DOMAIN-SUFFIX,beatsbydreuk.com
+DOMAIN-SUFFIX,beatsbydreuk.net
+DOMAIN-SUFFIX,beatsbydreus.com
+DOMAIN-SUFFIX,beatsbydrevipde.com
+DOMAIN-SUFFIX,beatsbydrew.com
+DOMAIN-SUFFIX,beatsbydrsmonsterinusa.com
+DOMAIN-SUFFIX,beatsbymusic.net
+DOMAIN-SUFFIX,beatsbysdrbre.com
+DOMAIN-SUFFIX,beatsbysdrdres.com
+DOMAIN-SUFFIX,beatscasque-france.com
+DOMAIN-SUFFIX,beatscheap-nz.com
+DOMAIN-SUFFIX,beatscheap-uk.com
+DOMAIN-SUFFIX,beatscheapforsale.com
+DOMAIN-SUFFIX,beatscollection2014.com
+DOMAIN-SUFFIX,beatscustomblackfriday.com
+DOMAIN-SUFFIX,beatsdanmark2013.com
+DOMAIN-SUFFIX,beatsdrdre-headphones.com
+DOMAIN-SUFFIX,beatsdrdre-it.com
+DOMAIN-SUFFIX,beatsdrdre-solo.com
+DOMAIN-SUFFIX,beatsdrdre2014.com
+DOMAIN-SUFFIX,beatsdrdrecuffie.net
+DOMAIN-SUFFIX,beatsdrdrekaufenschweiz.net
+DOMAIN-SUFFIX,beatsdrdreneon.com
+DOMAIN-SUFFIX,beatsdre-monster.com
+DOMAIN-SUFFIX,beatsdre.net
+DOMAIN-SUFFIX,beatsdre4cheap.com
+DOMAIN-SUFFIX,beatsdrecheap.com
+DOMAIN-SUFFIX,beatsdredreheadphones.com
+DOMAIN-SUFFIX,beatsdreforsale.com
+DOMAIN-SUFFIX,beatsdreinau.com
+DOMAIN-SUFFIX,beatsdremonster-uk.com
+DOMAIN-SUFFIX,beatsdrenewcolorful4usale.com
+DOMAIN-SUFFIX,beatsdreoutletsale.com
+DOMAIN-SUFFIX,beatsdresale2013.com
+DOMAIN-SUFFIX,beatsdresalestore.com
+DOMAIN-SUFFIX,beatsdresolo2013.com
+DOMAIN-SUFFIX,beatsdreus.com
+DOMAIN-SUFFIX,beatsearbudsheadphoness.com
+DOMAIN-SUFFIX,beatsfacstore.com
+DOMAIN-SUFFIX,beatsfactoroutlets.com
+DOMAIN-SUFFIX,beatsfactorycollection.com
+DOMAIN-SUFFIX,beatsfactoryoutles.com
+DOMAIN-SUFFIX,beatsforcheap-usa.com
+DOMAIN-SUFFIX,beatsforme.com
+DOMAIN-SUFFIX,beatsfranceofficiel.com
+DOMAIN-SUFFIX,beatselectronic.net
+DOMAIN-SUFFIX,beatselectronics.com
+DOMAIN-SUFFIX,beatsep.cn
+DOMAIN-SUFFIX,beatsep.com
+DOMAIN-SUFFIX,beatsep.net
+DOMAIN-SUFFIX,beatsheadphones-discount.com
+DOMAIN-SUFFIX,beatsheadphones1.com
+DOMAIN-SUFFIX,beatsheadphones2u.com
+DOMAIN-SUFFIX,beatsheadphonesale.com
+DOMAIN-SUFFIX,beatsheadphonesdealer.com
+DOMAIN-SUFFIX,beatsheadphonesforcheap.net
+DOMAIN-SUFFIX,beatsheadphonesonline.com
+DOMAIN-SUFFIX,beatsheadphoness.com
+DOMAIN-SUFFIX,beatsheadphonestudio.com
+DOMAIN-SUFFIX,beatsheadphonesusamall.com
+DOMAIN-SUFFIX,bestshoesale2014.net
+DOMAIN-SUFFIX,beatshopuk.com
+DOMAIN-SUFFIX,beatsincanada.com
+DOMAIN-SUFFIX,beatsinsingapore.com
+DOMAIN-SUFFIX,beatsireland.net
+DOMAIN-SUFFIX,beatsjoy.com
+DOMAIN-SUFFIX,beatsmonstersales.com
+DOMAIN-SUFFIX,beatsmusic.com
+DOMAIN-SUFFIX,beatsmusic.wang
+DOMAIN-SUFFIX,beatsneon.com
+DOMAIN-SUFFIX,beatsnzsale.com
+DOMAIN-SUFFIX,beatsodre.com
+DOMAIN-SUFFIX,beatsofdre-usa.com
+DOMAIN-SUFFIX,beatsonblackfriday2013.com
+DOMAIN-SUFFIX,beatsone.net
+DOMAIN-SUFFIX,beatsoutlet.net
+DOMAIN-SUFFIX,beatsoutletanytime.com
+DOMAIN-SUFFIX,beatsoutletonlines.com
+DOMAIN-SUFFIX,beatspascher-bydre.com
+DOMAIN-SUFFIX,beatspascher-fr.net
+DOMAIN-SUFFIX,beatspascher.net
+DOMAIN-SUFFIX,beatspaschers.net
+DOMAIN-SUFFIX,beatspillnewcolor.com
+DOMAIN-SUFFIX,beatspills.com
+DOMAIN-SUFFIX,beatspromonsterjp.com
+DOMAIN-SUFFIX,beatspromotions.com
+DOMAIN-SUFFIX,beatssales.com
+DOMAIN-SUFFIX,beatssaleus.com
+DOMAIN-SUFFIX,beatssaustraliabuy.com
+DOMAIN-SUFFIX,beatssbyaustralia.com
+DOMAIN-SUFFIX,beatssbydredanmark.com
+DOMAIN-SUFFIX,beatsshop-uk.com
+DOMAIN-SUFFIX,beatsshop-usa.com
+DOMAIN-SUFFIX,beatsshopstore.com
+DOMAIN-SUFFIX,beatssingapores.com
+DOMAIN-SUFFIX,beatssingaporeshop.com
+DOMAIN-SUFFIX,beatsstudiohodetelefoner.com
+DOMAIN-SUFFIX,beatsstudiosite.com
+DOMAIN-SUFFIX,beatstoreusa.com
+DOMAIN-SUFFIX,beatsua.com
+DOMAIN-SUFFIX,beatswholesale.us
+DOMAIN-SUFFIX,beatswirelesscheap.com
+DOMAIN-SUFFIX,beatswirelesscuffie.com
+DOMAIN-SUFFIX,bestbeats4u.com
+DOMAIN-SUFFIX,blackfridaydrebeatsnew.com
+DOMAIN-SUFFIX,blackfridaydrebeatsshop.com
+DOMAIN-SUFFIX,buybeatsbydre-uk.com
+DOMAIN-SUFFIX,buybeatsheadphonesbydre.com
+DOMAIN-SUFFIX,buycheapbeatsbus.com
+DOMAIN-SUFFIX,buycheapbeatsbydre.com
+DOMAIN-SUFFIX,buycheapbeatsbydreshop.com
+DOMAIN-SUFFIX,buycheapbeatsdreuk.com
+DOMAIN-SUFFIX,buydrdrebeatbox.com
+DOMAIN-SUFFIX,buyminibeatbox.com
+DOMAIN-SUFFIX,buyonlineheadphones.com
+DOMAIN-SUFFIX,bybeatsdre.com
+DOMAIN-SUFFIX,bydrebeats.com
+DOMAIN-SUFFIX,canada-beatsbydre.com
+DOMAIN-SUFFIX,casque-fr.com
+DOMAIN-SUFFIX,casquebeatsbydrdresolohd.com
+DOMAIN-SUFFIX,casquebeatsdocteurdre.com
+DOMAIN-SUFFIX,casquebeatsdre2013.com
+DOMAIN-SUFFIX,casquebeatsenligne.com
+DOMAIN-SUFFIX,casquebeatsfracheter.com
+DOMAIN-SUFFIX,casquebeatsmer.net
+DOMAIN-SUFFIX,casquebeatsofficiel-fr.com
+DOMAIN-SUFFIX,casquebeatspascher2013.com
+DOMAIN-SUFFIX,casquebeatssolo.net
+DOMAIN-SUFFIX,casquedrdrebeatssfr.com
+DOMAIN-SUFFIX,casquemonsterbeats.com
+DOMAIN-SUFFIX,casquemonsterbeatsbydre2013.com
+DOMAIN-SUFFIX,casquesbeatsaudio.com
+DOMAIN-SUFFIX,cheap-beats-by-dre.net
+DOMAIN-SUFFIX,cheap-beatsbydre.com
+DOMAIN-SUFFIX,cheapbagshoes.com
+DOMAIN-SUFFIX,cheapbeats.us
+DOMAIN-SUFFIX,cheapbeats365.com
+DOMAIN-SUFFIX,cheapbeats4sale.net
+DOMAIN-SUFFIX,cheapbeatsaustraliasale.com
+DOMAIN-SUFFIX,cheapbeatsbus.com
+DOMAIN-SUFFIX,cheapbeatsbydr.com
+DOMAIN-SUFFIX,cheapbeatsbydrdrepro.com
+DOMAIN-SUFFIX,cheapbeatsbydre-au.com
+DOMAIN-SUFFIX,cheapbeatsbydre99.com
+DOMAIN-SUFFIX,cheapbeatsbydrefau.com
+DOMAIN-SUFFIX,cheapbeatsbydremall.com
+DOMAIN-SUFFIX,cheapbeatsbydremonster.com
+DOMAIN-SUFFIX,cheapbeatsbydrenz.net
+DOMAIN-SUFFIX,cheapbeatsbydreonsale.com
+DOMAIN-SUFFIX,cheapbeatsbydreoutlet-nz.com
+DOMAIN-SUFFIX,cheapbeatsbydreoutlet.com
+DOMAIN-SUFFIX,cheapbeatsbydreoutlets2013.com
+DOMAIN-SUFFIX,cheapbeatsbydresale.com
+DOMAIN-SUFFIX,cheapbeatsbydreshop.com
+DOMAIN-SUFFIX,cheapbeatsdrdresolo.com
+DOMAIN-SUFFIX,cheapbeatsbydrestudioedition.com
+DOMAIN-SUFFIX,cheapbeatsbydrestudioutlet.com
+DOMAIN-SUFFIX,cheapbeatsdrestudios.com
+DOMAIN-SUFFIX,cheapbeatsheadphone2014.com
+DOMAIN-SUFFIX,cheapbeatsheadphones.us
+DOMAIN-SUFFIX,cheapbeatsie.com
+DOMAIN-SUFFIX,cheapbeatsla.com
+DOMAIN-SUFFIX,cheapbeatssale4u.com
+DOMAIN-SUFFIX,cheapbeatsshopbydre.com
+DOMAIN-SUFFIX,cheapcustombeatsbydre.com
+DOMAIN-SUFFIX,cheapdrdrebeats8.com
+DOMAIN-SUFFIX,cheapdrdrebeatsca.com
+DOMAIN-SUFFIX,cheapdrebeats8.net
+DOMAIN-SUFFIX,cheaperbeatsbydresale.com
+DOMAIN-SUFFIX,cheapestbeatsdrdre.com
+DOMAIN-SUFFIX,cheapheadphonesland.com
+DOMAIN-SUFFIX,cheapheadphonessale.com
+DOMAIN-SUFFIX,cheapmonsterbeatsbydrdre.com
+DOMAIN-SUFFIX,cheapmonsterbeatsheadsets.com
+DOMAIN-SUFFIX,cheapmonstersbeatsonsale.com
+DOMAIN-SUFFIX,cheapmonsterbeatssale.com
+DOMAIN-SUFFIX,cheapmonsterbeatsusa.us
+DOMAIN-SUFFIX,cheapnewbeatsbydre.com
+DOMAIN-SUFFIX,cheapsalemonster.com
+DOMAIN-SUFFIX,cheapwirelessbeats.com
+DOMAIN-SUFFIX,coolmonster.net
+DOMAIN-SUFFIX,cozydrdrebeats.com
+DOMAIN-SUFFIX,custombeatsbydrebuy.com
+DOMAIN-SUFFIX,custombeatsdeals.com
+DOMAIN-SUFFIX,custombeatsforcheap.com
+DOMAIN-SUFFIX,custombeatsny.com
+DOMAIN-SUFFIX,custombeatssbydreus.com
+DOMAIN-SUFFIX,customdrdrebeats.com
+DOMAIN-SUFFIX,customizedbeatbydre.com
+DOMAIN-SUFFIX,customizedbeatsbydre.com
+DOMAIN-SUFFIX,customizedbeatsdre.com
+DOMAIN-SUFFIX,cybermondaybeats4sale.com
+DOMAIN-SUFFIX,danmarkbeatsbydrdre.com
+DOMAIN-SUFFIX,dctbeatsbydre.com
+DOMAIN-SUFFIX,dealsbeatsblackfriday.com
+DOMAIN-SUFFIX,discountbeatsbydre-us.com
+DOMAIN-SUFFIX,discountbeatsstore.com
+DOMAIN-SUFFIX,dkbeatsbydre.com
+DOMAIN-SUFFIX,drbeatsukmart.com
+DOMAIN-SUFFIX,drdre-beats.com
+DOMAIN-SUFFIX,drdrebeats-chen.com
+DOMAIN-SUFFIX,drdrebeats-headphone.com
+DOMAIN-SUFFIX,drdrebeats-usa.com
+DOMAIN-SUFFIX,drdrebeatsale.com
+DOMAIN-SUFFIX,drdrebeatsbillig.com
+DOMAIN-SUFFIX,drdrebeatsdesale.com
+DOMAIN-SUFFIX,drdrebeatsdiscount.com
+DOMAIN-SUFFIX,drdrebeatsforu.com
+DOMAIN-SUFFIX,drdrebeatsretail2013.com
+DOMAIN-SUFFIX,drdrebeatssale7.com
+DOMAIN-SUFFIX,drdrebeatsuk.com
+DOMAIN-SUFFIX,drdreheadphonebeats.com
+DOMAIN-SUFFIX,drdreheadphonekey.com
+DOMAIN-SUFFIX,drdreheadphonesusstore.com
+DOMAIN-SUFFIX,drdremonster-beats.com
+DOMAIN-SUFFIX,drdremonsterdre.com
+DOMAIN-SUFFIX,drdreprobeatssale.com
+DOMAIN-SUFFIX,drdrefnac.com
+DOMAIN-SUFFIX,drebeats-australia.com
+DOMAIN-SUFFIX,drebeats-france.com
+DOMAIN-SUFFIX,drebeats-monster.com
+DOMAIN-SUFFIX,drebeats-monsteraustralia.com
+DOMAIN-SUFFIX,drebeats-monsterusa.com
+DOMAIN-SUFFIX,drebeats-singapore.com
+DOMAIN-SUFFIX,drebeats-singapore.net
+DOMAIN-SUFFIX,drebeats-singaporecheap.com
+DOMAIN-SUFFIX,drebeats-singaporecheap.net
+DOMAIN-SUFFIX,drebeats-solo.com
+DOMAIN-SUFFIX,drebeats-studio.com
+DOMAIN-SUFFIX,drebeatsaustralia-cheap.com
+DOMAIN-SUFFIX,drebeatsaustralia-cheap.net
+DOMAIN-SUFFIX,drebeatsbuy.com
+DOMAIN-SUFFIX,drebeatsbydreoutlet.com
+DOMAIN-SUFFIX,drebeatscanada.com
+DOMAIN-SUFFIX,drebeatsdeutschland.net
+DOMAIN-SUFFIX,drebeatsforsaleus.com
+DOMAIN-SUFFIX,drebeatsheadphones-nz.com
+DOMAIN-SUFFIX,drebeatshome.com
+DOMAIN-SUFFIX,drebeatsoutletstore.com
+DOMAIN-SUFFIX,drebeatsoldes.com
+DOMAIN-SUFFIX,drebeatspill.com
+DOMAIN-SUFFIX,drebeatssite.com
+DOMAIN-SUFFIX,drebeatssolocybermondaysale.com
+DOMAIN-SUFFIX,drebeatsstudio2013.com
+DOMAIN-SUFFIX,drebeatstudio.com
+DOMAIN-SUFFIX,drebyby.com
+DOMAIN-SUFFIX,dremonsterbeatsoutlets.com
+DOMAIN-SUFFIX,dreprobeats.com
+DOMAIN-SUFFIX,dreprofy.com
+DOMAIN-SUFFIX,esbeatsbydrebuy.com
+DOMAIN-SUFFIX,findmybeats.com
+DOMAIN-SUFFIX,fr-beatsbydrestore.com
+DOMAIN-SUFFIX,francecasquebeatssolde.com
+DOMAIN-SUFFIX,frcasquesbeats.com
+DOMAIN-SUFFIX,gamebeforethegame.com
+DOMAIN-SUFFIX,getdrebeatssale.com
+DOMAIN-SUFFIX,gobeatsye.com
+DOMAIN-SUFFIX,gobuyonlinestore.net
+DOMAIN-SUFFIX,headphones-dre.com
+DOMAIN-SUFFIX,headphones-outlet-online.com
+DOMAIN-SUFFIX,headphonesbeatsaudio.com
+DOMAIN-SUFFIX,headphonesbeatsbydre.com
+DOMAIN-SUFFIX,headphoneses.com
+DOMAIN-SUFFIX,headphonesretailer.com
+DOMAIN-SUFFIX,hellokittybeats.com
+DOMAIN-SUFFIX,highbolt.net
+DOMAIN-SUFFIX,highdefinitionbeatsbydre.com
+DOMAIN-SUFFIX,hotbeatsonsale.com
+DOMAIN-SUFFIX,hotmonsterbeats.com
+DOMAIN-SUFFIX,ibeats-uk.com
+DOMAIN-SUFFIX,ibeatsbydre.cc
+DOMAIN-SUFFIX,ibeatsbydre.com
+DOMAIN-SUFFIX,imonsterbeats.com
+DOMAIN-SUFFIX,ioffergift.com
+DOMAIN-SUFFIX,italiabeatsbydrdre.com
+DOMAIN-SUFFIX,jkbeats.com
+DOMAIN-SUFFIX,kobbeatssbydredk.com
+DOMAIN-SUFFIX,lovebeatsdr.com
+DOMAIN-SUFFIX,lovemarca.com
+DOMAIN-SUFFIX,mairbeats.com
+DOMAIN-SUFFIX,mbeats-tech.com
+DOMAIN-SUFFIX,mmonsterheadphones.net
+DOMAIN-SUFFIX,monbeats2013.com
+DOMAIN-SUFFIX,monster-beats-by-dr-dre.com
+DOMAIN-SUFFIX,monster-beats-headphones.com
+DOMAIN-SUFFIX,monsterbeats-cheap.com
+DOMAIN-SUFFIX,monsterbeats-headphone.com
+DOMAIN-SUFFIX,monsterbeats-onsale.com
+DOMAIN-SUFFIX,monsterbeats-solo.com
+DOMAIN-SUFFIX,monsterbeats-solo.net
+DOMAIN-SUFFIX,monsterbeats365buy.com
+DOMAIN-SUFFIX,monsterbeats8beatsbydre.com
+DOMAIN-SUFFIX,monsterbeatsale.com
+DOMAIN-SUFFIX,monsterbeatsalestore.com
+DOMAIN-SUFFIX,monsterbeatssalg.com
+DOMAIN-SUFFIX,monsterbeatsau.com
+DOMAIN-SUFFIX,monsterbeatsbydrdre-nz.com
+DOMAIN-SUFFIX,monsterbeatsbydrdre-usa.com
+DOMAIN-SUFFIX,monsterbeatsbydrdrecanada.com
+DOMAIN-SUFFIX,monsterbeatsbydrdrestudio.com
+DOMAIN-SUFFIX,monsterbeatsbydre-nz.com
+DOMAIN-SUFFIX,monsterbeatsbydre-usa.com
+DOMAIN-SUFFIX,monsterbeatsbydre2015.com
+DOMAIN-SUFFIX,monsterbeatsbydreaustraliacheap.com
+DOMAIN-SUFFIX,monsterbeatsbydrebilligde.com
+DOMAIN-SUFFIX,monsterbeatsbydrefactory.com
+DOMAIN-SUFFIX,monsterbeatsbydrenew.com
+DOMAIN-SUFFIX,monsterbeatsbydres.com
+DOMAIN-SUFFIX,monsterbeatsbydreshop.com
+DOMAIN-SUFFIX,monsterbeatscasques.com
+DOMAIN-SUFFIX,monsterbeatscommunity.com
+DOMAIN-SUFFIX,monsterbeatsdrdrecheap.com
+DOMAIN-SUFFIX,monsterbeatsfactory.net
+DOMAIN-SUFFIX,monsterbeatsfinland.com
+DOMAIN-SUFFIX,monsterbeatsforsale.com
+DOMAIN-SUFFIX,monsterbeatsheadphone.com
+DOMAIN-SUFFIX,monsterbeatsheadphones.net
+DOMAIN-SUFFIX,monsterbeatshere.com
+DOMAIN-SUFFIX,monsterbeatsitaly.com
+DOMAIN-SUFFIX,monsterbeatsmall.com
+DOMAIN-SUFFIX,monsterbeatsnegozi.net
+DOMAIN-SUFFIX,monsterbeatsok.com
+DOMAIN-SUFFIX,monsterbeatsonlinestoreuk.com
+DOMAIN-SUFFIX,monsterbeatsoutlet.us
+DOMAIN-SUFFIX,monsterbeatspascher.net
+DOMAIN-SUFFIX,monsterbeatsru.com
+DOMAIN-SUFFIX,monsterbeatssales.com
+DOMAIN-SUFFIX,monsterbeatsshops.net
+DOMAIN-SUFFIX,monsterbeatsstore.com
+DOMAIN-SUFFIX,monsterbeatssydneyaustralia.com
+DOMAIN-SUFFIX,monsterbeatstang.com
+DOMAIN-SUFFIX,monsterbeatstienda.com
+DOMAIN-SUFFIX,monsterbeatstudio.com
+DOMAIN-SUFFIX,monsterbydrebeat.com
+DOMAIN-SUFFIX,monstercasquebeatspascher.net
+DOMAIN-SUFFIX,monstercheapbeatss.com
+DOMAIN-SUFFIX,monsterdrebeats-canada.net
+DOMAIN-SUFFIX,monsterdrebeats-usa.com
+DOMAIN-SUFFIX,monsterdrebeats-usa.net
+DOMAIN-SUFFIX,monsterheadphone.net
+DOMAIN-SUFFIX,monstersbeatbydres.com
+DOMAIN-SUFFIX,monstersdebea.com
+DOMAIN-SUFFIX,monstershopcheapbeats.net
+DOMAIN-SUFFIX,ms4dre.com
+DOMAIN-SUFFIX,mybeatsbydrestudio.com
+DOMAIN-SUFFIX,mybeatsbydreuk.com
+DOMAIN-SUFFIX,mybeatscheapbydre.com
+DOMAIN-SUFFIX,myferrariheadphones.com
+DOMAIN-SUFFIX,namemybeats.com
+DOMAIN-SUFFIX,negozimonsterbeats.com
+DOMAIN-SUFFIX,negoziomonsterbeats.com
+DOMAIN-SUFFIX,newbeatsblackfriday.com
+DOMAIN-SUFFIX,newdrediscount.com
+DOMAIN-SUFFIX,newestbeatsbydre.com
+DOMAIN-SUFFIX,newmonst1erbeatsto1re.com
+DOMAIN-SUFFIX,newmonsterbeatsheadphones.com
+DOMAIN-SUFFIX,officialbeatsbydreshop.com
+DOMAIN-SUFFIX,officialbeatsbydrestore.com
+DOMAIN-SUFFIX,officialdrdre.com
+DOMAIN-SUFFIX,officialheadphone.com
+DOMAIN-SUFFIX,onbeatsbydresale.com
+DOMAIN-SUFFIX,onlinemonsterbeatsonsale.com
+DOMAIN-SUFFIX,onsalekey.com
+DOMAIN-SUFFIX,outletbeatsshop.com
+DOMAIN-SUFFIX,pascherbeatsmonster.com
+DOMAIN-SUFFIX,pillbeatsblackfridaysale.com
+DOMAIN-SUFFIX,powerbeats2wireless.com
+DOMAIN-SUFFIX,powerbeatsbydrdre.com
+DOMAIN-SUFFIX,powerbeatsbydre.com
+DOMAIN-SUFFIX,promonsterbeatsbydre.com
+DOMAIN-SUFFIX,prostudiobeatscybersale.com
+DOMAIN-SUFFIX,salebeatslasteststyle4you.com
+DOMAIN-SUFFIX,saleblackfridaydrebeats.com
+DOMAIN-SUFFIX,shop-headphones.net
+DOMAIN-SUFFIX,shopbeatsdre.com
+DOMAIN-SUFFIX,shopbydre.com
+DOMAIN-SUFFIX,shopcustomizedbeats.com
+DOMAIN-SUFFIX,shopdrebeats.com
+DOMAIN-SUFFIX,shopmonsterbeats.com
+DOMAIN-SUFFIX,solostudioksale.com
+DOMAIN-SUFFIX,straightouttasomewhere.com
+DOMAIN-SUFFIX,studiobeatsbydrdre.com
+DOMAIN-SUFFIX,sustainthesound.com
+DOMAIN-SUFFIX,sverigebeatsbydrdre.com
+DOMAIN-SUFFIX,szcheapmonsterheadphones.com
+DOMAIN-SUFFIX,the-monster-beats.com
+DOMAIN-SUFFIX,thebeatsbydre.com
+DOMAIN-SUFFIX,thebeatsbydre.net
+DOMAIN-SUFFIX,thebeatsheadphonesale.com
+DOMAIN-SUFFIX,topbeatsbydrdreoutlet.com
+DOMAIN-SUFFIX,topbeatsdealer.com
+DOMAIN-SUFFIX,topbeatsforsale.com
+DOMAIN-SUFFIX,ubnw.net
+DOMAIN-SUFFIX,usa-beatsbydreheadphonesonsale.net
+DOMAIN-SUFFIX,vip-beats.com
+DOMAIN-SUFFIX,vipbeatsbydre.com
+DOMAIN-SUFFIX,yourmonsterbeats.com
+DOMAIN,beatselectronicsllc.tt.omtrdc.net
+# <<< upstream <<<
+
+# app: apple-cn
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,cn.apple.com
 DOMAIN,api.smoot.apple.cn
 DOMAIN-SUFFIX,cn.ls.apple.com
@@ -4893,160 +5343,10 @@ DOMAIN,appleintelligencefeedback.care.apple.com
 # <<< upstream <<<
 
 # group: Microsoft
+# app: microsoft
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
-DOMAIN-SUFFIX,azure
-DOMAIN-SUFFIX,21vbc.com
-DOMAIN-SUFFIX,21vbluecloud.com
-DOMAIN-SUFFIX,21vbluecloud.net
-DOMAIN-SUFFIX,aadrm.cn
-DOMAIN-SUFFIX,aadrm.com
-DOMAIN-SUFFIX,aggresmart.com
-DOMAIN-SUFFIX,apihub-internal.cn
-DOMAIN-SUFFIX,appserviceenvironment.cn
-DOMAIN-SUFFIX,azcrmc-test.cn
-DOMAIN-SUFFIX,azcrmc.cn
-DOMAIN-SUFFIX,azk8s.cn
-DOMAIN-SUFFIX,aznbcontent.cn
-DOMAIN-SUFFIX,aztask.cn
-DOMAIN-SUFFIX,azure-api.cn
-DOMAIN-SUFFIX,azure-api.net
-DOMAIN-SUFFIX,azure-apihub.cn
-DOMAIN-SUFFIX,azure-automation.cn
-DOMAIN-SUFFIX,azure-connectedvehicles-stage.cn
-DOMAIN-SUFFIX,azure-connectedvehicles.cn
-DOMAIN-SUFFIX,azure-devices-int.net
-DOMAIN-SUFFIX,azure-devices-provisioning.cn
-DOMAIN-SUFFIX,azure-devices.cn
-DOMAIN-SUFFIX,azure-devices.net
-DOMAIN-SUFFIX,azure-mobile.cn
-DOMAIN-SUFFIX,azure-mobile.net
-DOMAIN-SUFFIX,azure-sphere.com
-DOMAIN-SUFFIX,azure-test.net
-DOMAIN-SUFFIX,azure.cn
-DOMAIN-SUFFIX,azure.com
-DOMAIN-SUFFIX,azure.net
-DOMAIN-SUFFIX,azurecomcdn.net
-DOMAIN-SUFFIX,azurecomm.net
-DOMAIN-SUFFIX,azurecontainer.io
-DOMAIN-SUFFIX,azurecosmos.net
-DOMAIN-SUFFIX,azurecosmosdb.com
-DOMAIN-SUFFIX,azurecosmosdb.info
-DOMAIN-SUFFIX,azurecosmosdb.net
-DOMAIN-SUFFIX,azurecr-test.cn
-DOMAIN-SUFFIX,azurecr.cn
-DOMAIN-SUFFIX,azuredatabricks.net
-DOMAIN-SUFFIX,azuredevopslaunch.com
-DOMAIN-SUFFIX,azuredigitaltwin.com
-DOMAIN-SUFFIX,azuredigitaltwins.com
-DOMAIN-SUFFIX,azuredigitaltwins.net
-DOMAIN-SUFFIX,azuredns-prd.info
-DOMAIN-SUFFIX,azuredns-prd.org
-DOMAIN-SUFFIX,azureedge-test.net
-DOMAIN-SUFFIX,azureedge.net
-DOMAIN-SUFFIX,azureedge.us
-DOMAIN-SUFFIX,azurefd.net
-DOMAIN-SUFFIX,azurehdinsight.cn
-DOMAIN-SUFFIX,azureiotcentral.com
-DOMAIN-SUFFIX,azureiotsolutions.com
-DOMAIN-SUFFIX,azureiotsuite.cn
-DOMAIN-SUFFIX,azureiotsuite.com
-DOMAIN-SUFFIX,azuremresolver.cn
-DOMAIN-SUFFIX,azureplanetscale.info
-DOMAIN-SUFFIX,azureplanetscale.net
-DOMAIN-SUFFIX,azureprivatedns.cn
-DOMAIN-SUFFIX,azurerms.cn
-DOMAIN-SUFFIX,azuresandbox.cn
-DOMAIN-SUFFIX,azureserviceprofiler.com
-DOMAIN-SUFFIX,azuresmartspaces.net
-DOMAIN-SUFFIX,azurestackvalidation.com
-DOMAIN-SUFFIX,azurestaticapps.net
-DOMAIN-SUFFIX,azurewebsites.net
-DOMAIN-SUFFIX,b2clogin.cn
-DOMAIN-SUFFIX,b3itech.cn
-DOMAIN-SUFFIX,blueaggrestore.com
-DOMAIN-SUFFIX,bluecloudprod.com
-DOMAIN-SUFFIX,botframework.com
-DOMAIN-SUFFIX,cegid-cloud.cn
-DOMAIN-SUFFIX,chinacloud-mobile.cn
-DOMAIN-SUFFIX,chinacloudapi.cn
-DOMAIN-SUFFIX,chinacloudapp.cn
-DOMAIN-SUFFIX,chinacloudsites.cn
-DOMAIN-SUFFIX,cosmosdb.info
-DOMAIN-SUFFIX,cosmosdb.net
-DOMAIN-SUFFIX,devopsms.com
-DOMAIN-SUFFIX,gotcosmos.com
-DOMAIN-SUFFIX,hdinsightservices.cn
-DOMAIN-SUFFIX,management-azure-devices-int.net
-DOMAIN-SUFFIX,management-azure-devices-provisioning.cn
-DOMAIN-SUFFIX,management-azure-devices.cn
-DOMAIN-SUFFIX,management-azure-devices.net
-DOMAIN-SUFFIX,mcchcdn.com
-DOMAIN-SUFFIX,mgmt-azure-api.cn
-DOMAIN-SUFFIX,microsoftazuread-sso.com
-DOMAIN-SUFFIX,microsoftazuresponsorships.com
-DOMAIN-SUFFIX,microsoftazurestatus.cn
-DOMAIN-SUFFIX,microsofteca.com
-DOMAIN-SUFFIX,microsoftiotcentral.com
-DOMAIN-SUFFIX,microsoftmetrics.cn
-DOMAIN-SUFFIX,mncmsidlab1.cn
-DOMAIN-SUFFIX,msappproxy.cn
-DOMAIN-SUFFIX,mschcdn.com
-DOMAIN-SUFFIX,msftcloudes.cn
-DOMAIN-SUFFIX,msidentity.cn
-DOMAIN-SUFFIX,msidlabpbmc.cn
-DOMAIN-SUFFIX,msn.net
-DOMAIN-SUFFIX,playfab.com
-DOMAIN-SUFFIX,playfabapi.com
-DOMAIN-SUFFIX,serverlesslibrary.net
-DOMAIN-SUFFIX,sovcloud-mx.cn
-DOMAIN-SUFFIX,sovcloud-static.cn
-DOMAIN-SUFFIX,sovcloud-usercontent.cn
-DOMAIN-SUFFIX,sovcloud.cn
-DOMAIN-SUFFIX,trafficmanager.cn
-DOMAIN-SUFFIX,trafficmanager.net
-DOMAIN-SUFFIX,trustcenter.cn
-DOMAIN-SUFFIX,tryfunctions.com
-DOMAIN-SUFFIX,windowsazure.cn
-DOMAIN-SUFFIX,windowsazure.com
-DOMAIN-SUFFIX,windowsazurestatus.cn
-DOMAIN-SUFFIX,azchcdna.com
-DOMAIN-SUFFIX,azchcdnb.com
-DOMAIN-SUFFIX,azchcdnc.com
-DOMAIN-SUFFIX,azchcdnd.com
-DOMAIN-SUFFIX,azchcdne.com
-DOMAIN-SUFFIX,azchcdnf.com
-DOMAIN-SUFFIX,azchcdng.com
-DOMAIN-SUFFIX,azchcdnh.com
-DOMAIN-SUFFIX,azchcdni.com
-DOMAIN-SUFFIX,azchcdnj.com
-DOMAIN-SUFFIX,azchcdnk.com
-DOMAIN-SUFFIX,azchcdnl.com
-DOMAIN-SUFFIX,azchcdnm.com
-DOMAIN-SUFFIX,azchcdnn.com
-DOMAIN-SUFFIX,azchcdno.com
-DOMAIN-SUFFIX,azchcdnp.com
-DOMAIN-SUFFIX,azchcdnq.com
-DOMAIN-SUFFIX,azchcdnr.com
-DOMAIN-SUFFIX,azchcdns.com
-DOMAIN,azure.microsoft.com
-DOMAIN,azuremarketplace.microsoft.com
-DOMAIN-SUFFIX,azure-dns.cn
-DOMAIN-SUFFIX,azure-dns.com
-DOMAIN-SUFFIX,azure-dns.info
-DOMAIN-SUFFIX,azure-dns.net
-DOMAIN-SUFFIX,azure-dns.org
-DOMAIN-SUFFIX,azure-dns-1.cn
-DOMAIN-SUFFIX,azure-dns-2.cn
-DOMAIN-SUFFIX,azure-dns-3.cn
-DOMAIN-SUFFIX,azure-dns-4.cn
-DOMAIN-SUFFIX,azure-dns-5.cn
-DOMAIN-SUFFIX,azure-dns-6.cn
-DOMAIN-SUFFIX,azure-dns-7.cn
-DOMAIN-SUFFIX,azure-dns-8.cn
-DOMAIN-SUFFIX,azure-dns-9.cn
-DOMAIN-SUFFIX,azure-dns-10.cn
 DOMAIN-SUFFIX,bing
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,bing.com.cn
@@ -5185,17 +5485,6 @@ DOMAIN-SUFFIX,msnewskids.org
 DOMAIN-SUFFIX,msnkids.com
 DOMAIN-SUFFIX,microsoftstart.com
 DOMAIN-SUFFIX,start.com
-DOMAIN-SUFFIX,1drv.com
-DOMAIN-SUFFIX,1drv.ms
-DOMAIN-SUFFIX,livefilestore.com
-DOMAIN-SUFFIX,onedrive.co
-DOMAIN-SUFFIX,onedrive.co.uk
-DOMAIN-SUFFIX,onedrive.com
-DOMAIN-SUFFIX,onedrive.eu
-DOMAIN-SUFFIX,onedrive.net
-DOMAIN-SUFFIX,onedrive.org
-DOMAIN-SUFFIX,onedrive.live.com
-DOMAIN-SUFFIX,storage.live.com
 DOMAIN-SUFFIX,microsoft
 DOMAIN-SUFFIX,hotmail
 DOMAIN-SUFFIX,office
@@ -5528,18 +5817,6 @@ DOMAIN,vlportal.download.prss.microsoft.com
 DOMAIN,volic.download.prss.microsoft.com
 DOMAIN,vz.download.prss.microsoft.com
 DOMAIN,windbg.download.prss.microsoft.com
-DOMAIN-SUFFIX,bizographics.com
-DOMAIN-SUFFIX,l-0005.dc-msedge.net
-DOMAIN-SUFFIX,l-0005.l-msedge.net
-DOMAIN-SUFFIX,licdn.com
-DOMAIN-SUFFIX,linkedin.at
-DOMAIN-SUFFIX,linkedin.com
-DOMAIN-SUFFIX,lnkd.in
-DOMAIN-SUFFIX,licdn.cn
-DOMAIN-SUFFIX,linkedin.cn
-DOMAIN,e122475.dscg.akamaiedge.net
-DOMAIN,licdn.cn.cdn20.com
-DOMAIN,linkedin.sc.omtrdc.net
 DOMAIN-KEYWORD,1drv
 DOMAIN-SUFFIX,acompli.com
 DOMAIN-SUFFIX,acompli.net
@@ -5563,6 +5840,25 @@ DOMAIN-SUFFIX,uservoice.com
 DOMAIN-SUFFIX,windows-ppe.net
 DOMAIN-SUFFIX,wunderlist.com
 DOMAIN-SUFFIX,yammerusercontent.com
+DOMAIN-SUFFIX,aria.ms
+DOMAIN-SUFFIX,clarity.ms
+# <<< upstream <<<
+
+# app: onedrive
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,1drv.com
+DOMAIN-SUFFIX,1drv.ms
+DOMAIN-SUFFIX,livefilestore.com
+DOMAIN-SUFFIX,onedrive.co
+DOMAIN-SUFFIX,onedrive.co.uk
+DOMAIN-SUFFIX,onedrive.com
+DOMAIN-SUFFIX,onedrive.eu
+DOMAIN-SUFFIX,onedrive.net
+DOMAIN-SUFFIX,onedrive.org
+DOMAIN-SUFFIX,onedrive.live.com
+DOMAIN-SUFFIX,storage.live.com
 DOMAIN-KEYWORD,onedrive
 DOMAIN-KEYWORD,skydrive
 DOMAIN-SUFFIX,oneclient.sfx.ms
@@ -5570,8 +5866,181 @@ DOMAIN-SUFFIX,photos.live.com
 DOMAIN-SUFFIX,skydrive.wns.windows.com
 DOMAIN-SUFFIX,spoprod-a.akamaihd.net
 DOMAIN-SUFFIX,storage.msn.com
-DOMAIN-SUFFIX,aria.ms
-DOMAIN-SUFFIX,clarity.ms
+# <<< upstream <<<
+
+# app: azure
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,azure
+DOMAIN-SUFFIX,21vbc.com
+DOMAIN-SUFFIX,21vbluecloud.com
+DOMAIN-SUFFIX,21vbluecloud.net
+DOMAIN-SUFFIX,aadrm.cn
+DOMAIN-SUFFIX,aadrm.com
+DOMAIN-SUFFIX,aggresmart.com
+DOMAIN-SUFFIX,apihub-internal.cn
+DOMAIN-SUFFIX,appserviceenvironment.cn
+DOMAIN-SUFFIX,azcrmc-test.cn
+DOMAIN-SUFFIX,azcrmc.cn
+DOMAIN-SUFFIX,azk8s.cn
+DOMAIN-SUFFIX,aznbcontent.cn
+DOMAIN-SUFFIX,aztask.cn
+DOMAIN-SUFFIX,azure-api.cn
+DOMAIN-SUFFIX,azure-api.net
+DOMAIN-SUFFIX,azure-apihub.cn
+DOMAIN-SUFFIX,azure-automation.cn
+DOMAIN-SUFFIX,azure-connectedvehicles-stage.cn
+DOMAIN-SUFFIX,azure-connectedvehicles.cn
+DOMAIN-SUFFIX,azure-devices-int.net
+DOMAIN-SUFFIX,azure-devices-provisioning.cn
+DOMAIN-SUFFIX,azure-devices.cn
+DOMAIN-SUFFIX,azure-devices.net
+DOMAIN-SUFFIX,azure-mobile.cn
+DOMAIN-SUFFIX,azure-mobile.net
+DOMAIN-SUFFIX,azure-sphere.com
+DOMAIN-SUFFIX,azure-test.net
+DOMAIN-SUFFIX,azure.cn
+DOMAIN-SUFFIX,azure.com
+DOMAIN-SUFFIX,azure.net
+DOMAIN-SUFFIX,azurecomcdn.net
+DOMAIN-SUFFIX,azurecomm.net
+DOMAIN-SUFFIX,azurecontainer.io
+DOMAIN-SUFFIX,azurecosmos.net
+DOMAIN-SUFFIX,azurecosmosdb.com
+DOMAIN-SUFFIX,azurecosmosdb.info
+DOMAIN-SUFFIX,azurecosmosdb.net
+DOMAIN-SUFFIX,azurecr-test.cn
+DOMAIN-SUFFIX,azurecr.cn
+DOMAIN-SUFFIX,azuredatabricks.net
+DOMAIN-SUFFIX,azuredevopslaunch.com
+DOMAIN-SUFFIX,azuredigitaltwin.com
+DOMAIN-SUFFIX,azuredigitaltwins.com
+DOMAIN-SUFFIX,azuredigitaltwins.net
+DOMAIN-SUFFIX,azuredns-prd.info
+DOMAIN-SUFFIX,azuredns-prd.org
+DOMAIN-SUFFIX,azureedge-test.net
+DOMAIN-SUFFIX,azureedge.net
+DOMAIN-SUFFIX,azureedge.us
+DOMAIN-SUFFIX,azurefd.net
+DOMAIN-SUFFIX,azurehdinsight.cn
+DOMAIN-SUFFIX,azureiotcentral.com
+DOMAIN-SUFFIX,azureiotsolutions.com
+DOMAIN-SUFFIX,azureiotsuite.cn
+DOMAIN-SUFFIX,azureiotsuite.com
+DOMAIN-SUFFIX,azuremresolver.cn
+DOMAIN-SUFFIX,azureplanetscale.info
+DOMAIN-SUFFIX,azureplanetscale.net
+DOMAIN-SUFFIX,azureprivatedns.cn
+DOMAIN-SUFFIX,azurerms.cn
+DOMAIN-SUFFIX,azuresandbox.cn
+DOMAIN-SUFFIX,azureserviceprofiler.com
+DOMAIN-SUFFIX,azuresmartspaces.net
+DOMAIN-SUFFIX,azurestackvalidation.com
+DOMAIN-SUFFIX,azurestaticapps.net
+DOMAIN-SUFFIX,azurewebsites.net
+DOMAIN-SUFFIX,b2clogin.cn
+DOMAIN-SUFFIX,b3itech.cn
+DOMAIN-SUFFIX,blueaggrestore.com
+DOMAIN-SUFFIX,bluecloudprod.com
+DOMAIN-SUFFIX,botframework.com
+DOMAIN-SUFFIX,cegid-cloud.cn
+DOMAIN-SUFFIX,chinacloud-mobile.cn
+DOMAIN-SUFFIX,chinacloudapi.cn
+DOMAIN-SUFFIX,chinacloudapp.cn
+DOMAIN-SUFFIX,chinacloudsites.cn
+DOMAIN-SUFFIX,cosmosdb.info
+DOMAIN-SUFFIX,cosmosdb.net
+DOMAIN-SUFFIX,devopsms.com
+DOMAIN-SUFFIX,gotcosmos.com
+DOMAIN-SUFFIX,hdinsightservices.cn
+DOMAIN-SUFFIX,management-azure-devices-int.net
+DOMAIN-SUFFIX,management-azure-devices-provisioning.cn
+DOMAIN-SUFFIX,management-azure-devices.cn
+DOMAIN-SUFFIX,management-azure-devices.net
+DOMAIN-SUFFIX,mcchcdn.com
+DOMAIN-SUFFIX,mgmt-azure-api.cn
+DOMAIN-SUFFIX,microsoftazuread-sso.com
+DOMAIN-SUFFIX,microsoftazuresponsorships.com
+DOMAIN-SUFFIX,microsoftazurestatus.cn
+DOMAIN-SUFFIX,microsofteca.com
+DOMAIN-SUFFIX,microsoftiotcentral.com
+DOMAIN-SUFFIX,microsoftmetrics.cn
+DOMAIN-SUFFIX,mncmsidlab1.cn
+DOMAIN-SUFFIX,msappproxy.cn
+DOMAIN-SUFFIX,mschcdn.com
+DOMAIN-SUFFIX,msftcloudes.cn
+DOMAIN-SUFFIX,msidentity.cn
+DOMAIN-SUFFIX,msidlabpbmc.cn
+DOMAIN-SUFFIX,msn.net
+DOMAIN-SUFFIX,playfab.com
+DOMAIN-SUFFIX,playfabapi.com
+DOMAIN-SUFFIX,serverlesslibrary.net
+DOMAIN-SUFFIX,sovcloud-mx.cn
+DOMAIN-SUFFIX,sovcloud-static.cn
+DOMAIN-SUFFIX,sovcloud-usercontent.cn
+DOMAIN-SUFFIX,sovcloud.cn
+DOMAIN-SUFFIX,trafficmanager.cn
+DOMAIN-SUFFIX,trafficmanager.net
+DOMAIN-SUFFIX,trustcenter.cn
+DOMAIN-SUFFIX,tryfunctions.com
+DOMAIN-SUFFIX,windowsazure.cn
+DOMAIN-SUFFIX,windowsazure.com
+DOMAIN-SUFFIX,windowsazurestatus.cn
+DOMAIN-SUFFIX,azchcdna.com
+DOMAIN-SUFFIX,azchcdnb.com
+DOMAIN-SUFFIX,azchcdnc.com
+DOMAIN-SUFFIX,azchcdnd.com
+DOMAIN-SUFFIX,azchcdne.com
+DOMAIN-SUFFIX,azchcdnf.com
+DOMAIN-SUFFIX,azchcdng.com
+DOMAIN-SUFFIX,azchcdnh.com
+DOMAIN-SUFFIX,azchcdni.com
+DOMAIN-SUFFIX,azchcdnj.com
+DOMAIN-SUFFIX,azchcdnk.com
+DOMAIN-SUFFIX,azchcdnl.com
+DOMAIN-SUFFIX,azchcdnm.com
+DOMAIN-SUFFIX,azchcdnn.com
+DOMAIN-SUFFIX,azchcdno.com
+DOMAIN-SUFFIX,azchcdnp.com
+DOMAIN-SUFFIX,azchcdnq.com
+DOMAIN-SUFFIX,azchcdnr.com
+DOMAIN-SUFFIX,azchcdns.com
+DOMAIN,azure.microsoft.com
+DOMAIN,azuremarketplace.microsoft.com
+DOMAIN-SUFFIX,azure-dns.cn
+DOMAIN-SUFFIX,azure-dns.com
+DOMAIN-SUFFIX,azure-dns.info
+DOMAIN-SUFFIX,azure-dns.net
+DOMAIN-SUFFIX,azure-dns.org
+DOMAIN-SUFFIX,azure-dns-1.cn
+DOMAIN-SUFFIX,azure-dns-2.cn
+DOMAIN-SUFFIX,azure-dns-3.cn
+DOMAIN-SUFFIX,azure-dns-4.cn
+DOMAIN-SUFFIX,azure-dns-5.cn
+DOMAIN-SUFFIX,azure-dns-6.cn
+DOMAIN-SUFFIX,azure-dns-7.cn
+DOMAIN-SUFFIX,azure-dns-8.cn
+DOMAIN-SUFFIX,azure-dns-9.cn
+DOMAIN-SUFFIX,azure-dns-10.cn
+# <<< upstream <<<
+
+# app: linkedin
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,bizographics.com
+DOMAIN-SUFFIX,l-0005.dc-msedge.net
+DOMAIN-SUFFIX,l-0005.l-msedge.net
+DOMAIN-SUFFIX,licdn.com
+DOMAIN-SUFFIX,linkedin.at
+DOMAIN-SUFFIX,linkedin.com
+DOMAIN-SUFFIX,lnkd.in
+DOMAIN-SUFFIX,licdn.cn
+DOMAIN-SUFFIX,linkedin.cn
+DOMAIN,e122475.dscg.akamaiedge.net
+DOMAIN,licdn.cn.cdn20.com
+DOMAIN,linkedin.sc.omtrdc.net
 # <<< upstream <<<
 
 # group: CN-ByteDance
@@ -5622,33 +6091,286 @@ DOMAIN-SUFFIX,ecombdapi.com
 DOMAIN-SUFFIX,ecombdimg.com
 DOMAIN-SUFFIX,volcengine.com
 DOMAIN-SUFFIX,volccdn.com
-
 # group: CN-Tencent
-DOMAIN-SUFFIX,douyu.com
-DOMAIN-SUFFIX,douyucdn.cn
-DOMAIN-SUFFIX,douyucdn2.cn
-DOMAIN-SUFFIX,huya.com
-DOMAIN-SUFFIX,msstatic.com
+# app: tencent
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
-DOMAIN-SUFFIX,comsenz.com
-DOMAIN-SUFFIX,discuz.net
-DOMAIN-SUFFIX,discuz.org
-DOMAIN-SUFFIX,dns.pub
-DOMAIN-SUFFIX,dnsapi.cn
-DOMAIN-SUFFIX,dnspod.cn
-DOMAIN-SUFFIX,dnspod.com
-DOMAIN-SUFFIX,dnspod.com.cn
-DOMAIN-SUFFIX,dnspod.mobi
-DOMAIN-SUFFIX,dnspod.net
-DOMAIN-SUFFIX,dnspod.org
-DOMAIN-SUFFIX,dnsv2.com
-DOMAIN-SUFFIX,dnsv3.com
-DOMAIN-SUFFIX,dnsv4.com
-DOMAIN-SUFFIX,dnsv5.com
-DOMAIN-SUFFIX,doh.pub
-DOMAIN-SUFFIX,dot.pub
+DOMAIN-SUFFIX,cnb.cool
+DOMAIN-SUFFIX,cnb.space
+DOMAIN-SUFFIX,coding.me
+DOMAIN-SUFFIX,coding.net
+DOMAIN-SUFFIX,openmidas.com
+DOMAIN-SUFFIX,qq.design
+DOMAIN-SUFFIX,qqgamedesign.com
+DOMAIN-SUFFIX,tencent-cloud.cn
+DOMAIN-SUFFIX,tencent.design
+DOMAIN-SUFFIX,tencentcloud.com
+DOMAIN-SUFFIX,tjstats.com
+DOMAIN-SUFFIX,wegamedeveloper.com
+DOMAIN-SUFFIX,weixinbridge.com
+DOMAIN-SUFFIX,weui.io
+DOMAIN-SUFFIX,qq.xn--fiqs8s
+DOMAIN-SUFFIX,xn--r70as2s.xn--fiqs8s
+DOMAIN-SUFFIX,acimg.cn
+DOMAIN-SUFFIX,apcdns.net
+DOMAIN-SUFFIX,foxmail.com
+DOMAIN-SUFFIX,foxmail.com.cn
+DOMAIN-SUFFIX,gtimg.cn
+DOMAIN-SUFFIX,gtimg.com
+DOMAIN-SUFFIX,gtimg.com.cn
+DOMAIN-SUFFIX,idqqimg.com
+DOMAIN-SUFFIX,imqq.com
+DOMAIN-SUFFIX,iot-tencent.com
+DOMAIN-SUFFIX,myapp.com
+DOMAIN-SUFFIX,qlivecdn.com
+DOMAIN-SUFFIX,qlogo.cn
+DOMAIN-SUFFIX,qpic.cn
+DOMAIN-SUFFIX,qq.cn.com
+DOMAIN-SUFFIX,qq.com
+DOMAIN-SUFFIX,qq.com.cn
+DOMAIN-SUFFIX,qq.wang
+DOMAIN-SUFFIX,qqmail.com
+DOMAIN-SUFFIX,qzone.com
+DOMAIN-SUFFIX,rtx.com.cn
+DOMAIN-SUFFIX,servicewechat.com
+DOMAIN-SUFFIX,tencent.cn
+DOMAIN-SUFFIX,tencent.co.id
+DOMAIN-SUFFIX,tencent.com
+DOMAIN-SUFFIX,tencent.com.cn
+DOMAIN-SUFFIX,tencent.com.hk
+DOMAIN-SUFFIX,tencent.net
+DOMAIN-SUFFIX,tencent.net.cn
+DOMAIN-SUFFIX,tencentmiying.com
+DOMAIN-SUFFIX,tengmed.com
+DOMAIN-SUFFIX,tenpayglobal.com
+DOMAIN-SUFFIX,tfogc.com
+DOMAIN-SUFFIX,wechat.com
+DOMAIN-SUFFIX,weishi.com
+DOMAIN-SUFFIX,weixin.com
+DOMAIN-SUFFIX,weixinsxy.com
+DOMAIN-SUFFIX,weiyun.com
+DOMAIN-SUFFIX,wxcloudrun.com
+DOMAIN-SUFFIX,wxgateway.com
+DOMAIN-SUFFIX,wxlivecdn.com
+DOMAIN-SUFFIX,mmbizurl.cn
+DOMAIN-SUFFIX,url.cn
+DOMAIN-SUFFIX,wxaurl.cn
+DOMAIN-SUFFIX,wxmpurl.cn
+DOMAIN-SUFFIX,wesure.cn
+DOMAIN-SUFFIX,wesure100.com
+DOMAIN-SUFFIX,wetv.vip
+DOMAIN-SUFFIX,wetvinfo.com
+DOMAIN,wetv.qq.com
+DOMAIN-SUFFIX,alloyteam.com
+DOMAIN-SUFFIX,imweb.io
+DOMAIN-SUFFIX,ivweb.io
+DOMAIN-SUFFIX,fyeds.com
+DOMAIN-SUFFIX,fyeds0.com
+DOMAIN-SUFFIX,fyeds1.com
+DOMAIN-SUFFIX,fyeds3.com
+DOMAIN-SUFFIX,fyeds4.com
+DOMAIN-SUFFIX,fyeds5.com
+DOMAIN-SUFFIX,fyeds6.com
+DOMAIN-SUFFIX,fyeds7.com
+DOMAIN-SUFFIX,fyeds8.com
+DOMAIN-SUFFIX,fyeds9.com
+DOMAIN-SUFFIX,fymall0.com
+DOMAIN-SUFFIX,fymall1.com
+DOMAIN-SUFFIX,fymall4.com
+DOMAIN-SUFFIX,fymall7.com
+DOMAIN-SUFFIX,fymall9.com
+DOMAIN-SUFFIX,fymallqa0.com
+DOMAIN-SUFFIX,fymallqa1.com
+DOMAIN-SUFFIX,fymallqa2.com
+DOMAIN-SUFFIX,fymallqa3.com
+DOMAIN-SUFFIX,fymallqa4.com
+DOMAIN-SUFFIX,fymallqa7.com
+DOMAIN-SUFFIX,fymallqa9.com
+DOMAIN-SUFFIX,tdnsdl1.cn
+DOMAIN-SUFFIX,tdnsdl1.com.cn
+DOMAIN-SUFFIX,tdnsdl2.cn
+DOMAIN-SUFFIX,tdnsdl2.com.cn
+DOMAIN-SUFFIX,tdnsdl3.cn
+DOMAIN-SUFFIX,tdnsdl3.com.cn
+DOMAIN-SUFFIX,tdnsdl4.cn
+DOMAIN-SUFFIX,tdnsdl4.com.cn
+DOMAIN-SUFFIX,tdnsdl5.cn
+DOMAIN-SUFFIX,tdnsdl5.com.cn
+# <<< upstream <<<
+
+# app: wechat
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,weixin.qq.com
+DOMAIN-SUFFIX,wxapp.tc.qq.com
+DOMAIN-SUFFIX,wechatlegal.net
+DOMAIN-SUFFIX,wechatpay.com
+IP-CIDR,101.32.104.4/32
+IP-CIDR,101.32.104.41/32
+IP-CIDR,101.32.104.56/32
+IP-CIDR,101.32.118.25/32
+IP-CIDR,101.32.133.16/32
+IP-CIDR,101.32.133.53/32
+IP-CIDR,101.32.133.209/32
+IP-CIDR,129.226.3.47/32
+IP-CIDR,129.226.107.244/32
+# <<< upstream <<<
+
+# app: tencent-games
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,battlecare.net
+DOMAIN-SUFFIX,gameitop.com
+DOMAIN-SUFFIX,gameloop.com
+DOMAIN-SUFFIX,gcloudcs.com
+DOMAIN-SUFFIX,gcloudcstest.com
+DOMAIN-SUFFIX,gcloudcstestonly.com
+DOMAIN-SUFFIX,gclouddolphin.com
+DOMAIN-SUFFIX,gcloudsdk.com
+DOMAIN-SUFFIX,gcloudsvcs.com
+DOMAIN-SUFFIX,goto-game.com
+DOMAIN-SUFFIX,goto-game.mobi
+DOMAIN-SUFFIX,goto-game.net.cn
+DOMAIN-SUFFIX,goto-game.org
+DOMAIN-SUFFIX,happyhlddz.com
+DOMAIN-SUFFIX,hdyxgame.com
+DOMAIN-SUFFIX,hkgcloudcs.com
+DOMAIN-SUFFIX,ihappystudio.cn
+DOMAIN-SUFFIX,ihappystudio.com
+DOMAIN-SUFFIX,ludosuperstar.cn
+DOMAIN-SUFFIX,ludoworld.net
+DOMAIN-SUFFIX,mahjongai.net
+DOMAIN-SUFFIX,mahjongcup.cn
+DOMAIN-SUFFIX,mahjongcup.com
+DOMAIN-SUFFIX,mahjongcup.net
+DOMAIN-SUFFIX,metalrevolution.com
+DOMAIN-SUFFIX,midasbuy.com
+DOMAIN-SUFFIX,nagcloudcs.com
+DOMAIN-SUFFIX,proximabeta.com
+DOMAIN-SUFFIX,pubghelper.com
+DOMAIN-SUFFIX,pubgno1.cn
+DOMAIN-SUFFIX,pubgtool.com
+DOMAIN-SUFFIX,qqgameapp.com
+DOMAIN-SUFFIX,rmwxgame.com
+DOMAIN-SUFFIX,skydweller.cn
+DOMAIN-SUFFIX,syxlgame.com
+DOMAIN-SUFFIX,tencent-gcloud.com
+DOMAIN-SUFFIX,tencentstart.com
+DOMAIN-SUFFIX,texasholdemcup.cn
+DOMAIN-SUFFIX,texasholdemcup.com
+DOMAIN-SUFFIX,texasholdemcup.net
+DOMAIN-SUFFIX,timibase.com
+DOMAIN-SUFFIX,videoxiaoyouxi.com
+DOMAIN-SUFFIX,wcbygame.com
+DOMAIN-SUFFIX,yxdmgame.com
+DOMAIN-SUFFIX,yximg.cn
+DOMAIN-SUFFIX,yxwsgame.com
+DOMAIN-SUFFIX,yzyxgame.com
+DOMAIN-SUFFIX,zcjbgame.com
+DOMAIN-SUFFIX,zhuoyuegame.com
+DOMAIN-SUFFIX,xn--owtw8cc49ajfl.cn
+DOMAIN-SUFFIX,roblox.cn
+DOMAIN-SUFFIX,roblox.qq.com
+DOMAIN-SUFFIX,robloxdev.cn
+DOMAIN-SUFFIX,nextstudios.com
+DOMAIN-SUFFIX,nextworkshop.net
+DOMAIN-SUFFIX,mszdld.cn
+DOMAIN-SUFFIX,mszdld.com
+DOMAIN-SUFFIX,mszdld.net
+DOMAIN-SUFFIX,gamebonfire.com
+DOMAIN-SUFFIX,gouhuo.qq.com
+DOMAIN-SUFFIX,ffbuddy.com
+DOMAIN-SUFFIX,gotolink.net
+DOMAIN-SUFFIX,gtgres.com
+DOMAIN-SUFFIX,realcybertron.com
+DOMAIN-SUFFIX,wegame.com
+DOMAIN-SUFFIX,wegame.com.cn
+DOMAIN-SUFFIX,wegameplus.com
+DOMAIN-SUFFIX,werepository.com.cn
+DOMAIN-SUFFIX,brawlstars.cn
+DOMAIN-SUFFIX,haydaypop.cn
+DOMAIN-SUFFIX,labycore.cn
+DOMAIN-SUFFIX,sccreator.cn
+DOMAIN-SUFFIX,sccreators.cn
+DOMAIN-SUFFIX,scescdn.cn
+DOMAIN-SUFFIX,scid.cn
+DOMAIN-SUFFIX,scsentry.cn
+DOMAIN-SUFFIX,supercellcommunity.cn
+DOMAIN-SUFFIX,supercellsupport.cn
+DOMAIN-SUFFIX,codm.com
+DOMAIN-SUFFIX,bcfmglobal.com
+DOMAIN-SUFFIX,tcfmglobal.com
+DOMAIN-SUFFIX,anticheatexpert.com
+DOMAIN-SUFFIX,17roco.com
+DOMAIN-SUFFIX,roco.qq.com
+DOMAIN-SUFFIX,tencentgames.com
+DOMAIN-SUFFIX,levelinfinite.com
+DOMAIN-SUFFIX,nikke-en.com
+# <<< upstream <<<
+
+# app: tencent-music
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,qqmusic.com
+DOMAIN-SUFFIX,tencentmusic.com
+DOMAIN-SUFFIX,kg.qq.com
+DOMAIN-SUFFIX,music.qq.com
+DOMAIN-SUFFIX,y.qq.com
+DOMAIN-SUFFIX,lrts.me
+DOMAIN-SUFFIX,mting.info
+DOMAIN-SUFFIX,wting.info
+DOMAIN-SUFFIX,97ting.com
+DOMAIN-SUFFIX,tingmall.com
+DOMAIN-SUFFIX,ultimatemusic.cn
+# <<< upstream <<<
+
+# app: kugou
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,fanxingliveshow.com
+DOMAIN-SUFFIX,kgimg.com
+DOMAIN-SUFFIX,kglink.cn
+DOMAIN-SUFFIX,ktv.com
+DOMAIN-SUFFIX,kugoo.com
+DOMAIN-SUFFIX,kugou.com
+DOMAIN-SUFFIX,kugou.net
+DOMAIN-SUFFIX,kugouaudio.com
+DOMAIN-SUFFIX,kugouipv6.com
+DOMAIN-SUFFIX,kugoukid.com
+DOMAIN-SUFFIX,kugouliveshow.com
+DOMAIN-SUFFIX,kugouringtone.com
+DOMAIN-SUFFIX,kugousenior.com
+DOMAIN-SUFFIX,kugoustore.com
+DOMAIN-SUFFIX,kugouvoice.com
+DOMAIN-SUFFIX,kugouyouth.com
+# <<< upstream <<<
+
+# app: kuwo
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,koowo.cn
+DOMAIN-SUFFIX,koowo.com
+DOMAIN-SUFFIX,kuwo.cn
+# <<< upstream <<<
+
+# app: ximalaya
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,ximalaya.com
+DOMAIN-SUFFIX,xmcdn.com
+# <<< upstream <<<
+
+# app: qcloud
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,acctdns.com
 DOMAIN-SUFFIX,acctdns.net
 DOMAIN-SUFFIX,aitransfy.com
@@ -5989,6 +6711,12 @@ DOMAIN-SUFFIX,tamaegis.com
 DOMAIN-SUFFIX,rumt-zh.com
 DOMAIN-SUFFIX,rumt-sg.com
 DOMAIN-SUFFIX,rumt-us.com
+# <<< upstream <<<
+
+# app: sogou
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,binglianhuajianzhan.com
 DOMAIN-SUFFIX,ggoplay.com
 DOMAIN-SUFFIX,ggowan.com
@@ -6021,138 +6749,41 @@ DOMAIN-SUFFIX,yeyousg.com
 DOMAIN-SUFFIX,yidianliulan.cn
 DOMAIN-SUFFIX,yidianliulan.com
 DOMAIN-SUFFIX,yuweikuijianzhan.com
-DOMAIN-SUFFIX,cnb.cool
-DOMAIN-SUFFIX,cnb.space
-DOMAIN-SUFFIX,coding.me
-DOMAIN-SUFFIX,coding.net
-DOMAIN-SUFFIX,openmidas.com
-DOMAIN-SUFFIX,qq.design
-DOMAIN-SUFFIX,qqgamedesign.com
-DOMAIN-SUFFIX,tencent-cloud.cn
-DOMAIN-SUFFIX,tencent.design
-DOMAIN-SUFFIX,tencentcloud.com
-DOMAIN-SUFFIX,tjstats.com
-DOMAIN-SUFFIX,wegamedeveloper.com
-DOMAIN-SUFFIX,weixinbridge.com
-DOMAIN-SUFFIX,weui.io
-DOMAIN-SUFFIX,battlecare.net
-DOMAIN-SUFFIX,gameitop.com
-DOMAIN-SUFFIX,gameloop.com
-DOMAIN-SUFFIX,gcloudcs.com
-DOMAIN-SUFFIX,gcloudcstest.com
-DOMAIN-SUFFIX,gcloudcstestonly.com
-DOMAIN-SUFFIX,gclouddolphin.com
-DOMAIN-SUFFIX,gcloudsdk.com
-DOMAIN-SUFFIX,gcloudsvcs.com
-DOMAIN-SUFFIX,goto-game.com
-DOMAIN-SUFFIX,goto-game.mobi
-DOMAIN-SUFFIX,goto-game.net.cn
-DOMAIN-SUFFIX,goto-game.org
-DOMAIN-SUFFIX,happyhlddz.com
-DOMAIN-SUFFIX,hdyxgame.com
-DOMAIN-SUFFIX,hkgcloudcs.com
-DOMAIN-SUFFIX,ihappystudio.cn
-DOMAIN-SUFFIX,ihappystudio.com
-DOMAIN-SUFFIX,ludosuperstar.cn
-DOMAIN-SUFFIX,ludoworld.net
-DOMAIN-SUFFIX,mahjongai.net
-DOMAIN-SUFFIX,mahjongcup.cn
-DOMAIN-SUFFIX,mahjongcup.com
-DOMAIN-SUFFIX,mahjongcup.net
-DOMAIN-SUFFIX,metalrevolution.com
-DOMAIN-SUFFIX,midasbuy.com
-DOMAIN-SUFFIX,nagcloudcs.com
-DOMAIN-SUFFIX,proximabeta.com
-DOMAIN-SUFFIX,pubghelper.com
-DOMAIN-SUFFIX,pubgno1.cn
-DOMAIN-SUFFIX,pubgtool.com
-DOMAIN-SUFFIX,qqgameapp.com
-DOMAIN-SUFFIX,rmwxgame.com
-DOMAIN-SUFFIX,skydweller.cn
-DOMAIN-SUFFIX,syxlgame.com
-DOMAIN-SUFFIX,tencent-gcloud.com
-DOMAIN-SUFFIX,tencentstart.com
-DOMAIN-SUFFIX,texasholdemcup.cn
-DOMAIN-SUFFIX,texasholdemcup.com
-DOMAIN-SUFFIX,texasholdemcup.net
-DOMAIN-SUFFIX,timibase.com
-DOMAIN-SUFFIX,videoxiaoyouxi.com
-DOMAIN-SUFFIX,wcbygame.com
-DOMAIN-SUFFIX,yxdmgame.com
-DOMAIN-SUFFIX,yximg.cn
-DOMAIN-SUFFIX,yxwsgame.com
-DOMAIN-SUFFIX,yzyxgame.com
-DOMAIN-SUFFIX,zcjbgame.com
-DOMAIN-SUFFIX,zhuoyuegame.com
-DOMAIN-SUFFIX,xn--owtw8cc49ajfl.cn
-DOMAIN-SUFFIX,roblox.cn
-DOMAIN-SUFFIX,roblox.qq.com
-DOMAIN-SUFFIX,robloxdev.cn
-DOMAIN-SUFFIX,nextstudios.com
-DOMAIN-SUFFIX,nextworkshop.net
-DOMAIN-SUFFIX,mszdld.cn
-DOMAIN-SUFFIX,mszdld.com
-DOMAIN-SUFFIX,mszdld.net
-DOMAIN-SUFFIX,gamebonfire.com
-DOMAIN-SUFFIX,gouhuo.qq.com
-DOMAIN-SUFFIX,ffbuddy.com
-DOMAIN-SUFFIX,gotolink.net
-DOMAIN-SUFFIX,gtgres.com
-DOMAIN-SUFFIX,realcybertron.com
-DOMAIN-SUFFIX,wegame.com
-DOMAIN-SUFFIX,wegame.com.cn
-DOMAIN-SUFFIX,wegameplus.com
-DOMAIN-SUFFIX,werepository.com.cn
-DOMAIN-SUFFIX,brawlstars.cn
-DOMAIN-SUFFIX,haydaypop.cn
-DOMAIN-SUFFIX,labycore.cn
-DOMAIN-SUFFIX,sccreator.cn
-DOMAIN-SUFFIX,sccreators.cn
-DOMAIN-SUFFIX,scescdn.cn
-DOMAIN-SUFFIX,scid.cn
-DOMAIN-SUFFIX,scsentry.cn
-DOMAIN-SUFFIX,supercellcommunity.cn
-DOMAIN-SUFFIX,supercellsupport.cn
-DOMAIN-SUFFIX,codm.com
-DOMAIN-SUFFIX,bcfmglobal.com
-DOMAIN-SUFFIX,tcfmglobal.com
-DOMAIN-SUFFIX,anticheatexpert.com
-DOMAIN-SUFFIX,17roco.com
-DOMAIN-SUFFIX,roco.qq.com
-DOMAIN-SUFFIX,tencentgames.com
-DOMAIN-SUFFIX,levelinfinite.com
-DOMAIN-SUFFIX,nikke-en.com
-DOMAIN-SUFFIX,fanxingliveshow.com
-DOMAIN-SUFFIX,kgimg.com
-DOMAIN-SUFFIX,kglink.cn
-DOMAIN-SUFFIX,ktv.com
-DOMAIN-SUFFIX,kugoo.com
-DOMAIN-SUFFIX,kugou.com
-DOMAIN-SUFFIX,kugou.net
-DOMAIN-SUFFIX,kugouaudio.com
-DOMAIN-SUFFIX,kugouipv6.com
-DOMAIN-SUFFIX,kugoukid.com
-DOMAIN-SUFFIX,kugouliveshow.com
-DOMAIN-SUFFIX,kugouringtone.com
-DOMAIN-SUFFIX,kugousenior.com
-DOMAIN-SUFFIX,kugoustore.com
-DOMAIN-SUFFIX,kugouvoice.com
-DOMAIN-SUFFIX,kugouyouth.com
-DOMAIN-SUFFIX,koowo.cn
-DOMAIN-SUFFIX,koowo.com
-DOMAIN-SUFFIX,kuwo.cn
-DOMAIN-SUFFIX,xmcdn.com
-DOMAIN-SUFFIX,qqmusic.com
-DOMAIN-SUFFIX,tencentmusic.com
-DOMAIN-SUFFIX,kg.qq.com
-DOMAIN-SUFFIX,music.qq.com
-DOMAIN-SUFFIX,y.qq.com
-DOMAIN-SUFFIX,lrts.me
-DOMAIN-SUFFIX,mting.info
-DOMAIN-SUFFIX,wting.info
-DOMAIN-SUFFIX,97ting.com
-DOMAIN-SUFFIX,tingmall.com
-DOMAIN-SUFFIX,ultimatemusic.cn
+# <<< upstream <<<
+
+# app: dnspod
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,dns.pub
+DOMAIN-SUFFIX,dnsapi.cn
+DOMAIN-SUFFIX,dnspod.cn
+DOMAIN-SUFFIX,dnspod.com
+DOMAIN-SUFFIX,dnspod.com.cn
+DOMAIN-SUFFIX,dnspod.mobi
+DOMAIN-SUFFIX,dnspod.net
+DOMAIN-SUFFIX,dnspod.org
+DOMAIN-SUFFIX,dnsv2.com
+DOMAIN-SUFFIX,dnsv3.com
+DOMAIN-SUFFIX,dnsv4.com
+DOMAIN-SUFFIX,dnsv5.com
+DOMAIN-SUFFIX,doh.pub
+DOMAIN-SUFFIX,dot.pub
+# <<< upstream <<<
+
+# app: discuz
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
+DOMAIN-SUFFIX,comsenz.com
+DOMAIN-SUFFIX,discuz.net
+DOMAIN-SUFFIX,discuz.org
+# <<< upstream <<<
+
+# app: yuewen
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,webnovel.com
 DOMAIN-SUFFIX,aireads.cn
 DOMAIN-SUFFIX,chatdrama.cn
@@ -6175,107 +6806,16 @@ DOMAIN-SUFFIX,xs8.cn
 DOMAIN-SUFFIX,xxsy.net
 DOMAIN-SUFFIX,xxsypro.com
 DOMAIN-SUFFIX,yuewen.com
-DOMAIN-SUFFIX,qq.xn--fiqs8s
-DOMAIN-SUFFIX,xn--r70as2s.xn--fiqs8s
-DOMAIN-SUFFIX,acimg.cn
-DOMAIN-SUFFIX,apcdns.net
-DOMAIN-SUFFIX,foxmail.com
-DOMAIN-SUFFIX,foxmail.com.cn
-DOMAIN-SUFFIX,gtimg.cn
-DOMAIN-SUFFIX,gtimg.com
-DOMAIN-SUFFIX,gtimg.com.cn
-DOMAIN-SUFFIX,idqqimg.com
-DOMAIN-SUFFIX,imqq.com
-DOMAIN-SUFFIX,iot-tencent.com
-DOMAIN-SUFFIX,myapp.com
-DOMAIN-SUFFIX,qlivecdn.com
-DOMAIN-SUFFIX,qlogo.cn
-DOMAIN-SUFFIX,qpic.cn
-DOMAIN-SUFFIX,qq.cn.com
-DOMAIN-SUFFIX,qq.com
-DOMAIN-SUFFIX,qq.com.cn
-DOMAIN-SUFFIX,qq.wang
-DOMAIN-SUFFIX,qqmail.com
-DOMAIN-SUFFIX,qzone.com
-DOMAIN-SUFFIX,rtx.com.cn
-DOMAIN-SUFFIX,servicewechat.com
-DOMAIN-SUFFIX,tencent.cn
-DOMAIN-SUFFIX,tencent.co.id
-DOMAIN-SUFFIX,tencent.com
-DOMAIN-SUFFIX,tencent.com.cn
-DOMAIN-SUFFIX,tencent.com.hk
-DOMAIN-SUFFIX,tencent.net
-DOMAIN-SUFFIX,tencent.net.cn
-DOMAIN-SUFFIX,tencentmiying.com
-DOMAIN-SUFFIX,tengmed.com
-DOMAIN-SUFFIX,tenpayglobal.com
-DOMAIN-SUFFIX,tfogc.com
-DOMAIN-SUFFIX,wechat.com
-DOMAIN-SUFFIX,weishi.com
-DOMAIN-SUFFIX,weixin.com
-DOMAIN-SUFFIX,weixinsxy.com
-DOMAIN-SUFFIX,weiyun.com
-DOMAIN-SUFFIX,wxcloudrun.com
-DOMAIN-SUFFIX,wxgateway.com
-DOMAIN-SUFFIX,wxlivecdn.com
-DOMAIN-SUFFIX,mmbizurl.cn
-DOMAIN-SUFFIX,url.cn
-DOMAIN-SUFFIX,wxaurl.cn
-DOMAIN-SUFFIX,wxmpurl.cn
-DOMAIN-SUFFIX,wesure.cn
-DOMAIN-SUFFIX,wesure100.com
-DOMAIN-SUFFIX,wetv.vip
-DOMAIN-SUFFIX,wetvinfo.com
-DOMAIN,wetv.qq.com
-DOMAIN-SUFFIX,alloyteam.com
-DOMAIN-SUFFIX,imweb.io
-DOMAIN-SUFFIX,ivweb.io
-DOMAIN-SUFFIX,fyeds.com
-DOMAIN-SUFFIX,fyeds0.com
-DOMAIN-SUFFIX,fyeds1.com
-DOMAIN-SUFFIX,fyeds3.com
-DOMAIN-SUFFIX,fyeds4.com
-DOMAIN-SUFFIX,fyeds5.com
-DOMAIN-SUFFIX,fyeds6.com
-DOMAIN-SUFFIX,fyeds7.com
-DOMAIN-SUFFIX,fyeds8.com
-DOMAIN-SUFFIX,fyeds9.com
-DOMAIN-SUFFIX,fymall0.com
-DOMAIN-SUFFIX,fymall1.com
-DOMAIN-SUFFIX,fymall4.com
-DOMAIN-SUFFIX,fymall7.com
-DOMAIN-SUFFIX,fymall9.com
-DOMAIN-SUFFIX,fymallqa0.com
-DOMAIN-SUFFIX,fymallqa1.com
-DOMAIN-SUFFIX,fymallqa2.com
-DOMAIN-SUFFIX,fymallqa3.com
-DOMAIN-SUFFIX,fymallqa4.com
-DOMAIN-SUFFIX,fymallqa7.com
-DOMAIN-SUFFIX,fymallqa9.com
-DOMAIN-SUFFIX,tdnsdl1.cn
-DOMAIN-SUFFIX,tdnsdl1.com.cn
-DOMAIN-SUFFIX,tdnsdl2.cn
-DOMAIN-SUFFIX,tdnsdl2.com.cn
-DOMAIN-SUFFIX,tdnsdl3.cn
-DOMAIN-SUFFIX,tdnsdl3.com.cn
-DOMAIN-SUFFIX,tdnsdl4.cn
-DOMAIN-SUFFIX,tdnsdl4.com.cn
-DOMAIN-SUFFIX,tdnsdl5.cn
-DOMAIN-SUFFIX,tdnsdl5.com.cn
-DOMAIN-SUFFIX,weixin.qq.com
-DOMAIN-SUFFIX,wxapp.tc.qq.com
-DOMAIN-SUFFIX,wechatlegal.net
-DOMAIN-SUFFIX,wechatpay.com
-IP-CIDR,101.32.104.4/32
-IP-CIDR,101.32.104.41/32
-IP-CIDR,101.32.104.56/32
-IP-CIDR,101.32.118.25/32
-IP-CIDR,101.32.133.16/32
-IP-CIDR,101.32.133.53/32
-IP-CIDR,101.32.133.209/32
-IP-CIDR,129.226.3.47/32
-IP-CIDR,129.226.107.244/32
 # <<< upstream <<<
+
+# app: douyu
+DOMAIN-SUFFIX,douyu.com
+DOMAIN-SUFFIX,douyucdn.cn
+DOMAIN-SUFFIX,douyucdn2.cn
+
+# app: huya
+DOMAIN-SUFFIX,huya.com
+DOMAIN-SUFFIX,msstatic.com
 
 # group: CN-Alibaba
 DOMAIN-SUFFIX,taobao.com
@@ -6315,121 +6855,8 @@ DOMAIN-SUFFIX,aliyundrive.com
 DOMAIN-SUFFIX,alipan.com
 DOMAIN-SUFFIX,fliggy.com
 DOMAIN-SUFFIX,xiaoyuzhoufm.com
-
 # group: CN-Other
-DOMAIN-SUFFIX,xiaohongshu.com
-DOMAIN-SUFFIX,xhscdn.com
-DOMAIN-SUFFIX,bilibili.com
-DOMAIN-SUFFIX,bilivideo.com
-DOMAIN-SUFFIX,bilivideo.cn
-DOMAIN-SUFFIX,hdslb.com
-DOMAIN-SUFFIX,biliapi.net
-DOMAIN-SUFFIX,kuaishou.com
-DOMAIN-SUFFIX,kwimgs.com
-DOMAIN-SUFFIX,ksyuncdn.com
-DOMAIN-SUFFIX,kuiniuca.com
-DOMAIN-SUFFIX,yximgs.com
-DOMAIN-SUFFIX,ks-cdn.com
-DOMAIN-SUFFIX,ksyungslb.com
-DOMAIN-SUFFIX,gifshow.com
-DOMAIN-SUFFIX,kwaizt.com
-DOMAIN-SUFFIX,kwaicdn.com
-DOMAIN-SUFFIX,pinduoduo.com
-DOMAIN-SUFFIX,pddpic.com
-DOMAIN-SUFFIX,yangkeduo.com
-DOMAIN-SUFFIX,jd.com
-DOMAIN-SUFFIX,360buyimg.com
-DOMAIN-SUFFIX,meituan.com
-DOMAIN-SUFFIX,meituan.net
-DOMAIN-SUFFIX,dpfile.com
-DOMAIN-SUFFIX,dianping.com
-DOMAIN-SUFFIX,baidu.com
-DOMAIN-SUFFIX,bdstatic.com
-DOMAIN-SUFFIX,bdimg.com
-DOMAIN-SUFFIX,baidupcs.com
-DOMAIN-SUFFIX,bcebos.com
-DOMAIN-SUFFIX,bdydns.com
-DOMAIN-SUFFIX,bcelive.com
-DOMAIN-SUFFIX,weibo.com
-DOMAIN-SUFFIX,weibocdn.com
-DOMAIN-SUFFIX,sinaimg.cn
-DOMAIN-SUFFIX,zhihu.com
-DOMAIN-SUFFIX,zhimg.com
-DOMAIN-SUFFIX,iqiyi.com
-DOMAIN-SUFFIX,qiyipic.com
-DOMAIN-SUFFIX,mgtv.com
-DOMAIN-SUFFIX,163.com
-DOMAIN-SUFFIX,126.net
-DOMAIN-SUFFIX,netease.com
-DOMAIN-SUFFIX,mi.com
-DOMAIN-SUFFIX,xiaomi.com
-DOMAIN-SUFFIX,miui.com
-DOMAIN-SUFFIX,huawei.com
-DOMAIN-SUFFIX,huaweicloud.com
-DOMAIN-SUFFIX,dbankcdn.com
-DOMAIN-SUFFIX,cdnhwc1.com
-DOMAIN-SUFFIX,cdnhwc2.com
-DOMAIN-SUFFIX,cdnhwc3.com
-DOMAIN-SUFFIX,cdnhwc4.com
-DOMAIN-SUFFIX,cdnhwc5.com
-DOMAIN-SUFFIX,qiniucdn.com
-DOMAIN-SUFFIX,qbox.me
-DOMAIN-SUFFIX,upyun.com
-DOMAIN-SUFFIX,cdngslb.com
-DOMAIN-SUFFIX,wscdns.com
-DOMAIN-SUFFIX,wscloudcdn.com
-DOMAIN-SUFFIX,ourdvs.com
-DOMAIN-SUFFIX,ourwebcdn.com
-DOMAIN-SUFFIX,jomocdn.net
-DOMAIN-SUFFIX,chinamobile.com
-DOMAIN-SUFFIX,10086.cn
-DOMAIN-SUFFIX,189.cn
-DOMAIN-SUFFIX,10010.com
-DOMAIN-SUFFIX,xfyun.cn
-DOMAIN-SUFFIX,didiglobal.com
-DOMAIN-SUFFIX,didichuxing.com
-DOMAIN-SUFFIX,xiaojukeji.com
-DOMAIN-SUFFIX,ctrip.com
-DOMAIN-SUFFIX,qunar.com
-DOMAIN-SUFFIX,variflight.com
-DOMAIN-SUFFIX,umetrip.com
-DOMAIN-SUFFIX,hellobike.com
-DOMAIN-SUFFIX,sf-express.com
-DOMAIN-SUFFIX,zto.com
-DOMAIN-SUFFIX,yto.net.cn
-DOMAIN-SUFFIX,sto.cn
-DOMAIN-SUFFIX,yundaex.com
-DOMAIN-SUFFIX,ximalaya.com
-DOMAIN-SUFFIX,douban.com
-DOMAIN-SUFFIX,doubanio.com
-DOMAIN-SUFFIX,wps.cn
-DOMAIN-SUFFIX,wps.com
-DOMAIN-SUFFIX,kdocs.cn
-DOMAIN-SUFFIX,shimo.im
-DOMAIN-SUFFIX,yuque.com
-DOMAIN-SUFFIX,115.com
-DOMAIN-SUFFIX,lanzou.com
-DOMAIN-SUFFIX,123pan.com
-DOMAIN-SUFFIX,miwifi.com
-DOMAIN-SUFFIX,mijia.tech
-DOMAIN-SUFFIX,miot.com
-DOMAIN-SUFFIX,aqara.com
-DOMAIN-SUFFIX,tuya.com
-DOMAIN-SUFFIX,tuyacn.com
-DOMAIN-SUFFIX,heytap.com
-DOMAIN-SUFFIX,heytapimage.com
-DOMAIN-SUFFIX,oppo.com
-DOMAIN-SUFFIX,vivo.com.cn
-DOMAIN-SUFFIX,hihonor.com
-DOMAIN-SUFFIX,vmall.com
-DOMAIN-SUFFIX,windowsupdate.com
-DOMAIN-SUFFIX,update.microsoft.com
-DOMAIN-SUFFIX,msftconnecttest.com
-DOMAIN-SUFFIX,msftncsi.com
-DOMAIN-SUFFIX,officecdn.microsoft.com
-DOMAIN-SUFFIX,gov.cn
-DOMAIN-SUFFIX,12306.cn
-DOMAIN-SUFFIX,chinatax.gov.cn
+# app: google-cn
 
 # >>> upstream >>>
 # 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
@@ -6437,10 +6864,22 @@ DOMAIN-SUFFIX,ci.android.com
 DOMAIN-SUFFIX,settings.crashlytics.com
 DOMAIN-SUFFIX,toolbarqueries.google.com
 DOMAIN-SUFFIX,tools.l.google.com
+# <<< upstream <<<
+
+# app: steam-cn
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN,dl.steam.ksyna.com
 DOMAIN,steampipe.steamcontent.tnkjmec.com
 DOMAIN-SUFFIX,cm.steampowered.com
 DOMAIN-SUFFIX,steamcontent.com
+# <<< upstream <<<
+
+# app: steam-cdn
+
+# >>> upstream >>>
+# 自动同步区块 —— 由 py/sync_upstream.py 生成，请勿手工编辑
 DOMAIN-SUFFIX,steamcdn-a.akamaihd.net
 DOMAIN-SUFFIX,steamserver.net
 IP-CIDR,45.121.184.0/24
@@ -6467,3 +6906,195 @@ IP-CIDR,208.64.200.0/22
 IP-CIDR,208.78.164.0/22
 IP-CIDR,205.185.194.0/24
 # <<< upstream <<<
+
+# app: xiaohongshu
+DOMAIN-SUFFIX,xiaohongshu.com
+DOMAIN-SUFFIX,xhscdn.com
+
+# app: bilibili
+DOMAIN-SUFFIX,bilibili.com
+DOMAIN-SUFFIX,bilivideo.com
+DOMAIN-SUFFIX,bilivideo.cn
+DOMAIN-SUFFIX,hdslb.com
+DOMAIN-SUFFIX,biliapi.net
+
+# app: kuaishou
+DOMAIN-SUFFIX,kuaishou.com
+DOMAIN-SUFFIX,kwimgs.com
+DOMAIN-SUFFIX,ksyuncdn.com
+DOMAIN-SUFFIX,kuiniuca.com
+DOMAIN-SUFFIX,yximgs.com
+DOMAIN-SUFFIX,ks-cdn.com
+DOMAIN-SUFFIX,ksyungslb.com
+DOMAIN-SUFFIX,gifshow.com
+DOMAIN-SUFFIX,kwaizt.com
+DOMAIN-SUFFIX,kwaicdn.com
+
+# app: pinduoduo
+DOMAIN-SUFFIX,pinduoduo.com
+DOMAIN-SUFFIX,pddpic.com
+DOMAIN-SUFFIX,yangkeduo.com
+
+# app: jd
+DOMAIN-SUFFIX,jd.com
+DOMAIN-SUFFIX,360buyimg.com
+
+# app: meituan
+DOMAIN-SUFFIX,meituan.com
+DOMAIN-SUFFIX,meituan.net
+DOMAIN-SUFFIX,dpfile.com
+DOMAIN-SUFFIX,dianping.com
+
+# app: baidu
+DOMAIN-SUFFIX,baidu.com
+DOMAIN-SUFFIX,bdstatic.com
+DOMAIN-SUFFIX,bdimg.com
+DOMAIN-SUFFIX,baidupcs.com
+DOMAIN-SUFFIX,bcebos.com
+DOMAIN-SUFFIX,bdydns.com
+DOMAIN-SUFFIX,bcelive.com
+
+# app: weibo
+DOMAIN-SUFFIX,weibo.com
+DOMAIN-SUFFIX,weibocdn.com
+DOMAIN-SUFFIX,sinaimg.cn
+
+# app: zhihu
+DOMAIN-SUFFIX,zhihu.com
+DOMAIN-SUFFIX,zhimg.com
+
+# app: iqiyi
+DOMAIN-SUFFIX,iqiyi.com
+DOMAIN-SUFFIX,qiyipic.com
+
+# app: mgtv
+DOMAIN-SUFFIX,mgtv.com
+
+# app: netease
+DOMAIN-SUFFIX,163.com
+DOMAIN-SUFFIX,126.net
+DOMAIN-SUFFIX,netease.com
+
+# app: xiaomi
+DOMAIN-SUFFIX,mi.com
+DOMAIN-SUFFIX,xiaomi.com
+DOMAIN-SUFFIX,miui.com
+
+# app: huawei
+DOMAIN-SUFFIX,huawei.com
+DOMAIN-SUFFIX,huaweicloud.com
+DOMAIN-SUFFIX,dbankcdn.com
+DOMAIN-SUFFIX,cdnhwc1.com
+DOMAIN-SUFFIX,cdnhwc2.com
+DOMAIN-SUFFIX,cdnhwc3.com
+DOMAIN-SUFFIX,cdnhwc4.com
+DOMAIN-SUFFIX,cdnhwc5.com
+DOMAIN-SUFFIX,vmall.com
+
+# app: qiniu
+DOMAIN-SUFFIX,qiniucdn.com
+DOMAIN-SUFFIX,qbox.me
+
+# app: upyun
+DOMAIN-SUFFIX,upyun.com
+DOMAIN-SUFFIX,cdngslb.com
+DOMAIN-SUFFIX,wscdns.com
+DOMAIN-SUFFIX,wscloudcdn.com
+
+# app: chinamobile
+DOMAIN-SUFFIX,ourdvs.com
+DOMAIN-SUFFIX,ourwebcdn.com
+DOMAIN-SUFFIX,jomocdn.net
+DOMAIN-SUFFIX,chinamobile.com
+DOMAIN-SUFFIX,10086.cn
+
+# app: chinatelecom
+DOMAIN-SUFFIX,189.cn
+DOMAIN-SUFFIX,10010.com
+
+# app: xfyun
+DOMAIN-SUFFIX,xfyun.cn
+
+# app: didi
+DOMAIN-SUFFIX,didiglobal.com
+DOMAIN-SUFFIX,didichuxing.com
+DOMAIN-SUFFIX,xiaojukeji.com
+
+# app: ctrip
+DOMAIN-SUFFIX,ctrip.com
+DOMAIN-SUFFIX,qunar.com
+DOMAIN-SUFFIX,variflight.com
+DOMAIN-SUFFIX,umetrip.com
+
+# app: hellobike
+DOMAIN-SUFFIX,hellobike.com
+
+# app: sf-express
+DOMAIN-SUFFIX,sf-express.com
+
+# app: zto
+DOMAIN-SUFFIX,zto.com
+
+# app: yto
+DOMAIN-SUFFIX,yto.net.cn
+
+# app: sto
+DOMAIN-SUFFIX,sto.cn
+
+# app: yunda
+DOMAIN-SUFFIX,yundaex.com
+
+# app: netdisk
+DOMAIN-SUFFIX,115.com
+DOMAIN-SUFFIX,lanzou.com
+DOMAIN-SUFFIX,123pan.com
+
+# app: douban
+DOMAIN-SUFFIX,douban.com
+DOMAIN-SUFFIX,doubanio.com
+
+# app: wps
+DOMAIN-SUFFIX,wps.cn
+DOMAIN-SUFFIX,wps.com
+DOMAIN-SUFFIX,kdocs.cn
+DOMAIN-SUFFIX,shimo.im
+
+# app: yuque
+DOMAIN-SUFFIX,yuque.com
+
+# app: mijia
+DOMAIN-SUFFIX,miwifi.com
+DOMAIN-SUFFIX,mijia.tech
+DOMAIN-SUFFIX,miot.com
+DOMAIN-SUFFIX,aqara.com
+
+# app: tuya
+DOMAIN-SUFFIX,tuya.com
+DOMAIN-SUFFIX,tuyacn.com
+
+# app: oppo
+DOMAIN-SUFFIX,heytap.com
+DOMAIN-SUFFIX,heytapimage.com
+DOMAIN-SUFFIX,oppo.com
+
+# app: vivo
+DOMAIN-SUFFIX,vivo.com.cn
+
+# app: hihonor
+DOMAIN-SUFFIX,hihonor.com
+
+# app: microsoft-update
+DOMAIN-SUFFIX,windowsupdate.com
+DOMAIN-SUFFIX,update.microsoft.com
+DOMAIN-SUFFIX,msftconnecttest.com
+DOMAIN-SUFFIX,msftncsi.com
+DOMAIN-SUFFIX,officecdn.microsoft.com
+
+# app: gov
+DOMAIN-SUFFIX,gov.cn
+
+# app: 12306
+DOMAIN-SUFFIX,12306.cn
+
+# app: chinatax
+DOMAIN-SUFFIX,chinatax.gov.cn

@@ -1,0 +1,10 @@
+# 中国移动
+# 其他国内 · 移动与 10086，直连
+# 共 5 条
+
+payload:
+  - 'DOMAIN-SUFFIX,ourdvs.com'
+  - 'DOMAIN-SUFFIX,ourwebcdn.com'
+  - 'DOMAIN-SUFFIX,jomocdn.net'
+  - 'DOMAIN-SUFFIX,chinamobile.com'
+  - 'DOMAIN-SUFFIX,10086.cn'

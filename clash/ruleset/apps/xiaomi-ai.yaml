@@ -1,0 +1,10 @@
+# 小米 MiMo
+# 国内 AI · 小米 AI，直连
+# 共 5 条
+
+payload:
+  - 'DOMAIN-SUFFIX,miaibox.com'
+  - 'DOMAIN-SUFFIX,mimo.mi.com'
+  - 'DOMAIN-SUFFIX,mimo.xiaomi.com'
+  - 'DOMAIN-SUFFIX,xiaoaiassist.com'
+  - 'DOMAIN-SUFFIX,xiaomimimo.com'

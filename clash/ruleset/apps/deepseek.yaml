@@ -1,0 +1,7 @@
+# DeepSeek
+# 国内 AI · 深度求索，直连
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,deepseek.com'
+  - 'DOMAIN-SUFFIX,deepseeksvc.com'

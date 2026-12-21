@@ -1,0 +1,7 @@
+# 虎牙
+# 腾讯系 · 虎牙直播，直连
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,huya.com'
+  - 'DOMAIN-SUFFIX,msstatic.com'

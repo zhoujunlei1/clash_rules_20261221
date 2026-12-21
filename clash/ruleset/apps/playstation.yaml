@@ -1,0 +1,11 @@
+# PlayStation
+# 游戏平台 · PSN 与索尼游戏
+# 共 6 条
+
+payload:
+  - 'DOMAIN-SUFFIX,playstation'
+  - 'DOMAIN-SUFFIX,playstation.com'
+  - 'DOMAIN-SUFFIX,playstation.net'
+  - 'DOMAIN-SUFFIX,playstationnetwork.com'
+  - 'DOMAIN-SUFFIX,sonyentertainmentnetwork.com'
+  - 'DOMAIN-SUFFIX,sony.com'

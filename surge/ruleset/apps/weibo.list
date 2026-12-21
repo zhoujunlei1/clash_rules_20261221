@@ -1,0 +1,6 @@
+# 微博
+# 其他国内 · 新浪微博，直连
+# 共 3 条
+DOMAIN-SUFFIX,weibo.com
+DOMAIN-SUFFIX,weibocdn.com
+DOMAIN-SUFFIX,sinaimg.cn

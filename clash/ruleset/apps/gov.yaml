@@ -1,0 +1,6 @@
+# 政务
+# 其他国内 · 政务网站，直连
+# 共 1 条
+
+payload:
+  - 'DOMAIN-SUFFIX,gov.cn'

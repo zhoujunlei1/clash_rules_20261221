@@ -1,0 +1,7 @@
+# Steam CDN
+# 其他国内 · Steam 下载 CDN，直连
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,steamcdn-a.akamaihd.net'
+  - 'DOMAIN-SUFFIX,steamserver.net'

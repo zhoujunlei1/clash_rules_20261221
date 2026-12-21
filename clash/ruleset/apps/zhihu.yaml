@@ -1,0 +1,7 @@
+# 知乎
+# 其他国内 · 知乎，直连
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,zhihu.com'
+  - 'DOMAIN-SUFFIX,zhimg.com'

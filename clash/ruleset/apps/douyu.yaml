@@ -1,0 +1,8 @@
+# 斗鱼
+# 腾讯系 · 斗鱼直播，直连
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,douyu.com'
+  - 'DOMAIN-SUFFIX,douyucdn.cn'
+  - 'DOMAIN-SUFFIX,douyucdn2.cn'

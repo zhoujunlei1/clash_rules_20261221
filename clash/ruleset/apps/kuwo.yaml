@@ -1,0 +1,8 @@
+# 酷我音乐
+# 腾讯系 · 酷我音乐，直连
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,koowo.cn'
+  - 'DOMAIN-SUFFIX,koowo.com'
+  - 'DOMAIN-SUFFIX,kuwo.cn'

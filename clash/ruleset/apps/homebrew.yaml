@@ -1,0 +1,6 @@
+# Homebrew
+# 开发 · macOS 包管理器
+# 共 1 条
+
+payload:
+  - 'DOMAIN-SUFFIX,brew.sh'

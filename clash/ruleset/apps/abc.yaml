@@ -1,0 +1,9 @@
+# ABC
+# 流媒体 · ABC 直播与点播
+# 共 4 条
+
+payload:
+  - 'DOMAIN-SUFFIX,abc-studios.com'
+  - 'DOMAIN-SUFFIX,abc.com'
+  - 'DOMAIN-SUFFIX,abcnews.com'
+  - 'DOMAIN-SUFFIX,edgedatg.com'

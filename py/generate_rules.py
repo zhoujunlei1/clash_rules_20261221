@@ -7,6 +7,12 @@ script renders one Clash rule-provider YAML file and one Surge rule-set LIST
 file per group for the domain rules, plus a second pair per group that owns
 IP rules (domain rules and IP/CIDR rules never share a file).
 
+The same source also carries an application level: an ``# app:`` header
+inside a group marks the rules of one application.  Every application gets
+its own pair of rule files under ``clash/ruleset/apps/`` and
+``surge/ruleset/apps/``, so a single application can be routed on its own
+without touching the rest of the group.
+
 Rule lines carry no policy.  The policy is assigned where the set is
 referenced (``RULE-SET,name,POLICY`` in the main config), which is the format
 Mihomo's ``behavior: classical`` and Surge's ``RULE-SET`` expect.
@@ -21,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import ipaddress
+import json
 import os
 import re
 import shutil
@@ -31,16 +38,23 @@ from pathlib import Path
 
 
 SOURCE_FILE = Path("source_rules.txt")
+MANIFEST_FILE = Path("py") / "upstream_sources.json"
 CLASH_DIR = Path("clash") / "ruleset"
 SURGE_DIR = Path("surge") / "ruleset"
+CLASH_APP_DIR = CLASH_DIR / "apps"
+SURGE_APP_DIR = SURGE_DIR / "apps"
 CLASH_MAIN = Path("clash") / "main-config.yaml"
 SURGE_MAIN = Path("surge") / "main-config.conf"
+CLASH_APP_PROVIDERS = Path("clash") / "app-providers.yaml"
+SURGE_APP_RULESETS = Path("surge") / "app-rulesets.conf"
 README_FILE = Path("README.md")
+RAW_BASE = "https://raw.githubusercontent.com/zhoujunlei1/clash_rules_20261221/main"
 
 DOMAIN_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "DOMAIN-REGEX"}
 IP_TYPES = {"IP-CIDR", "IP-CIDR6", "SRC-IP-CIDR"}
 PORT_TYPES = {"SRC-PORT", "DST-PORT"}
 SUPPORTED_TYPES = DOMAIN_TYPES | IP_TYPES | PORT_TYPES
+APP_KEY_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 
 @dataclass(frozen=True)
@@ -64,6 +78,29 @@ class Group:
     def surge_ip(self) -> str:
         """Name of the Surge file holding this group's IP/CIDR rules."""
         return f"{self.surge}-IP"
+
+    @property
+    def label_with_note(self) -> str:
+        """Header text used by the application rule files."""
+        return f"{self.label} · {self.subtitle}"
+
+
+@dataclass(frozen=True)
+class App:
+    """One application inside a group."""
+
+    key: str          # stable key, also the stem of the rule file names
+    group: str        # owning group
+    label: str        # display name
+    note: str         # one-line description
+
+
+@dataclass(frozen=True)
+class AppBlock:
+    """One application as it appears in ``source_rules.txt``."""
+
+    app: App
+    rules: tuple[str, ...]
 
 
 # Order is the priority order used by the main configs.
@@ -111,13 +148,33 @@ GROUPS: tuple[Group, ...] = (
 GROUP_BY_NAME = {group.name: group for group in GROUPS}
 
 
-def parse_source(path: Path) -> dict[str, list[str]]:
-    """Parse source_rules.txt into {group name: [rule, ...]}."""
+def load_app_registry(root: Path) -> dict[str, App]:
+    """Read the application registry from ``py/upstream_sources.json``."""
+    manifest = json.loads((root / MANIFEST_FILE).read_text(encoding="utf-8"))
+    return {
+        key: App(key=key, group=entry["group"], label=entry["label"], note=entry.get("note", ""))
+        for key, entry in manifest.get("apps", {}).items()
+    }
+
+
+def parse_source(path: Path, registry: dict[str, App] | None = None) -> tuple[dict[str, list[str]], list[AppBlock]]:
+    """Parse source_rules.txt into the group rules and the application blocks.
+
+    A ``# group:`` header opens a group; an ``# app:`` header opens an
+    application inside that group.  The rules of a group are the rules that
+    follow its header plus the rules of every application it contains, so
+    the group files stay a superset of the application files.
+    """
+    if registry is None:
+        registry = load_app_registry(path.parent.parent)
     groups: dict[str, list[str]] = {}
+    blocks: list[AppBlock] = []
+    pending: list[list[str]] = []
     current: str | None = None
+    app: App | None = None
     for number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.strip()
-        if not line or line.startswith("#") and not line.startswith("# group:"):
+        if not line:
             continue
         header = re.match(r"^#\s*group:\s*(.+?)\s*$", line)
         if header:
@@ -125,11 +182,34 @@ def parse_source(path: Path) -> dict[str, list[str]]:
             if current not in GROUP_BY_NAME:
                 raise ValueError(f"{path}:{number}: unknown group: {current}")
             groups.setdefault(current, [])
+            app = None
+            continue
+        app_header = re.match(r"^#\s*app:\s*(.+?)\s*$", line)
+        if app_header:
+            key = app_header.group(1)
+            if current is None:
+                raise ValueError(f"{path}:{number}: app '{key}' before any '# group:' header")
+            app = registry.get(key)
+            if app is None:
+                raise ValueError(f"{path}:{number}: unknown app: {key}")
+            if app.group != current:
+                raise ValueError(
+                    f"{path}:{number}: app '{key}' belongs to group '{app.group}', "
+                    f"but the source file puts it in '{current}'"
+                )
+            blocks.append(AppBlock(app=app, rules=()))
+            pending.append([])
+            continue
+        if line.startswith("#"):
             continue
         if current is None:
             raise ValueError(f"{path}:{number}: rule before any '# group:' header")
         groups[current].append(line)
-    return groups
+        if app is not None:
+            pending[-1].append(line)
+    return groups, [
+        AppBlock(app=block.app, rules=tuple(rules)) for block, rules in zip(blocks, pending)
+    ]
 
 
 def validate_rule(group: str, rule: str) -> None:
@@ -208,8 +288,107 @@ def render_surge(group: Group, rules: list[str], kind: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def expected_outputs(root: Path, groups: dict[str, list[str]]) -> dict[Path, str]:
-    """Render every rule file: one domain pair per group, one IP pair on top."""
+def render_clash_app(app: App, rules: list[str], kind: str) -> str:
+    """Render one application rule file for Clash."""
+    group = GROUP_BY_NAME[app.group]
+    if kind == "domain":
+        lines = [
+            f"# {app.label}",
+            f"# {group.label} · {app.note}",
+            f"# 共 {len(rules)} 条",
+            "",
+            "payload:",
+        ]
+    else:
+        lines = [
+            f"# {app.label} · IP 网段",
+            f"# {group.label} · {app.note}",
+            f"# 共 {len(rules)} 条 IP/CIDR 规则",
+            "",
+            "payload:",
+        ]
+    for rule in rules:
+        lines.append(f"  - '{rule}'")
+    return "\n".join(lines) + "\n"
+
+
+def render_surge_app(app: App, rules: list[str], kind: str) -> str:
+    """Render one application rule file for Surge."""
+    group = GROUP_BY_NAME[app.group]
+    if kind == "domain":
+        lines = [
+            f"# {app.label}",
+            f"# {group.label} · {app.note}",
+            f"# 共 {len(rules)} 条",
+        ]
+    else:
+        lines = [
+            f"# {app.label} · IP 网段",
+            f"# {group.label} · {app.note}",
+            f"# 共 {len(rules)} 条 IP/CIDR 规则",
+        ]
+    lines.extend(rules)
+    return "\n".join(lines) + "\n"
+
+
+def render_clash_app_providers(blocks: list[AppBlock]) -> str:
+    """Render the Clash rule-provider template for the application files."""
+    lines = [
+        "# ============================================================",
+        "# 按应用拆分的 rule-provider 模板",
+        "# 把需要的条目复制到主配置的 rule-providers: 段，",
+        "# 再用 RULE-SET,app-<key>,<策略> 引用。",
+        "# ============================================================",
+        "",
+        "rule-providers:",
+    ]
+    for block in blocks:
+        app = block.app
+        group = GROUP_BY_NAME[app.group]
+        lines.append(f"  # {group.label} · {app.label}")
+        lines.append(f"  app-{app.key}:")
+        lines.append("    type: http")
+        lines.append("    behavior: classical")
+        lines.append("    format: yaml")
+        lines.append(f"    url: {RAW_BASE}/clash/ruleset/apps/{app.key}.yaml")
+        lines.append(f"    path: ./ruleset/apps/{app.key}.yaml")
+        if split_rules(list(block.rules))[1]:
+            lines.append(f"  app-{app.key}-ip:")
+            lines.append("    type: http")
+            lines.append("    behavior: classical")
+            lines.append("    format: yaml")
+            lines.append(f"    url: {RAW_BASE}/clash/ruleset/apps/{app.key}-ip.yaml")
+            lines.append(f"    path: ./ruleset/apps/{app.key}-ip.yaml")
+    return "\n".join(lines) + "\n"
+
+
+def render_surge_app_rulesets(blocks: list[AppBlock]) -> str:
+    """Render the Surge RULE-SET template for the application files."""
+    lines = [
+        "# ============================================================",
+        "# 按应用拆分的 RULE-SET 模板",
+        "# 把需要的行复制到主配置的 [Rule] 段，路径相对于本目录。",
+        "# ============================================================",
+        "",
+        "[Rule]",
+    ]
+    for block in blocks:
+        app = block.app
+        group = GROUP_BY_NAME[app.group]
+        lines.append(f"# {group.label} · {app.label}")
+        lines.append(f"RULE-SET, ruleset/apps/{app.key}.list, {group.policy}")
+        if split_rules(list(block.rules))[1]:
+            lines.append(f"RULE-SET, ruleset/apps/{app.key}-IP.list, {group.policy}")
+    return "\n".join(lines) + "\n"
+
+
+def expected_outputs(
+    root: Path,
+    groups: dict[str, list[str]],
+    blocks: list[AppBlock],
+) -> dict[Path, str]:
+    """Render every rule file: one domain pair per group, one IP pair on top,
+    plus one domain pair per application and the two provider templates."""
     outputs: dict[Path, str] = {}
     for group in GROUPS:
         rules = groups.get(group.name)
@@ -221,6 +400,18 @@ def expected_outputs(root: Path, groups: dict[str, list[str]]) -> dict[Path, str
         if ips:
             outputs[CLASH_DIR / f"{group.clash_ip}.yaml"] = render_clash(group, ips, "ip")
             outputs[SURGE_DIR / f"{group.surge_ip}.list"] = render_surge(group, ips, "ip")
+    for block in blocks:
+        app = block.app
+        domains, ips = split_rules(list(block.rules))
+        if not domains and not ips:
+            continue
+        outputs[CLASH_APP_DIR / f"{app.key}.yaml"] = render_clash_app(app, domains, "domain")
+        outputs[SURGE_APP_DIR / f"{app.key}.list"] = render_surge_app(app, domains, "domain")
+        if ips:
+            outputs[CLASH_APP_DIR / f"{app.key}-ip.yaml"] = render_clash_app(app, ips, "ip")
+            outputs[SURGE_APP_DIR / f"{app.key}-IP.list"] = render_surge_app(app, ips, "ip")
+    outputs[CLASH_APP_PROVIDERS] = render_clash_app_providers(blocks)
+    outputs[SURGE_APP_RULESETS] = render_surge_app_rulesets(blocks)
     return outputs
 
 
@@ -233,7 +424,8 @@ def find_orphans(root: Path, outputs: dict[Path, str]) -> list[Path]:
     """Rule files left over from a renamed or removed group."""
     expected = {root / relative for relative in outputs}
     orphans: list[Path] = []
-    for directory, pattern in ((CLASH_DIR, "*.yaml"), (SURGE_DIR, "*.list")):
+    for directory, pattern in ((CLASH_DIR, "*.yaml"), (SURGE_DIR, "*.list"),
+                               (CLASH_APP_DIR, "*.yaml"), (SURGE_APP_DIR, "*.list")):
         for path in sorted((root / directory).glob(pattern)):
             if path not in expected:
                 orphans.append(path)
@@ -312,6 +504,62 @@ def check_main_configs(root: Path, groups: dict[str, list[str]]) -> list[str]:
     failures.extend(check_surge_policies(surge_main))
 
     return failures
+
+
+def check_app_layer(
+    groups: dict[str, list[str]],
+    blocks: list[AppBlock],
+    registry: dict[str, App],
+) -> list[str]:
+    """The application blocks must partition the rules of their group.
+
+    A group that owns applications may not keep a rule outside of them,
+    otherwise that rule would only exist in the group file and would be
+    missing from every application file.
+    """
+    failures: list[str] = []
+    owners: dict[str, str] = {}
+    per_group: dict[str, list[str]] = {}
+    for block in blocks:
+        app = block.app
+        if not APP_KEY_PATTERN.match(app.key):
+            failures.append(f"app key '{app.key}' is not a usable file name")
+        if app.key in owners:
+            failures.append(
+                f"app '{app.key}' appears in both '{owners[app.key]}' and '{app.group}'"
+            )
+        owners[app.key] = app.group
+        per_group.setdefault(app.group, []).extend(block.rules)
+
+    registry_groups = {app.group for app in registry.values()}
+    for group in GROUPS:
+        rules = groups.get(group.name, [])
+        owned = per_group.get(group.name)
+        if owned is None:
+            if group.name in registry_groups:
+                failures.append(
+                    f"{group.name}: the registry declares applications but the source file has none"
+                )
+            continue
+        if owned != rules:
+            only_group = [rule for rule in rules if rule not in owned]
+            only_app = [rule for rule in owned if rule not in rules]
+            detail = []
+            if only_group:
+                detail.append(f"only in the group: {only_group[:3]}")
+            if only_app:
+                detail.append(f"only in the applications: {only_app[:3]}")
+            failures.append(
+                f"{group.name}: the application rules do not match the group rules"
+                + (" (" + "; ".join(detail) + ")" if detail else "")
+            )
+    return failures
+
+
+def find_apps_without_rules(blocks: list[AppBlock], registry: dict[str, App]) -> list[str]:
+    """Registered applications that own no rule at all (nothing to render)."""
+    present = {block.app.key for block in blocks}
+    return [key for key in registry if key not in present]
 
 
 BUILTIN_POLICIES = {"DIRECT", "REJECT", "PASS", "COMPATIBLE", "GLOBAL"}
@@ -400,16 +648,51 @@ README_TABLE = re.compile(
     r"(?:\|.*\n)*"
 )
 
+README_APP_TABLE = re.compile(
+    r"\| 应用 \| 所属分组 \| Clash 域名 \| Clash IP \| Surge 域名 \| Surge IP \| 域名 \| IP \| 合计 \|\n"
+    r"\|[-: |]+\|\n"
+    r"(?:\|.*\n)*"
+)
 
-def update_readme_text(text: str, groups: dict[str, list[str]]) -> str:
+
+def render_readme_app_table(blocks: list[AppBlock]) -> str:
+    """Render the README application table from the application blocks."""
+    lines = [
+        "| 应用 | 所属分组 | Clash 域名 | Clash IP | Surge 域名 | Surge IP | 域名 | IP | 合计 |",
+        "|------|---------|-----------|----------|-----------|----------|-----:|---:|-----:|",
+    ]
+    for block in blocks:
+        app = block.app
+        group = GROUP_BY_NAME[app.group]
+        domains, ips = split_rules(list(block.rules))
+        clash_ip = f"`{app.key}-ip.yaml`" if ips else "—"
+        surge_ip = f"`{app.key}-IP.list`" if ips else "—"
+        lines.append(
+            f"| {app.label} | {group.label} | `{app.key}.yaml` | {clash_ip} "
+            f"| `{app.key}.list` | {surge_ip} "
+            f"| {len(domains)} | {len(ips)} | {len(domains) + len(ips)} |"
+        )
+    return "\n".join(lines)
+
+
+def update_readme_text(text: str, groups: dict[str, list[str]], blocks: list[AppBlock]) -> str:
     """Refresh the generated numbers and the file table in a README."""
     total = sum(len(rules) for rules in groups.values())
     count = len(GROUPS)
     ip_count = len(groups_with_ips(groups))
-    files = count * 2 + ip_count * 2
+    group_files = count * 2 + ip_count * 2
+    app_count = len([block for block in blocks if block.rules])
+    app_ip_count = len([block for block in blocks if split_rules(list(block.rules))[1]])
+    app_files = app_count * 2 + app_ip_count * 2
+    rule_files = group_files + app_files
+    files = rule_files + 2
     text = README_TABLE.sub(render_readme_table(groups) + "\n", text, count=1)
+    text = README_APP_TABLE.sub(render_readme_app_table(blocks) + "\n", text, count=1)
     text = re.sub(r"共 \*\*\d+ 个策略组 / \d+ 条规则\*\*",
                   f"共 **{count} 个策略组 / {total} 条规则**", text)
+    text = re.sub(r"\*\*\d+ 个应用\*\*", f"**{app_count} 个应用**", text)
+    text = re.sub(r"\d+ 个应用规则文件", f"{app_files} 个应用规则文件", text)
+    text = re.sub(r"\d+ 个应用规则集", f"{app_count} 个应用规则集", text)
     text = re.sub(r"合计 \d+ 条", f"合计 {total} 条", text)
     text = re.sub(r"\d+ 个策略组 / \d+ 条规则", f"{count} 个策略组 / {total} 条规则", text)
     text = re.sub(r"\d+ 个 Clash 规则集", f"{count} 个 Clash 规则集", text)
@@ -424,23 +707,27 @@ def update_readme_text(text: str, groups: dict[str, list[str]]) -> str:
                   r"（`surge/ruleset/\*\.list`）",
                   f"{count} 个域名规则集（`clash/ruleset/*.yaml`）和 {count} 个 Surge 域名规则集"
                   f"（`surge/ruleset/*.list`）", text)
-    text = re.sub(r"重新生成 \d+ 个规则文件", f"重新生成 {files} 个规则文件", text)
-    text = re.sub(r"→ \d+ 个规则文件", f"→ {files} 个规则文件", text)
-    text = re.sub(r"重新生成 \d+ 个规则集", f"重新生成 {files} 个规则集", text)
+    text = re.sub(r"重新生成 \d+ 个规则文件", f"重新生成 {rule_files} 个规则文件", text)
+    text = re.sub(r"重新生成 \d+ 个文件", f"重新生成 {files} 个文件", text)
+    text = re.sub(r"→ \d+ 个规则文件", f"→ {rule_files} 个规则文件", text)
+    text = re.sub(r"重新生成 \d+ 个规则集", f"重新生成 {rule_files} 个规则集", text)
     text = re.sub(r"渲染成 \d+ 个 Clash YAML \+ \d+ 个 Surge LIST",
                   f"渲染成 {count} 个 Clash YAML + {count} 个 Surge LIST", text)
     text = re.sub(r"\d+ 个规则文件与 `source_rules\.txt`",
-                  f"{files} 个规则文件与 `source_rules.txt`", text)
+                  f"{rule_files} 个规则文件与 `source_rules.txt`", text)
     return text
 
 
-def check_readme_counts(root: Path, groups: dict[str, list[str]]) -> list[str]:
+def check_readme_counts(root: Path, groups: dict[str, list[str]], blocks: list[AppBlock]) -> list[str]:
     """Keep the README table and the rule counts in sync with the source."""
     failures: list[str] = []
     readme = (root / README_FILE).read_text(encoding="utf-8")
     table = render_readme_table(groups)
     if table not in readme:
         failures.append(f"{README_FILE}: file table does not match the source rules")
+    app_table = render_readme_app_table(blocks)
+    if app_table not in readme:
+        failures.append(f"{README_FILE}: application table does not match the source rules")
     return failures
 
 
@@ -448,7 +735,7 @@ def build_mrs(root: Path, outputs: dict[Path, str], mihomo: str) -> list[Path]:
     """Convert every Clash provider to .mrs with the mihomo binary."""
     written: list[Path] = []
     for relative in sorted(outputs):
-        if relative.suffix != ".yaml" or relative.parent != CLASH_DIR:
+        if relative.suffix != ".yaml" or relative.parent not in (CLASH_DIR, CLASH_APP_DIR):
             continue
         destination = root / relative.with_suffix(".mrs")
         temporary = destination.with_suffix(".mrs.tmp")
@@ -473,7 +760,8 @@ def main() -> int:
     args = parser.parse_args()
 
     root = args.root.resolve()
-    groups = parse_source(root / SOURCE_FILE)
+    registry = load_app_registry(root)
+    groups, blocks = parse_source(root / SOURCE_FILE, registry)
 
     for group in GROUPS:
         for rule in groups.get(group.name, []):
@@ -485,8 +773,10 @@ def main() -> int:
                 raise ValueError(f"{group.name}: duplicate rule value: {rule}")
             seen.add(value)
 
-    outputs = expected_outputs(root, groups)
+    outputs = expected_outputs(root, groups, blocks)
     failures: list[str] = []
+    for key in find_apps_without_rules(blocks, registry):
+        print(f"WARNING: app '{key}' is registered but owns no rule", file=sys.stderr)
 
     if args.check:
         for relative, expected in outputs.items():
@@ -497,13 +787,14 @@ def main() -> int:
                 failures.append(f"stale generated file: {relative}")
         for orphan in find_orphans(root, outputs):
             failures.append(f"orphaned generated file: {orphan.relative_to(root)}")
+        failures.extend(check_app_layer(groups, blocks, registry))
         failures.extend(check_main_configs(root, groups))
-        failures.extend(check_readme_counts(root, groups))
+        failures.extend(check_readme_counts(root, groups, blocks))
         if failures:
             for failure in failures:
                 print(f"ERROR: {failure}")
             return 1
-        print(f"All {len(outputs)} generated rule files are up to date.")
+        print(f"All {len(outputs)} generated files are up to date.")
         return 0
 
     for relative, content in outputs.items():
@@ -517,11 +808,11 @@ def main() -> int:
 
     for readme in (root / README_FILE, root / "py" / "README.md"):
         if readme.exists():
-            updated = update_readme_text(readme.read_text(encoding="utf-8"), groups)
+            updated = update_readme_text(readme.read_text(encoding="utf-8"), groups, blocks)
             if updated != readme.read_text(encoding="utf-8"):
                 readme.write_text(updated, encoding="utf-8", newline="\n")
 
-    message = f"Generated {len(outputs)} rule files."
+    message = f"Generated {len(outputs)} files."
     if args.mrs:
         mihomo = shutil.which(args.mihomo)
         if not mihomo:
@@ -535,6 +826,7 @@ def main() -> int:
         domains, ips = split_rules(groups[group.name])
         print(f"  {group.name:<14} {len(domains):>4} domains  {len(ips):>3} ips  "
               f"clash/ruleset/{group.clash}.yaml  surge/ruleset/{group.surge}.list")
+    print(f"  {len(blocks)} applications  clash/ruleset/apps/*.yaml  surge/ruleset/apps/*.list")
     return 0
 
 

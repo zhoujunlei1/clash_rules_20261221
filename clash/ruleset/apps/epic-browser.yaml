@@ -1,0 +1,6 @@
+# Epic 浏览器
+# 游戏平台 · Epic 隐私浏览器
+# 共 1 条
+
+payload:
+  - 'DOMAIN-SUFFIX,epicbrowser.com'

@@ -1,0 +1,7 @@
+# Google 中国
+# 其他国内 · Google 国内站点，直连
+# 共 4 条
+DOMAIN-SUFFIX,ci.android.com
+DOMAIN-SUFFIX,settings.crashlytics.com
+DOMAIN-SUFFIX,toolbarqueries.google.com
+DOMAIN-SUFFIX,tools.l.google.com

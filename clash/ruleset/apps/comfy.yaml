@@ -1,0 +1,8 @@
+# ComfyUI
+# AI · ComfyUI 节点式 AI 绘图与工作流
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,comfy.org'
+  - 'DOMAIN-SUFFIX,comfyci.org'
+  - 'DOMAIN-SUFFIX,comfyregistry.org'

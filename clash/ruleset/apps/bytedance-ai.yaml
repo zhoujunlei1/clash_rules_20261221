@@ -1,0 +1,12 @@
+# 字节 AI（海外入口）
+# AI · 豆包海外入口与字节 AI 产品
+# 共 7 条
+
+payload:
+  - 'DOMAIN-SUFFIX,cici.com'
+  - 'DOMAIN-SUFFIX,ciciai.com'
+  - 'DOMAIN-SUFFIX,ciciaicdn.com'
+  - 'DOMAIN-SUFFIX,dola.com'
+  - 'DOMAIN-SUFFIX,coze.com'
+  - 'DOMAIN-SUFFIX,marscode.com'
+  - 'DOMAIN-SUFFIX,trae.ai'

@@ -1,0 +1,8 @@
+# ElevenLabs
+# AI · 语音合成与配音
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,elevenlabs.com'
+  - 'DOMAIN-SUFFIX,elevenlabs.io'
+  - 'DOMAIN-SUFFIX,elevenlabsusercontent.com'

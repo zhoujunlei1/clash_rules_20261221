@@ -1,0 +1,8 @@
+# 小米
+# 其他国内 · 小米官网与 MIUI，直连
+# 共 3 条
+
+payload:
+  - 'DOMAIN-SUFFIX,mi.com'
+  - 'DOMAIN-SUFFIX,xiaomi.com'
+  - 'DOMAIN-SUFFIX,miui.com'

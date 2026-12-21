@@ -1,0 +1,7 @@
+# Poe
+# AI · poe.com 多模型聚合
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,poe.com'
+  - 'DOMAIN-SUFFIX,poecdn.net'

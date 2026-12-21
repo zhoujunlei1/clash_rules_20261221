@@ -1,0 +1,15 @@
+# Docker
+# 开发 · Docker Hub 与相关服务
+# 共 10 条
+
+payload:
+  - 'DOMAIN-SUFFIX,compose-spec.io'
+  - 'DOMAIN-SUFFIX,docker.com'
+  - 'DOMAIN-SUFFIX,docker.io'
+  - 'DOMAIN-SUFFIX,dockerstatic.com'
+  - 'DOMAIN,docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com'
+  - 'DOMAIN,docker-pinata-support.s3.amazonaws.com'
+  - 'DOMAIN,d1q6f0aelx0por.cloudfront.net'
+  - 'DOMAIN,d2wy8f7a9ursnm.cloudfront.net'
+  - 'DOMAIN,d36jcksde1wxzq.cloudfront.net'
+  - 'DOMAIN-SUFFIX,dockerhub.com'

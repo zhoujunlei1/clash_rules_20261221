@@ -1,0 +1,7 @@
+# 喜马拉雅
+# 腾讯系 · 喜马拉雅，直连
+# 共 2 条
+
+payload:
+  - 'DOMAIN-SUFFIX,ximalaya.com'
+  - 'DOMAIN-SUFFIX,xmcdn.com'

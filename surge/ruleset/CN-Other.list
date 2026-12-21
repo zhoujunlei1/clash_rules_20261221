@@ -1,6 +1,16 @@
 # 其他国内常用直连
 # 小红书/B站/快手/电商/出行/政务/云盘/IoT 等直连
-# 共 123 条
+# 共 122 条
+DOMAIN-SUFFIX,ci.android.com
+DOMAIN-SUFFIX,settings.crashlytics.com
+DOMAIN-SUFFIX,toolbarqueries.google.com
+DOMAIN-SUFFIX,tools.l.google.com
+DOMAIN,dl.steam.ksyna.com
+DOMAIN,steampipe.steamcontent.tnkjmec.com
+DOMAIN-SUFFIX,cm.steampowered.com
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN-SUFFIX,steamcdn-a.akamaihd.net
+DOMAIN-SUFFIX,steamserver.net
 DOMAIN-SUFFIX,xiaohongshu.com
 DOMAIN-SUFFIX,xhscdn.com
 DOMAIN-SUFFIX,bilibili.com
@@ -56,6 +66,7 @@ DOMAIN-SUFFIX,cdnhwc2.com
 DOMAIN-SUFFIX,cdnhwc3.com
 DOMAIN-SUFFIX,cdnhwc4.com
 DOMAIN-SUFFIX,cdnhwc5.com
+DOMAIN-SUFFIX,vmall.com
 DOMAIN-SUFFIX,qiniucdn.com
 DOMAIN-SUFFIX,qbox.me
 DOMAIN-SUFFIX,upyun.com
@@ -83,7 +94,9 @@ DOMAIN-SUFFIX,zto.com
 DOMAIN-SUFFIX,yto.net.cn
 DOMAIN-SUFFIX,sto.cn
 DOMAIN-SUFFIX,yundaex.com
-DOMAIN-SUFFIX,ximalaya.com
+DOMAIN-SUFFIX,115.com
+DOMAIN-SUFFIX,lanzou.com
+DOMAIN-SUFFIX,123pan.com
 DOMAIN-SUFFIX,douban.com
 DOMAIN-SUFFIX,doubanio.com
 DOMAIN-SUFFIX,wps.cn
@@ -91,9 +104,6 @@ DOMAIN-SUFFIX,wps.com
 DOMAIN-SUFFIX,kdocs.cn
 DOMAIN-SUFFIX,shimo.im
 DOMAIN-SUFFIX,yuque.com
-DOMAIN-SUFFIX,115.com
-DOMAIN-SUFFIX,lanzou.com
-DOMAIN-SUFFIX,123pan.com
 DOMAIN-SUFFIX,miwifi.com
 DOMAIN-SUFFIX,mijia.tech
 DOMAIN-SUFFIX,miot.com
@@ -105,7 +115,6 @@ DOMAIN-SUFFIX,heytapimage.com
 DOMAIN-SUFFIX,oppo.com
 DOMAIN-SUFFIX,vivo.com.cn
 DOMAIN-SUFFIX,hihonor.com
-DOMAIN-SUFFIX,vmall.com
 DOMAIN-SUFFIX,windowsupdate.com
 DOMAIN-SUFFIX,update.microsoft.com
 DOMAIN-SUFFIX,msftconnecttest.com
@@ -114,13 +123,3 @@ DOMAIN-SUFFIX,officecdn.microsoft.com
 DOMAIN-SUFFIX,gov.cn
 DOMAIN-SUFFIX,12306.cn
 DOMAIN-SUFFIX,chinatax.gov.cn
-DOMAIN-SUFFIX,ci.android.com
-DOMAIN-SUFFIX,settings.crashlytics.com
-DOMAIN-SUFFIX,toolbarqueries.google.com
-DOMAIN-SUFFIX,tools.l.google.com
-DOMAIN,dl.steam.ksyna.com
-DOMAIN,steampipe.steamcontent.tnkjmec.com
-DOMAIN-SUFFIX,cm.steampowered.com
-DOMAIN-SUFFIX,steamcontent.com
-DOMAIN-SUFFIX,steamcdn-a.akamaihd.net
-DOMAIN-SUFFIX,steamserver.net

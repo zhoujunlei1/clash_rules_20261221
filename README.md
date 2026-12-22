@@ -32,7 +32,7 @@ clash_rules_20261221/
 │       ├── *.list                #   20 个域名规则文件 + 8 个 IP 规则文件（不含策略）
 │       └── apps/                 #   应用级规则文件（每个应用一个，域名/IP 分开）
 └── py/
-    ├── generate_rules.py         # 生成脚本：source_rules.txt → 378 个规则文件
+    ├── generate_rules.py         # 生成脚本：source_rules.txt → 380 个规则文件
     ├── sync_upstream.py          # 上游同步脚本：抓取上游并刷新托管区块
     ├── upstream_sources.json     # 上游清单 + 应用注册表
     └── README.md                 # 脚本用法与校验项说明
@@ -302,7 +302,7 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 5. 含 IP 的分组有两个 rule-set（域名 + IP），`[Rule]` 里域名那条在前、IP 那条在后。
 
 ### 修改规则的正确方式
-改 `source_rules.txt`（按 `# group:` / `# app:` 分段，规则行同样只写 `类型,域名/IP`），然后重新生成 378 个规则文件：
+改 `source_rules.txt`（按 `# group:` / `# app:` 分段，规则行同样只写 `类型,域名/IP`），然后重新生成 380 个规则文件：
 
 ```bash
 python py/generate_rules.py          # 重新生成
@@ -363,7 +363,7 @@ DOMAIN-SUFFIX,openai.com
 `.github/workflows/sync-upstream.yml` 每天 UTC 03:00（以及手动触发）运行：
 
 1. `python py/sync_upstream.py` 刷新托管区块
-2. `python py/generate_rules.py` 重新生成 378 个规则文件并更新 README 对照表
+2. `python py/generate_rules.py` 重新生成 380 个规则文件并更新 README 对照表
 3. `git commit` + `git push` —— 有变化才会提交
 
 `.github/workflows/check-rules.yml` 在每次推送时校验生成文件与源文件是否同步。

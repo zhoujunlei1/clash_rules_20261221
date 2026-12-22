@@ -13,11 +13,12 @@
 | `generate_rules.py` | 把 `source_rules.txt` 渲染成 Clash / Surge 规则文件，并更新 README 对照表 |
 | `sync_upstream.py` | 从上游仓库抓取规则，写入 `source_rules.txt` 的托管区块 |
 | `upstream_sources.json` | 上游清单：数据源地址、格式、目标应用、黑名单；顶层的 `apps` 是应用注册表（应用 → 所属分组 / 名称 / 说明） |
+| `test_generator.py` | 端到端回归测试：把仓库复制到临时目录，逐个制造「应通过 / 应报错」的场景并断言退出码与输出（CI 每次推送都会跑） |
 
 ## 用法
 
 ```bash
-# 重新生成 378 个规则文件
+# 重新生成全部规则文件（当前 380 个）
 python py/generate_rules.py
 
 # 只校验不写文件（CI 用；不一致时退出码为 1）
@@ -25,6 +26,9 @@ python py/generate_rules.py --check
 
 # 额外生成 .mrs 二进制规则集（需要 PATH 里有 mihomo）
 python py/generate_rules.py --mrs
+
+# 跑回归测试（纯标准库，不联网，不修改真实仓库）
+python py/test_generator.py
 ```
 
 ## 上游同步
@@ -99,8 +103,10 @@ python py/sync_upstream.py --adopt
    是否与 `GROUPS` 表一致，有无多余或缺失的引用
 5. 含 IP 规则的分组是否引用了对应的 IP 规则集、不含 IP 规则的分组是否多余引用
 6. 每组的域名规则集是否排在 IP 规则集之前（域名命中即短路，避免多余的 DNS 解析）
-7. 两个主配置里引用的每个策略名，是否都有对应的 proxy-group / proxy group
-8. 根目录 README 的分组对照表与应用对照表是否与源文件一致
+7. 两个主配置里引用的每个策略名（含 `MATCH` / `FINAL` 兜底）是否都有对应的 proxy-group / proxy group
+8. 是否存在被更高优先级组的父域遮蔽的「死规则」（如 `xxx.akadns.net` 被 `DOMAIN-SUFFIX,akadns.net` 吞掉）；
+   确属有意为之的写在 `SHADOW_ALLOWED` 白名单里，白名单条目失效也会报错
+9. 根目录 README 的分组对照表与应用对照表是否与源文件一致
 
 另外，脚本在生成前会拒绝这些输入：规则行不是 `TYPE,VALUE`、未知规则类型、
 非法 CIDR、同一分组内重复规则、出现未登记的分组名。

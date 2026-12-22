@@ -17,3 +17,5 @@ jobs:
           python-version: "3.12"
       - name: Check rule files against source_rules.txt
         run: python py/generate_rules.py --check
+      - name: Run generator test suite
+        run: python py/test_generator.py

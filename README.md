@@ -1,6 +1,6 @@
 # 分文件规则集说明
 
-共 **20 个策略组 / 5799 条规则**（按应用拆成 **153 个应用**），Clash 与 Surge 两套格式，内容一一对应（同一分组、同一顺序）。
+共 **20 个策略组 / 5803 条规则**（按应用拆成 **153 个应用**），Clash 与 Surge 两套格式，内容一一对应（同一分组、同一顺序）。
 原始单文件整理版保留在 `source_rules.txt`（按 `# group:` / `# app:` 两级分段，便于以后增删后重新生成）。
 
 ## 规则行格式
@@ -99,7 +99,7 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | 3 | 国内金融 | `cn-finance.yaml` | — | `CN-Finance.list` | — | 61 | 0 | 61 | DIRECT |
 | 4 | 境外金融 | `finance.yaml` | — | `Finance.list` | — | 29 | 0 | 29 | Finance-Bank |
 | 5 | 加密/U 卡 | `crypto.yaml` | — | `Crypto.list` | — | 44 | 0 | 44 | Crypto-UCard |
-| 6 | AI | `ai.yaml` | — | `AI.list` | — | 263 | 0 | 263 | AI |
+| 6 | AI | `ai.yaml` | — | `AI.list` | — | 266 | 0 | 266 | AI |
 | 7 | 国内 AI | `cn-ai.yaml` | — | `CN-AI.list` | — | 120 | 0 | 120 | DIRECT |
 | 8 | 直连例外 | `cn-direct.yaml` | — | `CN-Direct.list` | — | 69 | 0 | 69 | DIRECT |
 | 9 | 开发 | `dev.yaml` | — | `Dev.list` | — | 110 | 0 | 110 | Dev |
@@ -107,7 +107,7 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | 11 | Google | `google.yaml` | `google-ip.yaml` | `Google.list` | `Google-IP.list` | 791 | 28 | 819 | Google-Dev |
 | 12 | 游戏平台 | `gaming.yaml` | — | `Gaming.list` | — | 433 | 0 | 433 | Gaming |
 | 13 | X/Telegram | `x-telegram.yaml` | `x-telegram-ip.yaml` | `X-Telegram.list` | `X-Telegram-IP.list` | 49 | 15 | 64 | X-Telegram |
-| 14 | 社交平台 | `social.yaml` | `social-ip.yaml` | `Social.list` | `Social-IP.list` | 516 | 14 | 530 | Social |
+| 14 | 社交平台 | `social.yaml` | `social-ip.yaml` | `Social.list` | `Social-IP.list` | 517 | 14 | 531 | Social |
 | 15 | Apple | `apple.yaml` | `apple-ip.yaml` | `Apple.list` | `Apple-IP.list` | 1108 | 10 | 1118 | Apple |
 | 16 | Microsoft | `microsoft.yaml` | — | `Microsoft.list` | — | 677 | 0 | 677 | DIRECT |
 | 17 | 字节系 | `cn-bytedance.yaml` | — | `CN-ByteDance.list` | — | 47 | 0 | 47 | DIRECT |
@@ -115,7 +115,7 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | 19 | 阿里系 | `cn-alibaba.yaml` | — | `CN-Alibaba.list` | — | 37 | 0 | 37 | DIRECT |
 | 20 | 其他国内 | `cn-other.yaml` | `cn-other-ip.yaml` | `CN-Other.list` | `CN-Other-IP.list` | 109 | 23 | 132 | DIRECT |
 
-合计 5799 条。
+合计 5803 条。
 
 表中「策略」是该分组的统一策略，写在主配置的 `RULE-SET` 行上；规则文件本身只含类型与域名/IP。
 
@@ -128,7 +128,7 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | AI 通用 | AI | `ai.yaml` | — | `ai.list` | — | 100 | 0 | 100 |
 | OpenAI / ChatGPT | AI | `openai.yaml` | — | `openai.list` | — | 21 | 0 | 21 |
 | Anthropic / Claude | AI | `anthropic.yaml` | — | `anthropic.list` | — | 19 | 0 | 19 |
-| Google Gemini | AI | `gemini.yaml` | — | `gemini.list` | — | 59 | 0 | 59 |
+| Google Gemini | AI | `gemini.yaml` | — | `gemini.list` | — | 62 | 0 | 62 |
 | Google Code Assist | AI | `code-assist.yaml` | — | `code-assist.list` | — | 1 | 0 | 1 |
 | Cursor | AI | `cursor.yaml` | — | `cursor.list` | — | 5 | 0 | 5 |
 | GitHub Copilot | AI | `copilot.yaml` | — | `copilot.list` | — | 5 | 0 | 5 |
@@ -209,7 +209,7 @@ RULE-SET, ruleset/apps/openai.list, AI-Plus
 | Threads | 社交平台 | `threads.yaml` | — | `threads.list` | — | 2 | 0 | 2 |
 | WhatsApp | 社交平台 | `whatsapp.yaml` | — | `whatsapp.list` | — | 2 | 0 | 2 |
 | Discord | 社交平台 | `discord.yaml` | — | `discord.list` | — | 28 | 0 | 28 |
-| Reddit | 社交平台 | `reddit.yaml` | — | `reddit.list` | — | 12 | 0 | 12 |
+| Reddit | 社交平台 | `reddit.yaml` | — | `reddit.list` | — | 13 | 0 | 13 |
 | Apple 通用 | Apple | `apple.yaml` | `apple-ip.yaml` | `apple.list` | `apple-IP.list` | 894 | 10 | 904 |
 | iCloud | Apple | `icloud.yaml` | — | `icloud.list` | — | 56 | 0 | 56 |
 | iTunes / App Store | Apple | `itunes.yaml` | — | `itunes.list` | — | 98 | 0 | 98 |

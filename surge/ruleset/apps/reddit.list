@@ -1,6 +1,6 @@
 # Reddit
 # 社交平台 · Reddit 社区与 API
-# 共 12 条
+# 共 13 条
 DOMAIN-SUFFIX,redd.it
 DOMAIN-SUFFIX,reddit.app.link
 DOMAIN-SUFFIX,reddit.com
@@ -12,4 +12,5 @@ DOMAIN-SUFFIX,redditmedia.com
 DOMAIN-SUFFIX,redditspace.com
 DOMAIN-SUFFIX,redditstatic.com
 DOMAIN-SUFFIX,redditstatus.com
+DOMAIN-SUFFIX,reddituploads.com
 DOMAIN-SUFFIX,reddit.map.fastly.net

@@ -1,6 +1,6 @@
 # 社交平台
 # Facebook、Instagram、WhatsApp、Threads、Discord、Reddit
-# 共 516 条
+# 共 517 条
 DOMAIN-SUFFIX,aboutfacebook.com
 DOMAIN-SUFFIX,accessfacebookfromschool.com
 DOMAIN-SUFFIX,acebooik.com
@@ -516,4 +516,5 @@ DOMAIN-SUFFIX,redditmedia.com
 DOMAIN-SUFFIX,redditspace.com
 DOMAIN-SUFFIX,redditstatic.com
 DOMAIN-SUFFIX,redditstatus.com
+DOMAIN-SUFFIX,reddituploads.com
 DOMAIN-SUFFIX,reddit.map.fastly.net

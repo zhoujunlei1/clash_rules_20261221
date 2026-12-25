@@ -1,6 +1,6 @@
 # Reddit
 # 社交平台 · Reddit 社区与 API
-# 共 12 条
+# 共 13 条
 
 payload:
   - 'DOMAIN-SUFFIX,redd.it'
@@ -14,4 +14,5 @@ payload:
   - 'DOMAIN-SUFFIX,redditspace.com'
   - 'DOMAIN-SUFFIX,redditstatic.com'
   - 'DOMAIN-SUFFIX,redditstatus.com'
+  - 'DOMAIN-SUFFIX,reddituploads.com'
   - 'DOMAIN-SUFFIX,reddit.map.fastly.net'
